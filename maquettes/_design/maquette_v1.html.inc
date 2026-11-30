@@ -18,19 +18,11 @@ html, body { background:#f6f5f1 !important; }
   padding:3px 12px !important; border-radius:999px !important; border:none !important;
   line-height:1.4; font-size:12px !important; text-align-last:center; }
 
-/* 3 + 4 + 5. En-tete de chapitre : titre aligne au texte, "+" au-dessus des numeros, triangle par chapitre */
-#meetings_table tr.bgColor-cbddec > td { background:#eef3f8 !important; padding-right:92px !important; position:relative; height:40px; }
-#meetings_table tr.bgColor-cbddec .chapter-name-link { text-decoration:none !important; color:#1a5276 !important; font-size:14px; }
-#meetings_table tr.bgColor-cbddec .chapter-add-task-btn {
-  position:absolute; right:51px; top:50%; transform:translateY(-50%);
-  width:24px; height:24px; border-radius:50%; background:#1a5276; display:flex; align-items:center; justify-content:center;
-  box-shadow:0 1px 3px rgba(0,0,0,.2); cursor:pointer; }
-#meetings_table tr.bgColor-cbddec .chapter-add-task-btn img { display:none; }
-#meetings_table tr.bgColor-cbddec .chapter-add-task-btn::before { content:"+"; color:#fff; font-size:18px; font-weight:700; line-height:1; margin-top:-2px; }
-.mq-chap-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:6px;
-  display:flex; align-items:center; justify-content:center; color:#1a5276; font-size:14px; cursor:pointer; transition:transform .2s; }
-.mq-chap-toggle:hover { background:#dde7f0; }
-.mq-chap-toggle.is-collapsed { transform:translateY(-50%) rotate(90deg); }
+/* 3 + 4 + 5. En-tete de chapitre (triangle, 6 points, "+" en cercle sur le trait, nom aligne sur נושא) :
+   retire le 30/11 -> c'est maintenant le site lui-meme (meetings.php, demande du client).
+   La maquette retire les bordures des cases : on enleve ici la compensation de 1px que le site fait pour ses bordures. */
+#meetings_table tr.bgColor-cbddec .chapter-collapse-toggle { right:0 !important; }
+#meetings_table tr.bgColor-cbddec .chapter-add-task-btn { right:51px !important; }
 
 /* 6 (proposition). Tache en cours : ligne blanche + barre verte + fond vert tres pale (au lieu de toute la ligne verte) */
 #meetings_table tr.task-row-highlight td, #meetings_table tr.row-darken td { background-color:#f2faf4 !important; }
@@ -75,13 +67,8 @@ body.mq-B .mq-filter-btn { display:inline-flex; gap:8px; align-items:center; }
     wrap.appendChild(b); tb.parentNode.insertBefore(wrap, tb);
   }
 
-  // Triangle de repli par chapitre (utilise le repli existant du chapitre)
+  // (le triangle de repli par chapitre est maintenant fait par le site lui-meme, 30/11)
   setTimeout(function(){
-    document.querySelectorAll('#meetings_table tr.bgColor-cbddec > td').forEach(function(td){
-      var t = document.createElement('span'); t.className = 'mq-chap-toggle'; t.textContent = '▾'; t.title = 'כווץ / הרחב פרק';
-      t.onclick = function(e){ e.stopPropagation(); var l = td.querySelector('.chapter-name-link'); if(l) l.click(); t.classList.toggle('is-collapsed'); };
-      td.appendChild(t);
-    });
     // Demo : 2e tache = "tache en cours"
     var rows = document.querySelectorAll('#meetings_table tr[id^="row_"]');
     if(rows[1]) rows[1].classList.add('task-row-highlight');

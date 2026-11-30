@@ -4,6 +4,9 @@
 /* tableau des taches (derriere le popup) : comme tableau.html - pas de separateurs verticaux (l'en-tete th garde les siens),
    ligne tres legere entre les taches (26/11) */
 #meetings_table td { border:none !important; border-bottom:1px solid #e9eeef !important; }
+/* sans bordures de case : on enleve la compensation de 1px que le site fait pour ses bordures (axes du triangle et du "+") */
+#meetings_table tr.bgColor-cbddec .chapter-collapse-toggle { right:0 !important; }
+#meetings_table tr.bgColor-cbddec .chapter-add-task-btn { right:51px !important; }
 
 /* (2) titre centre, plus de ligne vide dessous (la ligne des fleches est supprimee, fleches deplacees) */
 #modalTaskFollowupActions .modal-title { text-align:center; }

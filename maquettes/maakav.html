@@ -1021,10 +1021,10 @@ document.addEventListener('click', function(e){
 					        <col style="width:40px;">
 					    </colgroup>
 								<tr class="bgColor-f2f6f9 height50" style="height:56px;">
-									<th colspan="2" class="border-top-white border_cell_table_start_he no-border-right alignCenter" style="overflow:visible;position:relative;border-left:1px solid white!important;">
-										<div style="display:flex;flex-direction:column;align-items:center;gap:3px;position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:3;">
-											<a class="chapter-add-chapter-btn bgColor-1A5276" onclick="location.href='chapters.php?project_id=20'">הוסף פרק</a>
-											<span id="collapse_all_chapters_btn" class="chapter-collapse-toggle-all" title="כווץ / הרחב את כל הפרקים">▾</span>
+									<th colspan="2" class="border-top-white border_cell_table_start_he no-border-right alignCenter" style="overflow:visible;position:relative;border-left:1px solid #0E3C5D!important;">
+										<div class="chapter-head-bar">
+											<span id="collapse_all_chapters_btn" class="chapter-collapse-toggle-all" title="כווץ / הרחב את כל הפרקים">▼</span>
+											<a class="chapter-add-chapter-btn bgColor-1A5276" onclick="location.href='chapters.php?project_id=20'">+ פרק</a>
 										</div>
 									</th>
 
@@ -3759,7 +3759,7 @@ document.addEventListener('click', function(e){
 							    </div>
 								<div class="marginTop15 fontSize20 alignCenter">תאריך תזכורת</div>
 							    <div class="marginTop10 alignCenter">
-							       <input type="date" class="alignRight paddingRight10" id="email_reminder_date" value="2026-12-03" />
+							       <input type="date" class="alignRight paddingRight10" id="email_reminder_date" value="2026-12-07" />
 							    </div>
 							    <div class="marginTop15">
 							       <input type="button" class="btn btn-primary text-white font-weight-bold marginLeft10" value="שלח" style="padding:.375rem .75rem!important;" onclick="sendEmail($('#hidden_meeting_id').val(),$('#hidden_iteration').val(),'for_closing','fromMeetings')" />
@@ -3777,6 +3777,9 @@ document.addEventListener('click', function(e){
 /* tableau des taches (derriere le popup) : comme tableau.html - pas de separateurs verticaux (l'en-tete th garde les siens),
    ligne tres legere entre les taches (26/11) */
 #meetings_table td { border:none !important; border-bottom:1px solid #e9eeef !important; }
+/* sans bordures de case : on enleve la compensation de 1px que le site fait pour ses bordures (axes du triangle et du "+") */
+#meetings_table tr.bgColor-cbddec .chapter-collapse-toggle { right:0 !important; }
+#meetings_table tr.bgColor-cbddec .chapter-add-task-btn { right:51px !important; }
 
 /* (2) titre centre, plus de ligne vide dessous (la ligne des fleches est supprimee, fleches deplacees) */
 #modalTaskFollowupActions .modal-title { text-align:center; }
@@ -6069,6 +6072,11 @@ td[id^="td_area_"] > div {
     background-color: #0E3C5D !important;
     color: #ffffff !important;
 }
+/* plus de traits verticaux clairs entre les titres : bordures peintes de la couleur du fond (largeur gardee, rien ne bouge) */
+#meetings_table tr.bgColor-f2f6f9 th {
+    border-left-color: #0E3C5D !important;
+    border-right-color: #0E3C5D !important;
+}
 
 #meetings_table th {
     font-size: 14px;
@@ -6325,87 +6333,304 @@ $(function() {
 	color:#ffffff;
 }
 
+/* ===== Refonte du tableau des taches (demande client 30/11) =====
+   Axe A = centre de la colonne case a cocher (42px depuis le bord de depart) : triangle global, triangles des chapitres, 3 points.
+   Axe B = centre des numeros de tache (65px depuis le bord de depart) : bouton + des chapitres, numeros. */
+
+/* En-tete : une seule ligne, triangle au bord de depart (axe A) puis le bouton "+ פרק" */
+.chapter-head-bar{
+	position:absolute;
+	top:0;
+	bottom:0;
+	right:-1px;
+	display:flex;
+	flex-direction:row;
+	align-items:center;
+	z-index:3;
+}
 .chapter-collapse-toggle-all{
 	display:inline-flex;
 	align-items:center;
 	justify-content:center;
-	width:18px;
-	height:18px;
-	padding-top:1px;
-	box-sizing:border-box;
+	flex:0 0 42px;
+	width:42px;
+	height:24px;
 	cursor:pointer;
-	font-size:12px;
-	font-weight:bold;
+	font-size:18px;
 	line-height:1;
 	user-select:none;
 	transition:transform .12s ease;
-	color:#0d2c47;
-	background:#ffffff;
-	border:1px solid #7fa8c9;
-	border-radius:4px;
-	vertical-align:middle;
-}
-.chapter-collapse-toggle-all:hover{
-	background:#eaf3fb;
+	color:#ffffff;
+	background:none;
+	border:none;
 }
 .chapter-collapse-toggle-all.is-collapsed{
 	transform:rotate(-90deg);
 }
+/* bouton "+ פרק" : texte blanc, fin contour blanc, sur le fond bleu de l'en-tete */
+.chapter-head-bar .chapter-add-chapter-btn{
+	background-color:transparent !important;
+	border:1px solid #ffffff;
+	color:#ffffff;
+	padding:3px 7px;
+	font-size:12px;
+}
 
-/* Bouton "+" pour ajouter une tache a ce chapitre, a cheval sur le bord bas de la barre bleue */
+/* Bouton "+" (ajouter une tache) : cercle a contour bleu, interieur transparent, centre sur l'axe B
+   et pose exactement sur le trait entre le chapitre et la 1re tache (moitie dans chaque ligne) */
 .chapter-add-task-btn{
 	position:absolute;
-	bottom:-13px;
-	right:41px;
-	transform:translateX(50%);
-	display:inline-flex;
-	align-items:center;
-	justify-content:center;
+	bottom:-12px;
+	right:50px;   /* centre = centre des numeros (mesure : 61px du bord de depart) */
+	width:22px;
+	height:22px;
+	box-sizing:border-box;
+	border:2px solid #1A5276;
+	border-radius:50%;
+	background:transparent;
+	display:inline-block;
 	cursor:pointer;
 	z-index:2;
 	line-height:0;
 }
+.chapter-add-task-btn img{ display:none; }
+.chapter-add-task-btn::before,
+.chapter-add-task-btn::after{
+	content:"";
+	position:absolute;
+	left:50%;
+	top:50%;
+	background:#1A5276;
+	transform:translate(-50%,-50%);
+}
+.chapter-add-task-btn::before{ width:10px; height:2px; }
+.chapter-add-task-btn::after{ width:2px; height:10px; }
 
-/* Poignee de glisser-depose pour reordonner les chapitres depuis meetings.php */
+/* Poignee de glisser-depose (6 points, 2 colonnes de 3), juste apres le triangle du chapitre */
 .meetings-chapter-drag-handle{
+	position:absolute;
+	top:50%;
+	right:42px;
+	transform:translateY(-50%);
 	display:inline-flex;
 	align-items:center;
 	justify-content:center;
-	width:18px;
+	width:14px;
 	height:18px;
 	cursor:grab;
 	touch-action:none;
 	color:#555;
-	font-size:12px;
-	margin-inline-end:4px;
-	vertical-align:middle;
+	font-size:13px;
 }
 .meetings-chapter-drag-handle:active{
 	cursor:grabbing;
 }
-/* Fleche de repli par chapitre (entre les 6 points et le nom) */
+/* Triangle de repli du chapitre : bleu, sans cadre, au bord de depart (axe A, sous le triangle global) */
 .chapter-collapse-toggle{
+	position:absolute;
+	top:0;
+	bottom:0;
+	right:-1px;
+	width:42px;
 	display:inline-flex;
 	align-items:center;
 	justify-content:center;
-	width:16px;
-	height:18px;
-	margin-inline:2px 6px;
 	cursor:pointer;
-	font-size:12px;
+	font-size:18px;
 	line-height:1;
-	color:#1b3a57;
+	color:#1A5276;
 	user-select:none;
-	vertical-align:middle;
 	transition:transform .12s ease;
 }
 .chapter-collapse-toggle.is-collapsed{
 	transform:rotate(-90deg);
 }
+/* nom du chapitre aligne sur le debut du texte de la colonne "נושא" */
+#meetings_table tr.bgColor-cbddec > td{
+	padding-inline-start:var(--mq-chapter-indent, 86px) !important;   /* valeur exacte calculee par placeTrackBadges() selon l'ecran */
+}
+
+/* Ligne de tache : 3 points verticaux a la place de la case a cocher (la case reste, invisible, et garde sa fonction) */
+#meetings_table td[id^="td_cbx_meetings_to_update_"]{
+	position:relative;
+}
+#meetings_table td[id^="td_cbx_meetings_to_update_"] > input.meetings_to_update_cbx{
+	position:absolute;
+	top:0;
+	left:0;
+	width:100%;
+	height:100%;
+	margin:0;
+	opacity:0;
+	cursor:pointer;
+	z-index:1;
+}
+/* ::before (et non ::after) : ::after est deja utilise par le calque vert de la ligne selectionnee (.row-darken td::after) */
+#meetings_table td[id^="td_cbx_meetings_to_update_"]::before{
+	content:"\22EE";
+	position:absolute;
+	top:50%;
+	left:50%;
+	transform:translate(-50%,-50%);
+	z-index:2;
+	font-size:22px;
+	line-height:1;
+	color:#6b7785;
+	pointer-events:none;
+}
+/* tache cochee : le relief existant (in-strong-relief : cadre rouge + agrandi de 5%) est garde, mais sur la case
+   des 3 points il ne les deplace plus (pas d'agrandissement, cadre de meme epaisseur) */
+#meetings_table td[id^="td_cbx_meetings_to_update_"].in-strong-relief,
+#meetings_table td[id^="td_count_"].in-strong-relief{
+	/* meme chose pour la case du numero : le numero et le rond rouge ne collent plus au bord et restent sur l'axe du "+" */
+	transform:none !important;
+	border-width:1px !important;
+	/* sans le halo rouge de 10px, qui debordait sur le numero et donnait l'impression qu'il collait au bord */
+	box-shadow:none !important;
+}
+/* repere provisoire d'une tache selectionnee (en attente de la decision du client) */
+#meetings_table td[id^="td_cbx_meetings_to_update_"]:has(> input:checked)::before{
+	color:#1A5276;
+	font-weight:900;
+}
+
+/* Leger espace egal en haut et en bas de chaque case de tache : rien (texte, remarque, rond) ne touche plus le trait,
+   et sur une ligne surlignee (verte) la bande autour de la boite blanche de la description est fine et symetrique.
+   Meme valeur pour toutes les cases -> colonnes alignees ; rien dans la boite de la description -> condition du defilement intacte. */
+#meetings_table tr[id^="row_"] > td{
+	padding-top:3px !important;
+	padding-bottom:3px !important;
+}
+
+/* Rond du responsable du suivi : separe du numero, place par placeTrackBadges() a la hauteur de la 1re ligne de suivi */
+#meetings_table td[id^="td_count_"]{
+	position:relative;
+}
+#meetings_table td[id^="td_count_"] .badge-circle-track{
+	position:absolute;
+	/* position de depart (centre sous le numero, axe B) ; la position exacte est posee par placeTrackBadges() */
+	right:14px;
+	top:auto;
+	bottom:4px;
+	transform:none;
+	margin:0 !important;
+}
+/* Ligne pointillee verticale (demande client) : descend du "+" du chapitre et passe derriere les numeros (axe B).
+   Simple image de fond en plus de la couleur existante : rien ne bouge ; position exacte posee par placeAxisLines(). */
+#meetings_table tr[id^="row_"] > td[id^="td_count_"]{
+	background-image:linear-gradient(to bottom, #9fb3c8 50%, transparent 50%);
+	background-size:1px 6px;
+	background-repeat:repeat-y;
+	background-position:var(--mq-axis-x, 50%) 0;
+}
+/* le bloc du numero ne coupe plus ce qui depasse : le numero peut etre legerement remonte pour laisser la place
+   au rond rouge sans etre rogne (le numero garde sa propre protection contre un texte trop long) */
+#meetings_table td[id^="td_count_"] > div{
+	overflow:visible !important;
+	/* bloc a la largeur interieure de la case (il faisait 40px fixes, plus large que la case : le numero etait decale de 3px
+	   vers "נושא" et presque colle a la bordure) -> numero vraiment centre dans sa case */
+	width:auto !important;
+	max-width:100% !important;
+	margin:0 !important;
+}
+/* un peu plus d'air de chaque cote du rond du numero (7px -> 4px de marge interieure horizontale) */
+#meetings_table td[id^="td_count_"] a[id^="task_actions_"]{
+	padding-left:4px !important;
+	padding-right:4px !important;
+}
 #meetings_table tbody.chapter-group.sortable-ghost{
 	opacity:0.4;
 }
 </style>
+<script>
+/* Affichage seulement (refonte 30/11) : le rond du responsable du suivi (colonne du numero) est place a la hauteur
+   de la 1re ligne de suivi de la meme tache ; sans suivi visible, il reste en bas de la case. Aucune logique changee. */
+(function(){
+	function firstLineCenter(el){
+		var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+		while((n = w.nextNode())){
+			if(!n.textContent.trim()) continue;
+			var r = document.createRange(); r.selectNodeContents(n);
+			var b = r.getClientRects()[0];
+			if(b && b.height) return b.top + b.height / 2;
+		}
+		var e = el.getBoundingClientRect();
+		return e.height ? e.top + Math.min(e.height, 22) / 2 : null;
+	}
+	// nom du chapitre aligne exactement sur le debut du texte de la colonne "נושא" (les marges changent selon l'ecran)
+	function alignChapterNames(){
+		var t = document.getElementById('meetings_table'); if(!t) return;
+		var ch = t.querySelector('tr.bgColor-cbddec > td'), su = null;
+		t.querySelectorAll('td[id^="td_subject_"]').forEach(function(s){ if(!su && s.getBoundingClientRect().width) su = s; });
+		if(!ch || !su) return;
+		var rtl = getComputedStyle(ch).direction === 'rtl', c = ch.getBoundingClientRect(), s = su.getBoundingClientRect();
+		var cs = getComputedStyle(ch), ss = getComputedStyle(su);
+		var off = rtl ? (c.right - parseFloat(cs.borderRightWidth)) - (s.right - parseFloat(ss.paddingRight))
+		              : (s.left + parseFloat(ss.paddingLeft)) - (c.left + parseFloat(cs.borderLeftWidth));
+		if(off > 0 && off < 300) t.style.setProperty('--mq-chapter-indent', off.toFixed(1) + 'px');
+	}
+	// ligne pointillee : exactement sous le centre reel du numero de chaque tache (axe B)
+	function placeAxisLines(){
+		document.querySelectorAll('#meetings_table tr[id^="row_"] > td[id^="td_count_"]').forEach(function(td){
+			var num = td.querySelector('a[id^="task_actions_"]'); if(!num) return;
+			var tdr = td.getBoundingClientRect(), nr = num.getBoundingClientRect(); if(!tdr.width || !nr.width) return;
+			var k = td.offsetWidth ? tdr.width / td.offsetWidth : 1; if(!(k > 0)) k = 1;
+			td.style.setProperty('--mq-axis-x', ((nr.left + nr.width / 2 - tdr.left) / k - td.clientLeft - 0.5).toFixed(1) + 'px');
+		});
+	}
+	function placeTrackBadges(){
+		alignChapterNames();
+		placeAxisLines();
+		document.querySelectorAll('#meetings_table td[id^="td_count_"] .badge-circle-track').forEach(function(b){
+			var td = b.closest('td'); if(!td) return;
+			var tdr = td.getBoundingClientRect(); if(!tdr.height) return;
+			// case agrandie par le relief d'une tache cochee (scale 1.05) : on ramene les mesures a l'echelle de la case
+			var k = td.offsetWidth ? tdr.width / td.offsetWidth : 1; if(!(k > 0)) k = 1;
+			var bh = b.offsetHeight || 18;
+			var tr = td.parentElement, line = null;
+			tr.querySelectorAll('[id^="div-tracking-remarks-"]').forEach(function(d){ if(!line && d.getBoundingClientRect().height) line = d; });
+			var c = line ? firstLineCenter(line) : null;
+			var num = td.querySelector('a[id^="task_actions_"]');
+			if(num) num.style.transform = '';                       // position d'origine du numero avant le calcul
+			// le rond se place par rapport a son parent de positionnement reel : la case, ou son bloc interieur quand la
+			// ligne est selectionnee (.row-darken td > * { position:relative }) -> toutes les mesures sont faites par rapport a lui
+			var op = b.offsetParent || td, opr = op.getBoundingClientRect();
+			function y(v){ return (v - opr.top) / k - op.clientTop; }   // position verticale ecran -> position dans le parent
+			var minTop = y(tdr.top) + 3, maxTop = y(tdr.bottom) - bh - 4;   // au moins 3px du trait (bordure comprise), comme le reste de la case
+			var top = (c === null) ? maxTop : Math.max(minTop, Math.min(y(c) - bh / 2, maxTop));
+			// jamais colle au numero : au moins 4px d'ecart ; si la case est trop basse, le numero remonte juste ce qu'il faut
+			if(num && num.getBoundingClientRect().height){
+				var nr = num.getBoundingClientRect();
+				// centre horizontal exactement sous le centre reel du numero
+				// position calculee directement (pas de decalage -50% qui pouvait sauter) : centre du rond = centre du numero
+				var bw = b.offsetWidth || 18;
+				b.style.setProperty('right', 'auto', 'important');
+				b.style.setProperty('left', ((nr.left + nr.width / 2 - opr.left) / k - op.clientLeft - bw / 2) + 'px', 'important');
+				b.style.setProperty('transform', 'none', 'important');
+				var need = y(nr.bottom) + 4;
+				if(top < need) top = Math.min(need, maxTop);
+				var over = need - top;
+				if(over > 0) num.style.transform = 'translateY(-' + Math.ceil(over) + 'px)';
+			}
+			b.style.bottom = 'auto';
+			b.style.top = top + 'px';
+		});
+	}
+	var pending = false;
+	function schedule(){ if(pending) return; pending = true; setTimeout(function(){ pending = false; placeTrackBadges(); }, 16); }
+	window.placeTrackBadges = schedule;
+	window.addEventListener('load', schedule);
+	window.addEventListener('resize', schedule);
+	document.addEventListener('DOMContentLoaded', function(){
+		schedule();
+		var t = document.getElementById('meetings_table');
+		if(t && window.ResizeObserver) new ResizeObserver(schedule).observe(t);
+		document.addEventListener('change', function(e){ if(e.target && e.target.id === 'toggle_switch_track') setTimeout(schedule, 0); });
+		// apres un clic (cocher une tache = relief "in-strong-relief", repli, etc.) : recaler les ronds une fois l'affichage mis a jour
+		document.addEventListener('click', function(){ setTimeout(schedule, 30); }, true);
+	});
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <script>
 /* Repli / depli des taches par chapitre. 100% cote client, aucune modif serveur/DB.
@@ -6447,18 +6672,19 @@ $(function() {
 
 		var label = (header.textContent || '').trim();
 
-		var grip = document.createElement('span');
-		grip.className = 'meetings-chapter-drag-handle';
-		grip.innerHTML = '<i class="fa-solid fa-grip-horizontal"></i>';
-		grip.title = 'גרור לשינוי סדר הפרקים';
-		td.insertBefore(grip, td.firstChild);
-
-		// Fleche de repli du chapitre, entre les 6 points et le nom
+		// Triangle de repli du chapitre, au bord de depart de la ligne (sous le triangle global de l'en-tete)
 		var toggle = document.createElement('span');
 		toggle.className = 'chapter-collapse-toggle';
-		toggle.textContent = '▾';
+		toggle.textContent = '▼';
 		toggle.title = 'פתח / סגור פרק';
-		td.insertBefore(toggle, grip.nextSibling);
+		td.insertBefore(toggle, td.firstChild);
+
+		// Poignee 6 points (2 colonnes de 3) pour glisser le chapitre, juste apres le triangle
+		var grip = document.createElement('span');
+		grip.className = 'meetings-chapter-drag-handle';
+		grip.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>';
+		grip.title = 'גרור לשינוי סדר הפרקים';
+		td.insertBefore(grip, toggle.nextSibling);
 
 		var nameLink = td.querySelector('.chapter-name-link');
 
