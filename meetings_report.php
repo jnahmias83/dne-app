@@ -743,25 +743,25 @@ $html1_body.='<!--MQHEAD-->';   // repere invisible : debut du tableau des tache
 $html1_body.= '<table dir="'.$dir_table.'" style="'.$style_table.'"><tr><td></td></tr><tr><td width="1%">&nbsp;</td><td><table cellpadding="4">';
 $html1_body.='<!--MQHROW-->';   // repere invisible : ligne des titres de colonnes
 $html1_body.='<tr style="background-color:#0E3C5D;color:#ffffff;font-size:11px;">';
-$html1_body.='<th width="'.@$count_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['count']??'').'&#x2116;</th>';
+$html1_body.='<th width="'.@$count_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['count']??'').'&#x2116;</th>';
 if(in_array('subject',$columns_list_array))
-  $html1_body.='<th width="'.@$subject_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['subject']??'').$subject_domain_header.'</th>';
+  $html1_body.='<th width="'.@$subject_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['subject']??'').$subject_domain_header.'</th>';
 if(in_array('area',$columns_list_array))
-  $html1_body.='<th width="'.@$area_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['area']??'').$area_subject_header.'</th>';
+  $html1_body.='<th width="'.@$area_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['area']??'').$area_subject_header.'</th>';
 if(in_array('description',$columns_list_array))
-  $html1_body.='<th width="'.@$description_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['description']??'').$description_header.'</th>';
+  $html1_body.='<th width="'.@$description_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['description']??'').$description_header.'</th>';
 if(in_array('_task',$columns_list_array))
-  $html1_body.='<th width="'.@$task_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task']??'').$task_type_header.'</th>';
+  $html1_body.='<th width="'.@$task_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task']??'').$task_type_header.'</th>';
 if(in_array('responsible',$columns_list_array))
-  $html1_body.='<th width="'.@$responsible_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['responsible']??'').$responsible_header.'</th>';
+  $html1_body.='<th width="'.@$responsible_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['responsible']??'').$responsible_header.'</th>';
 if(in_array('pass on',$columns_list_array))
-  $html1_body.='<th width="'.@$pass_on_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['pass_on']??'').$transfer_confirm_header.'</th>';
+  $html1_body.='<th width="'.@$pass_on_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['pass_on']??'').$transfer_confirm_header.'</th>';
 if(in_array('task creation',$columns_list_array))
-  $html1_body.='<th width="'.@$task_creation_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task_creation']??'').$task_creation_date_header.'</th>';
+  $html1_body.='<th width="'.@$task_creation_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task_creation']??'').$task_creation_date_header.'</th>';
 if(in_array('destination date',$columns_list_array))
-  $html1_body.='<th width="'.@$destination_date_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['destination_date']??'').$destination_date_header.'</th>';
+  $html1_body.='<th width="'.@$destination_date_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['destination_date']??'').$destination_date_header.'</th>';
 if(in_array('progress status',$columns_list_array))
-  $html1_body.='<th width="'.@$progress_status_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['progress_status']??'').$progress_status_header.'</th>';
+  $html1_body.='<th width="'.@$progress_status_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['progress_status']??'').$progress_status_header.'</th>';
 $html1_body.='</tr>';
 
 if($id_custom_report > 0 || ($id_rdv_report > 0 && $is_specific_filter)){
@@ -1674,25 +1674,25 @@ $html2_body.= '<div class="row">';
 $html2_body.= '<div class="col-md-12">';
 $html2_body.= '<table dir="'.$dir_table.'" style="'.$style_table.'"><tr><td width="1%">&nbsp;</td><td><table cellpadding="4">';
 $html2_body.='<tr style="background-color:#0E3C5D;color:#ffffff;font-size:11px;">';
-$html2_body.='<th width="'.@$count_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['count']??'').'&#x2116;</th>';
+$html2_body.='<th width="'.@$count_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['count']??'').'&#x2116;</th>';
 if(in_array('subject',$columns_list_array))
-  $html2_body.='<th width="'.@$subject_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['subject']??'').$subject_domain_header.'</th>';
+  $html2_body.='<th width="'.@$subject_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['subject']??'').$subject_domain_header.'</th>';
 if(in_array('area',$columns_list_array))
-  $html2_body.='<th width="'.@$area_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['area']??'').$area_subject_header.'</th>';
+  $html2_body.='<th width="'.@$area_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['area']??'').$area_subject_header.'</th>';
 if(in_array('description',$columns_list_array))
-  $html2_body.='<th width="'.@$description_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['description']??'').$description_header.'</th>';
+  $html2_body.='<th width="'.@$description_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['description']??'').$description_header.'</th>';
 if(in_array('_task',$columns_list_array))
-  $html2_body.='<th width="'.@$task_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['task']??'').$task_type_header.'</th>';
+  $html2_body.='<th width="'.@$task_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['task']??'').$task_type_header.'</th>';
 if(in_array('responsible',$columns_list_array))
-  $html2_body.='<th width="'.@$responsible_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['responsible']??'').$responsible_header.'</th>';
+  $html2_body.='<th width="'.@$responsible_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['responsible']??'').$responsible_header.'</th>';
 if(in_array('pass on',$columns_list_array))
-  $html2_body.='<th width="'.@$pass_on_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['pass_on']??'').$transfer_confirm_header.'</th>';
+  $html2_body.='<th width="'.@$pass_on_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['pass_on']??'').$transfer_confirm_header.'</th>';
 if(in_array('task creation',$columns_list_array))
-  $html2_body.='<th width="'.@$task_creation_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task_creation']??'').$task_creation_date_header.'</th>';
+  $html2_body.='<th width="'.@$task_creation_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['task_creation']??'').$task_creation_date_header.'</th>';
 if(in_array('destination date',$columns_list_array))
-  $html2_body.='<th width="'.@$destination_date_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['destination_date']??'').$destination_date_header.'</th>';
+  $html2_body.='<th width="'.@$destination_date_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:10px;font-weight:bold;">'.(@$header_pad_lines['destination_date']??'').$destination_date_header.'</th>';
 if(in_array('progress status',$columns_list_array))
-  $html2_body.='<th width="'.@$progress_status_width.'" style="text-align:center;border:1px solid #D6D2D2;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['progress_status']??'').$progress_status_header.'</th>';
+  $html2_body.='<th width="'.@$progress_status_width.'" style="text-align:center;border:1px solid #0E3C5D;font-size:11px;font-weight:bold;">'.(@$header_pad_lines['progress_status']??'').$progress_status_header.'</th>';
 $html2_body.='</tr>';
 
 $is_html2_appears = false;

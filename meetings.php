@@ -1253,7 +1253,7 @@ include 'menu_tasks.php';
 					        <col style="width:40px;">
 					    </colgroup>
 								<tr class="bgColor-f2f6f9 height50" style="height:56px;">
-									<th colspan="2" class="border-top-white <?=@$border_cell_table_start?> no-border-right alignCenter" style="overflow:visible;position:relative;<?=(@$dir=='rtl')?'border-left':'border-right'?>:1px solid white!important;">
+									<th colspan="2" class="border-top-white <?=@$border_cell_table_start?> no-border-right alignCenter" style="overflow:visible;position:relative;<?=(@$dir=='rtl')?'border-left':'border-right'?>:1px solid #0E3C5D!important;">
 										<div style="display:flex;flex-direction:column;align-items:center;gap:3px;position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:3;">
 											<a class="chapter-add-chapter-btn bgColor-1A5276" onclick="location.href='chapters.php?project_id=<?=@$project_id?>'"><?=(@$dir=='rtl')?'הוסף פרק':'Add chapter'?></a>
 											<span id="collapse_all_chapters_btn" class="chapter-collapse-toggle-all" title="<?=(@$dir=='rtl')?'כווץ / הרחב את כל הפרקים':'Collapse / expand all chapters'?>">▾</span>
@@ -5391,6 +5391,11 @@ td[id^="td_area_"] > div {
 #meetings_table tr.bgColor-f2f6f9 th {
     background-color: #0E3C5D !important;
     color: #ffffff !important;
+}
+/* plus de traits verticaux clairs entre les titres : bordures peintes de la couleur du fond (largeur gardee, rien ne bouge) */
+#meetings_table tr.bgColor-f2f6f9 th {
+    border-left-color: #0E3C5D !important;
+    border-right-color: #0E3C5D !important;
 }
 
 #meetings_table th {
