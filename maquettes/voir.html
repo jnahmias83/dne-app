@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>DNE Mockup</title>
+<style>
+/* Page d'affichage ouverte depuis la galerie : la maquette en plein ecran + son numero encadre (les maquettes ne sont pas modifiees) */
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.mq-num{position:fixed;left:12px;bottom:12px;z-index:10;pointer-events:none;display:inline-flex;align-items:center;gap:6px;
+  min-width:30px;height:28px;padding:0 9px;box-sizing:border-box;border:2px solid #1a5276;border-radius:8px;background:rgba(255,255,255,.92);
+  color:#1a5276;font:700 15px Segoe UI,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+</style></head><body>
+<iframe id="mq" title="mockup"></iframe>
+<span class="mq-num" id="num"></span>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || '', n = q.get('n') || '', lang = (q.get('lang') || '').toUpperCase();
+  // seulement une maquette de ce dossier (nom simple en .html) et un numero court : rien d'autre n'est accepte
+  if(!/^[a-z0-9_]+\.html$/i.test(p) || p === 'voir.html'){ document.body.innerHTML = '<p style="font:16px Arial;padding:20px">Mockup not found. <a href="galerie.html">Gallery</a></p>'; return; }
+  if(!/^[0-9]{1,3}[a-z]?$/i.test(n)) n = '';
+  document.getElementById('mq').src = p + (lang === 'EN' ? '?lang_screen=EN' : '');
+  var b = document.getElementById('num');
+  if(n){ b.textContent = n; document.title = n + ' - ' + p.replace('.html','').replace(/_/g,' '); } else { b.remove(); }
+})();
+</script>
+</body></html>

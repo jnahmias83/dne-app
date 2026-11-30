@@ -56,8 +56,10 @@ function runSteps(frame, steps){
 }
 function addCard(grid, href, label, sub, steps, num){
   var card = document.createElement('div'); card.className = 'card';
-  card.innerHTML = '<div class="thumb"><iframe loading="lazy" tabindex="-1" title="' + label + '"></iframe><a href="' + href + '" target="_blank" aria-label="' + label + '"></a></div>'
-                 + '<div class="name"><span class="lbl"><span class="num">' + num + '</span><a href="' + href + '" target="_blank">' + label + '</a></span><small>' + sub + '</small></div>';
+  // au clic : la maquette s'ouvre dans voir.html, en plein ecran, avec son numero encadre dans un coin
+  var open = 'voir.html?p=' + encodeURIComponent(href) + '&n=' + encodeURIComponent(num) + (LANG === 'EN' ? '&lang=EN' : '');
+  card.innerHTML = '<div class="thumb"><iframe loading="lazy" tabindex="-1" title="' + label + '"></iframe><a href="' + open + '" target="_blank" aria-label="' + label + '"></a></div>'
+                 + '<div class="name"><span class="lbl"><span class="num">' + num + '</span><a href="' + open + '" target="_blank">' + label + '</a></span><small>' + sub + '</small></div>';
   var f = card.querySelector('iframe');
   if(steps) f.addEventListener('load', function(){ setTimeout(function(){ runSteps(f, steps.split('|')); }, 1200); }, {once:true});
   f.src = withLang(href);
