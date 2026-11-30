@@ -19,6 +19,9 @@ h2 span{color:#8a96a3;font-weight:400;font-size:14px}
 .name a{color:#1a5276;font-weight:600;text-decoration:none}
 .name a:hover{text-decoration:underline}
 .name small{color:#8a96a3}
+/* numero de la maquette (1 a 70, dans l'ordre de la liste), encadre ; les popups reprennent le numero de leur maquette + une lettre */
+.name .num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;box-sizing:border-box;border:1.5px solid #1a5276;border-radius:6px;color:#1a5276;font-weight:700;font-size:13px;margin-inline-end:8px}
+.name .lbl{display:flex;align-items:center;min-width:0}
 @media print{ .sub a{display:none} .card{break-inside:avoid} }
 </style></head><body><div class="wrap">
 <h1>DNE Mockups - Gallery</h1>
@@ -51,10 +54,10 @@ function runSteps(frame, steps){
     setTimeout(next, 900);
   })();
 }
-function addCard(grid, href, label, sub, steps){
+function addCard(grid, href, label, sub, steps, num){
   var card = document.createElement('div'); card.className = 'card';
   card.innerHTML = '<div class="thumb"><iframe loading="lazy" tabindex="-1" title="' + label + '"></iframe><a href="' + href + '" target="_blank" aria-label="' + label + '"></a></div>'
-                 + '<div class="name"><a href="' + href + '" target="_blank">' + label + '</a><small>' + sub + '</small></div>';
+                 + '<div class="name"><span class="lbl"><span class="num">' + num + '</span><a href="' + href + '" target="_blank">' + label + '</a></span><small>' + sub + '</small></div>';
   var f = card.querySelector('iframe');
   if(steps) f.addEventListener('load', function(){ setTimeout(function(){ runSteps(f, steps.split('|')); }, 1200); }, {once:true});
   f.src = withLang(href);
@@ -69,9 +72,9 @@ fetch('index.html', {cache:'no-store'}).then(function(r){ return r.text(); }).th
     var grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
     ul.querySelectorAll('a').forEach(function(a){
       var href = a.getAttribute('href'), label = a.textContent; total++;
-      addCard(grid, href, label, href);
-      (POPUPS[href] || []).forEach(function(p){
-        addCard(grid, href, label + ' – ' + p[0], 'popup', p[1]);
+      addCard(grid, href, label, href, null, total);
+      (POPUPS[href] || []).forEach(function(p, k){
+        addCard(grid, href, label + ' – ' + p[0], 'popup', p[1], total + 'abcdefghij'.charAt(k));
       });
     });
   });
