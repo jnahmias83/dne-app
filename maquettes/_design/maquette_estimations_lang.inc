@@ -3,6 +3,7 @@
    Sur le site, la page se recharge dans la langue choisie (PHP). Ici rien n'est enregistre ni recharge :
    on garde les 2 versions de la page (copiees du site) et la liste #lang passe de l'une a l'autre. */
 </style>
+<input type="hidden" id="lang_screen" value="HE" /><!-- le code de design des maquettes rhabille la page apres un changement de langue quand ce champ existe -->
 <template id="mq-est-HE">	
 			<div class="container">
 			    <div class="row alignCenter marginTop25">
