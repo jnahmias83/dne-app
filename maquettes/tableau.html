@@ -6363,14 +6363,6 @@ $(function() {
 	transform:none;
 	margin:0 !important;
 }
-/* Ligne pointillee verticale (demande client) : descend du "+" du chapitre et passe derriere les numeros (axe B).
-   Simple image de fond en plus de la couleur existante : rien ne bouge ; position exacte posee par placeAxisLines(). */
-#meetings_table tr[id^="row_"] > td[id^="td_count_"]{
-	background-image:linear-gradient(to bottom, #9fb3c8 50%, transparent 50%);
-	background-size:1px 6px;
-	background-repeat:repeat-y;
-	background-position:var(--mq-axis-x, 50%) 0;
-}
 /* le bloc du numero ne coupe plus ce qui depasse : le numero peut etre legerement remonte pour laisser la place
    au rond rouge sans etre rogne (le numero garde sa propre protection contre un texte trop long) */
 #meetings_table td[id^="td_count_"] > div{
@@ -6417,18 +6409,8 @@ $(function() {
 		              : (s.left + parseFloat(ss.paddingLeft)) - (c.left + parseFloat(cs.borderLeftWidth));
 		if(off > 0 && off < 300) t.style.setProperty('--mq-chapter-indent', off.toFixed(1) + 'px');
 	}
-	// ligne pointillee : exactement sous le centre reel du numero de chaque tache (axe B)
-	function placeAxisLines(){
-		document.querySelectorAll('#meetings_table tr[id^="row_"] > td[id^="td_count_"]').forEach(function(td){
-			var num = td.querySelector('a[id^="task_actions_"]'); if(!num) return;
-			var tdr = td.getBoundingClientRect(), nr = num.getBoundingClientRect(); if(!tdr.width || !nr.width) return;
-			var k = td.offsetWidth ? tdr.width / td.offsetWidth : 1; if(!(k > 0)) k = 1;
-			td.style.setProperty('--mq-axis-x', ((nr.left + nr.width / 2 - tdr.left) / k - td.clientLeft - 0.5).toFixed(1) + 'px');
-		});
-	}
 	function placeTrackBadges(){
 		alignChapterNames();
-		placeAxisLines();
 		document.querySelectorAll('#meetings_table td[id^="td_count_"] .badge-circle-track').forEach(function(b){
 			var td = b.closest('td'); if(!td) return;
 			var tdr = td.getBoundingClientRect(); if(!tdr.height) return;
