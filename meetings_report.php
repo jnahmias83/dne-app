@@ -521,7 +521,7 @@ class PDF extends TCPDF {
 		// 3 cases sur toute la largeur : la partie de droite collee au bord droit, celle de gauche au bord gauche,
 		// la pagination au centre ; disposition selon le vrai sens du PDF (droite-a-gauche en hebreu), en paysage comme en portrait.
 		$footer_w = $this->getPageWidth() - $this->lMargin - $this->rMargin;
-		$footer_mid = $this->GetStringWidth('Page 999 of 999') + 6;   // case de pagination a la largeur de son texte
+		$footer_mid = $this->GetStringWidth('Page 999 of 999') + 10;   // case de pagination a la largeur de son texte (+ marge)
 		$footer_side = ($footer_w - $footer_mid) / 2;
 		$footer_al = $this->getRTL() ? array('R', 'L') : array('L', 'R');   // RTL : projet au bord droit ; LTR : projet au bord gauche
 		$this->mqFooterCell($footer_side, $project_name, $footer_al[0]);
@@ -531,12 +531,19 @@ class PDF extends TCPDF {
 	}
 
 	// texte trop long pour sa case (ex. nom de fichier) : police reduite juste pour lui, jamais de chevauchement avec la pagination
+	// (8 mm de marge dans la case : meme un nom de fichier tres long garde un ecart visible avec "Page n of m")
 	function mqFooterCell($w, $txt, $align){
 		$fs = 10;
 		$this->SetFont('freesans', '', $fs);
-		while($fs > 6 && $this->GetStringWidth($txt) > $w - 2){
+		while($fs > 6 && $this->GetStringWidth($txt) > $w - 8){
 			$fs -= 0.5;
 			$this->SetFont('freesans', '', $fs);
+		}
+		// encore trop long a la plus petite police : on raccourcit avec "…" plutot que de chevaucher la pagination
+		if($this->GetStringWidth($txt) > $w - 8){
+			while(mb_strlen($txt, 'UTF-8') > 4 && $this->GetStringWidth($txt.'…') > $w - 8)
+				$txt = mb_substr($txt, 0, mb_strlen($txt, 'UTF-8') - 1, 'UTF-8');
+			$txt .= '…';
 		}
 		$this->Cell($w, 10, $txt, 0, 0, $align);
 		$this->SetFont('freesans', '', 10);
