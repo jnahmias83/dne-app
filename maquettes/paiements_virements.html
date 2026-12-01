@@ -631,6 +631,7 @@
 .mq-bt .mq-nav a:hover { background-color:rgba(255,255,255,0.18); }
 .mq-bt .mq-nav a.mq-cur { background-color:#e8f3df; color:#1a3d2a; font-weight:700; }
 .mq-bt .mq-nav a i { font-size:16px; }
+.mq-bt .mq-nav .mq-sepv { color:#fff; font-size:16px; user-select:none; }   /* « | » blanc, comme li.separator du menu des taches */
 .mq-bt .mq-ham { display:block; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
 .mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .mq-bt .mq-actions a { margin-left:0 !important; }
@@ -673,7 +674,10 @@
   var cur = SAME[me] || me;
   function link(it){ var a = document.createElement('a'); a.href = B + it[2]; a.innerHTML = '<i class="fa-solid ' + it[1] + '"></i><span></span>'; a.querySelector('span').textContent = it[0]; if(it[2] === cur) a.className = 'mq-cur'; return a; }
   var nav = document.createElement('div'); nav.className = 'mq-nav';
-  NAV.forEach(function(it){ nav.appendChild(link(it)); });
+  NAV.forEach(function(it, i){
+    if(i){ var sp = document.createElement('span'); sp.className = 'mq-sepv'; sp.textContent = '|'; nav.appendChild(sp); }   // separateur comme le menu des taches
+    nav.appendChild(link(it));
+  });
   var panel = document.createElement('div'); panel.className = 'mq-panel';
   NAV.forEach(function(it){ panel.appendChild(link(it)); });
   var sep = document.createElement('div'); sep.className = 'mq-sep'; panel.appendChild(sep);
