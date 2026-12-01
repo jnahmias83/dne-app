@@ -556,94 +556,78 @@
 
 
 <style id="maquette-menu-budget">
-/* ===== MAQUETTE - menu budget avec la meme logique que le menu du projet (menu_tasks.php) =====
-   icone au-dessus du libelle, page courante en surbrillance, hamburger en 3 paliers ; memes liens */
-.mq-bt { height:auto !important; min-height:60px; display:flex; align-items:center; flex-wrap:wrap; padding:0 20px; direction:rtl; position:relative;
-  width:100vw; max-width:100vw; box-sizing:border-box; }   /* la barre reste a la largeur de l'ecran meme si un tableau elargit la page */
-.mq-bt .menu-list, .mq-bt .mq-preview { list-style:none; display:flex; margin:0; padding:0; align-items:center; flex-grow:1; justify-content:center; gap:10px; color:#fff; }
-.mq-bt .mq-preview { display:none; }
-.mq-bt .menu-list li a, .mq-bt .mq-preview li a { display:flex; flex-direction:column; align-items:center; gap:3px; color:#fff; text-decoration:none;
-  font-size:14px; padding:4px 8px; border-radius:8px; white-space:nowrap; }
-.mq-bt .menu-list li a i, .mq-bt .mq-preview li a i { font-size:17px; }
-.mq-bt .menu-list li a:hover, .mq-bt .mq-preview li a:hover { background-color:rgba(255,255,255,0.18); }
-.mq-bt .menu-item-current { background-color:rgba(255,255,255,0.18); font-weight:700; }
-.mq-bt li.separator { color:#fff; user-select:none; }
-.mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; margin-right:auto; }   /* toujours colles a gauche, comme le menu du projet */
+/* ===== MAQUETTE - menu du budget selon la reference du client (SPEC_HE v2.0 §3, navigation_reference) =====
+   de droite a gauche : hamburger, הזמנות ותשלומים, תשלומים לביצוע, מעקב תקציבי, אומדנים והצעות מחיר ; ספקים / משימות a gauche.
+   Le hamburger contient les memes 4 ecrans + les tableaux de recapitulation (הזמנות, חשבונות, תשלומים, חשבוניות חסרות).
+   Pas de compteurs d'alertes : le cahier n'accepte que de vrais compteurs (a brancher sur le site). */
+.mq-bt { height:auto !important; min-height:60px; display:flex; align-items:center; flex-wrap:nowrap; padding:0 16px; direction:rtl; position:relative;
+  width:100vw; max-width:100vw; box-sizing:border-box; gap:10px; }
+.mq-bt > ul.menu-list { display:none !important; }   /* l'ancienne liste du site est remplacee dans la maquette */
+.mq-bt .mq-nav { list-style:none; display:flex; margin:0; padding:0; align-items:center; flex:1 1 auto; justify-content:center; gap:10px; min-width:0; overflow:hidden; }
+.mq-bt .mq-nav a, .mq-bt .mq-panel a { display:inline-flex; align-items:center; gap:7px; color:#fff; text-decoration:none; font-size:14px; padding:6px 12px;
+  border-radius:8px; white-space:nowrap; }
+.mq-bt .mq-nav a:hover { background-color:rgba(255,255,255,0.18); }
+.mq-bt .mq-nav a.mq-cur { background-color:#e8f3df; color:#1a3d2a; font-weight:700; }
+.mq-bt .mq-nav a i { font-size:16px; }
+.mq-bt .mq-ham { display:block; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
+.mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .mq-bt .mq-actions a { margin-left:0 !important; }
-/* boutons ספקים / משימות : meme taille que ספקים / תקציב du menu du projet a toutes les largeurs
-   (l'ancien menu budget les reduisait jusqu'a 7px sur petit ecran : illisibles) */
 .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { font-size:14px !important; padding:5px 15px !important; border:1px solid #fff; border-radius:10px; }
-@media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 5px !important; } }
-.mq-ham { display:none; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 8px; }
-/* palier 2 : 3 premiers + hamburger */
-.mq-bt.mq-preview-on .mq-preview { display:flex; }
-.mq-bt.mq-preview-on .menu-list:not(.open), .mq-bt.mq-collapsed .menu-list:not(.open) { display:none; }
-.mq-bt.mq-preview-on .mq-ham, .mq-bt.mq-collapsed .mq-ham { display:block; }
-/* menu ouvert (paliers 2 et 3) : memes regles que menu_tasks.php (.topbar-preview .menu-list.open) :
-   petit panneau a la largeur des libelles, colle a droite sous la barre, coins bas arrondis */
-.mq-bt .menu-list.open { display:flex; flex-direction:column; align-items:flex-end; position:absolute; top:100%; right:20px; left:auto; width:auto;
-  background-color:inherit; z-index:1000; padding:10px 15px; border-radius:0 0 10px 10px; gap:8px; flex-wrap:nowrap; flex-grow:0; }
-.mq-bt .menu-list.open li.separator { display:none; }
-.mq-bt .menu-list.open li { width:100%; }
-.mq-bt .menu-list.open li a { flex-direction:row; justify-content:flex-start; width:100%; box-sizing:border-box; gap:8px; padding:6px 10px; }
-.mq-bt.measuring .menu-list { display:flex !important; }
+/* panneau du hamburger : sous la barre, colle a droite */
+.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:12px; z-index:1000; background:#fff; border:1px solid #d6dbe0; border-radius:12px;
+  box-shadow:0 10px 28px rgba(30,45,60,.2); padding:8px; min-width:230px; width:max-content; direction:rtl; }
+.mq-bt .mq-panel.open { display:block; }
+.mq-bt .mq-panel a { color:#2d3a45; width:100%; box-sizing:border-box; font-size:14px; }
+.mq-bt .mq-panel a:hover { background:#eef3ea; }
+.mq-bt .mq-panel a.mq-cur { background:#e8f3df; font-weight:700; }
+.mq-bt .mq-panel a i { width:18px; text-align:center; color:#4d6b3c; }
+.mq-bt .mq-panel .mq-sep { border-top:1px solid #e3e6ea; margin:6px 4px; }
+.mq-bt .mq-panel .mq-cap { font-size:12px; color:#8a96a3; padding:2px 12px 4px; }
+@media (max-width:900px){ .mq-bt .mq-nav { display:none; } }   /* tablette / telephone : tout passe par le hamburger */
+@media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 6px !important; font-size:12px !important; } }
 </style>
 <script>
 (function(){
   var bar = Array.prototype.find.call(document.querySelectorAll('.topbar'), function(t){ return t.querySelector('.btn-tasks'); });
   if(!bar) return;
-  var ul = bar.querySelector('ul.menu-list');
-  var ICONS = { 'budget.php':'fa-coins', 'orders.php':'fa-file-signature', 'accounts.php':'fa-file-invoice', 'payments.php':'fa-money-bill-wave',
-    'payments_wires.php':'fa-money-check', 'payments_missing_invoice.php':'fa-triangle-exclamation', 'budget_costs_eval.php':'fa-calculator' };
-  // page courante (dans la maquette : d'apres le nom du fichier de maquette)
-  var MAP = { 'budget':'budget.php', 'commandes':'orders.php', 'commande_form':'orders.php', 'comptes':'accounts.php', 'compte_form':'accounts.php',
-    'comptes_paiements':'budget.php', 'paiements':'payments.php', 'paiement_form':'payments.php', 'paiements_virements':'payments_wires.php',
-    'paiements_sans_facture':'payments_missing_invoice.php', 'budget_estimations':'budget_costs_eval.php', 'estimation_ajout':'budget_costs_eval.php', 'menu_budget':'budget.php' };
-  var me = (location.pathname.split('/').pop() || '').replace('.html', '');
-  var current = MAP[me] || (location.pathname.split('/').pop() || '');
-  ul.querySelectorAll('li > a').forEach(function(a){
-    var page = (a.getAttribute('href') || '').split('?')[0];
-    var label = a.textContent.trim();
-    a.innerHTML = '<i class="fa-solid ' + (ICONS[page] || 'fa-circle') + '"></i><span></span>';
-    a.querySelector('span').textContent = label;
-    if(page === current) a.classList.add('menu-item-current');
-  });
+  var old = bar.querySelector('ul.menu-list');
+  var B = 'maquettes/';   // les pages de la maquette (base href="/")
+  var NAV = [   // barre verte, dans l'ordre de la reference (de droite a gauche)
+    ['הזמנות ותשלומים', 'fa-file-invoice-dollar', 'commandes.html'],
+    ['תשלומים לביצוע', 'fa-money-check', 'paiements_virements.html'],
+    ['מעקב תקציבי', 'fa-coins', 'budget_suivi.html'],
+    ['אומדנים והצעות מחיר', 'fa-calculator', 'budget_estimations.html']
+  ];
+  var TABLES = [   // tableaux de recapitulation : seulement dans le hamburger
+    ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
+    ['חשבונות', 'fa-file-lines', 'comptes.html'],
+    ['תשלומים', 'fa-credit-card', 'paiements.html'],
+    ['חשבוניות חסרות', 'fa-triangle-exclamation', 'paiements_sans_facture.html'],
+    ['תקציב מסכם', 'fa-list-ol', 'budget_synthese.html'],
+    ['תקציב (המסך הקיים)', 'fa-table', 'budget.html']
+  ];
+  var me = (location.pathname.split('/').pop() || '');
+  var SAME = { 'commande_form.html':'commandes.html', 'comptes_paiements.html':'commandes.html', 'estimation_ajout.html':'budget_estimations.html', 'estimation_form.html':'budget_estimations.html', 'paiement_form.html':'paiements.html', 'compte_form.html':'comptes.html' };
+  var cur = SAME[me] || me;
+  function link(it){ var a = document.createElement('a'); a.href = B + it[2]; a.innerHTML = '<i class="fa-solid ' + it[1] + '"></i><span></span>'; a.querySelector('span').textContent = it[0]; if(it[2] === cur) a.className = 'mq-cur'; return a; }
+  var nav = document.createElement('div'); nav.className = 'mq-nav';
+  NAV.forEach(function(it){ nav.appendChild(link(it)); });
+  var panel = document.createElement('div'); panel.className = 'mq-panel';
+  NAV.forEach(function(it){ panel.appendChild(link(it)); });
+  var sep = document.createElement('div'); sep.className = 'mq-sep'; panel.appendChild(sep);
+  var cap = document.createElement('div'); cap.className = 'mq-cap'; cap.textContent = 'טבלאות ריכוז'; panel.appendChild(cap);
+  TABLES.forEach(function(it){ panel.appendChild(link(it)); });
+  var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
   bar.classList.add('mq-bt');
-  // boutons ספקים / משימות regroupes a gauche (memes liens)
   var act = document.createElement('div'); act.className = 'mq-actions';
   bar.querySelectorAll(':scope > a').forEach(function(a){ act.appendChild(a); });
+  bar.insertBefore(ham, bar.firstChild);
+  bar.insertBefore(nav, old ? old.nextSibling : null);
   bar.appendChild(act);
-  // hamburger + apercu des 3 premiers elements
-  var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
-  bar.insertBefore(ham, ul);
-  var prev = document.createElement('ul'); prev.className = 'mq-preview';
-  var items = ul.querySelectorAll(':scope > li');
-  for(var k = 0, n = 0; k < items.length && n < 3; k++){ var c = items[k].cloneNode(true); prev.appendChild(c); if(!items[k].classList.contains('separator')) n++; }
-  if(prev.lastElementChild && prev.lastElementChild.classList.contains('separator')) prev.removeChild(prev.lastElementChild);
-  bar.insertBefore(prev, ul);
-
-  // meme logique que checkTasksMenuOverflow() de menu_tasks.php
-  function oneLine(){
-    var kids = Array.prototype.filter.call(bar.children, function(el){ return getComputedStyle(el).display !== 'none'; });
-    if(!kids.length) return true;
-    var c0 = kids[0].offsetTop + kids[0].offsetHeight / 2;
-    return kids.every(function(el){ return Math.abs((el.offsetTop + el.offsetHeight / 2) - c0) < 5; });
-  }
-  function check(){
-    var wasOpen = ul.classList.contains('open');
-    bar.classList.remove('mq-collapsed', 'mq-preview-on'); ul.classList.remove('open');
-    if(oneLine()) return;                                   // 1. tout tient
-    // ecran tres etroit (telephone) : hamburger seul, aucun element visible (comme le menu du projet)
-    if(window.innerWidth < 600){ bar.classList.add('mq-collapsed'); if(wasOpen) ul.classList.add('open'); return; }
-    bar.classList.add('mq-preview-on');
-    if(oneLine()){ if(wasOpen) ul.classList.add('open'); return; }   // 2. 3 premiers + hamburger
-    bar.classList.remove('mq-preview-on'); bar.classList.add('mq-collapsed');   // 3. hamburger seul
-    if(wasOpen) ul.classList.add('open');
-  }
-  window.addEventListener('load', check); window.addEventListener('resize', check); setInterval(check, 500); check();
+  bar.appendChild(panel);
   document.addEventListener('click', function(e){
-    if(e.target === ham || ham.contains(e.target)) ul.classList.toggle('open');
-    else if(!ul.contains(e.target)) ul.classList.remove('open');
+    if(e.target === ham || ham.contains(e.target)) panel.classList.toggle('open');
+    else if(!panel.contains(e.target)) panel.classList.remove('open');
   });
 })();
 </script>

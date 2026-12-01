@@ -390,192 +390,80 @@
     }
 }
 </style>
-        <form method="post" action="" class="form-inline">	
-			<div class="container">
-			    <div class="row alignCenter marginTop25">
-					<div class="col-md-12">
-						<a href="projects.php"><img src="images/davidnahmias_logo.png" width="170px" height="170px" /></a>
-					</div>
-			    </div>
-			    <div class="row marginTop15 title">	
-					<div class="col-md-12">
-						<a id="a_project_title" class="text-decoration-none color-1A5276" href="budget.php?project_id=9&lang_screen=HE">
-						    <strong class="fontSize33 line-height-1em">ALG</strong>
-														<div class="fontSize26 font-weight-bold font-family-david cursor-pointer">פרוייקט חברת אלגרו , רח הנביאים, 29</div>
-												    </a>
-                                                <div class='fontSize26 font-weight-bold font-family-david cursor-pointer'>דו''ח אומדן תקציבי</div>
-                        					</div>
-			    </div>
-				<div class="margin-top-10-x-auto d-flex justify-content-center dir-rtl">
-					<div id="div_btns_eval" class="bgColorBrown pt-3 px-3 pb-3 rounded-4 d-flex flex-wrap justify-content-center gap-3">
-						<a class="border-black borderRadius10 padding-4x-4y bgColorWhite d-flex flex-column align-items-center justify-content-center text-decoration-none cursor-pointer" onclick="location.href='add_cost_eval.php?id=0&project_id=9&lang_screen=HE'">
-						  <i class='fa fa-plus'></i>
-						  <div>אומדן תקציבי</div>
-						</a>
-						<a class="text-decoration-none d-flex flex-column align-items-center" href="budget_costs_eval_report.php?project_id=9" target="_blank">
-						  <img src="images/file-pdf-solid.svg" width="70" height="40" /><strong class="font-family-david">דו''ח</strong>						</a>
-					</div>
-				</div>
-
-				<!-- choix de la langue : meme fonctionnement que les autres pages du budget (session seulement) -->
-				<div class="row marginTop20 alignCenter">
-					<div class="col-12">
-						<select id="lang" name="lang" class="width100 height35 border-color-initial" style="padding-left:10px;">
-						   <option value="HE" selected>עברית</option>
-						   <option value="EN" >English</option>
-						</select>
-					</div>
-				</div>
-
-			    		
-				<div class="row fontSize14 marginTop15 alignCenter">
-					<div align="center" class="col-md-12 mx-2">
-												<table border="1" dir="rtl">
-							<tr class="bgColorSilver height50">
-								<th class="alignCenter" width="30px;">מס'</th>
-								<th class="alignCenter" width="180px;">שם <br/> ספק</th>
-								<th class="alignCenter" width="120px">תחום <br/> ספק</th>
-								<th class="alignCenter" width="250px;">תאור</th>
-								<th class="alignCenter" width="120px;">הערכת עלויות</th>
-								<th class="alignCenter" width="90px;">תאריך <br/> הערכה</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-							</tr>
-		
-															<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=39&project_id=9&lang_screen=HE">1</a></td>
-									<td class="alignRight paddingRight5">20230824 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=39&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(39);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=40&project_id=9&lang_screen=HE">2</a></td>
-									<td class="alignRight paddingRight5">20230824 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=40&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(40);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=47&project_id=9&lang_screen=HE">3</a></td>
-									<td class="alignRight paddingRight5">20230831 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=47&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(47);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=34&project_id=9&lang_screen=HE">4</a></td>
-									<td class="alignRight paddingRight5">20221116 - Gardener - Eval - ALG</td>
-									<td class="alignRight paddingRight5">גנן</td>
-									<td class="alignRight paddingRight5">קיר ירוק + אדניות + גינון טרסות וקשטות</td>
-									<td class="alignRight paddingRight5"><span dir="ltr">400,000&#8362;</span></td>
-									<td class="alignRight paddingRight5">נוב 22</td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=34&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(34);" /></td>
-								</tr>
-														</table>		
-					</div>
-				</div>
-						</div>
-		</form> 
+        <form method="post" action="" class="form-inline"><div class="v2"><div class="v2-head"><div class="v2-proj">B16 – בלפור 16 | נתוני הדגמה</div><h1>אומדנים והצעות מחיר</h1><div class="v2-sub">29.11.2026 | סכומים בש״ח לפני מע״מ</div></div><div class="v2-demo">מוקאפ — נתוני הדגמה בלבד, שום דבר לא נשמר</div><div class="v2-tools"><span class="v2-btn prim" onclick="v2open('m-item')">+ סעיף חדש</span><span class="v2-btn" onclick="v2open('m-add')"><i class="fa-solid fa-calculator"></i> הוספת אומדן</span><a class="v2-btn" href="maquettes/budget_synthese.html">תקציב מסכם</a><a class="v2-btn" href="maquettes/budget_suivi.html">מעקב תקציבי</a><select class="v2-lang" id="v2-lang" title="שפה / Language"><option value="HE">HE</option><option value="EN">EN</option></select></div><div class="v2-chap">כללי</div><div class="v2-item"><div class="v2-item-h"><span class="t">01 | מערכת חשמל ותאורה</span><span class="fold" onclick="v2open('m-mat')" title="חומר לתמחור">📁 (0)</span><span class="menu" title="תפריט סעיף">⋯</span></div><div class="v2-scroll"><table class="v2t"><tr><th style="width:56px">בחירה</th><th>ספק / אומדן</th><th class="num">סכום ₪</th><th>מסמך</th><th>הערה</th></tr><tr class="est" data-name="אומדן ראשוני" data-amount="145,000"><td><input type="radio" name="pick_01" checked></td><td>אומדן ראשוני</td><td class="num">(145,000)</td><td>—</td><td><span class="note" title=""></span></td></tr><tr><td colspan="5"><span class="add" onclick="v2open('m-sup')">+ הוסף ספק</span></td></tr><tr class="sum"><td colspan="5"><span class="v2-sumtxt">תקציב נבחר: אומדן — 145,000 ₪</span></td></tr></table></div></div><div class="v2-item"><div class="v2-item-h"><span class="t">02 | ריהוט סלון</span><span class="fold" onclick="v2open('m-mat')" title="חומר לתמחור">📁 (1)</span><span class="menu" title="תפריט סעיף">⋯</span></div><div class="v2-scroll"><table class="v2t"><tr><th style="width:56px">בחירה</th><th>ספק / אומדן</th><th class="num">סכום ₪</th><th>מסמך</th><th>הערה</th></tr><tr class="est" data-name="אומדן ראשוני" data-amount="65,000"><td><input type="radio" name="pick_02" checked></td><td>אומדן ראשוני</td><td class="num">(65,000)</td><td>—</td><td><span class="note" title=""></span></td></tr><tr><td colspan="5"><span class="add" onclick="v2open('m-sup')">+ הוסף ספק</span></td></tr><tr class="sum"><td colspan="5"><span class="v2-sumtxt">תקציב נבחר: אומדן — 65,000 ₪</span></td></tr></table></div></div><div class="v2-chap">פרק 10 — עבודות ריצוף וחיפוי</div><div class="v2-item"><div class="v2-item-h"><span class="t">04 | ריצוף סלון</span><span class="fold" onclick="v2open('m-mat')" title="חומר לתמחור">📁 (3)</span><span class="menu" title="תפריט סעיף (פתיחה מחדש)">⋯</span></div><div class="v2-scroll"><table class="v2t"><tr><th>ספק</th><th class="num">סכום סופי</th><th>חוזה</th><th>היסטוריה</th></tr><tr class="closed"><td><span class="dots">⋮</span> <span class="sup">פסיפס ירושלים</span> 🔒 — נבחר מתוך 3 הצעות</td><td class="num">74,000 ₪</td><td><span class="pdf">PDF</span></td><td><span class="add" data-hist="h04">⌄ (3)</span></td></tr><tr class="hist" data-histof="h04" style="display:none"><td>אומדן ראשוני</td><td class="num">(85,000)</td><td>—</td><td>היסטוריה</td></tr><tr class="hist" data-histof="h04" style="display:none"><td>אבן ואריח</td><td class="num">82,000</td><td>PDF</td><td>היסטוריה</td></tr><tr class="hist" data-histof="h04" style="display:none"><td>פסיפס ירושלים</td><td class="num">76,500</td><td>PDF</td><td>היסטוריה</td></tr><tr class="hist" data-histof="h04" style="display:none"><td>ריצופי אופק</td><td class="num">79,000</td><td>—</td><td>היסטוריה</td></tr></table></div></div><div class="v2-item"><div class="v2-item-h"><span class="t">05 | ריצוף מרפסות</span><span class="fold" onclick="v2open('m-mat')" title="חומר לתמחור">📁 (1)</span><span class="menu" title="תפריט סעיף">⋯</span></div><div class="v2-scroll"><table class="v2t"><tr><th style="width:56px">בחירה</th><th>ספק / אומדן</th><th class="num">סכום ₪</th><th>מסמך</th><th>הערה</th></tr><tr class="est" data-name="אומדן ראשוני" data-amount="45,000"><td><input type="radio" name="pick_05"></td><td>אומדן ראשוני</td><td class="num">(45,000)</td><td>—</td><td><span class="note" title=""></span></td></tr><tr class="sel" data-name="אבן ואריח" data-amount="42,000"><td><input type="radio" name="pick_05" checked></td><td><span class="dots">⋮</span> <span class="sup">אבן ואריח</span></td><td class="num">42,000</td><td><span class="pdf">PDF</span></td><td><span class="note" title="כולל הובלה">כולל הובלה</span></td></tr><tr class="" data-name="פסיפס ירושלים" data-amount="44,500"><td><input type="radio" name="pick_05"></td><td><span class="dots">⋮</span> <span class="sup">פסיפס ירושלים</span></td><td class="num">44,500</td><td><span class="pdf">PDF</span></td><td><span class="note" title="לאחר הנחה">לאחר הנחה</span></td></tr><tr class="" data-name="ריצופי אופק" data-amount="46,000"><td><input type="radio" name="pick_05"></td><td><span class="dots">⋮</span> <span class="sup">ריצופי אופק</span></td><td class="num">46,000</td><td><span class="pdf none">+ PDF</span></td><td><span class="note" title="ממתין למסמך">ממתין למסמך</span></td></tr><tr><td colspan="5"><span class="add" onclick="v2open('m-sup')">+ הוסף ספק</span></td></tr><tr class="sum"><td colspan="5"><span class="v2-sumtxt">תקציב נבחר: אבן ואריח — 42,000 ₪ | נבחר מתוך 3 הצעות</span> <span class="v2-btn green" onclick="v2open('m-close')">סגור התקשרות</span></td></tr></table></div></div><div class="v2-chap">פרק 12 — עבודות אלומיניום</div><div class="v2-item"><div class="v2-item-h"><span class="t">07 | חלונות ודלתות חוץ</span><span class="fold" onclick="v2open('m-mat')" title="חומר לתמחור">📁 (2)</span><span class="menu" title="תפריט סעיף">⋯</span></div><div class="v2-scroll"><table class="v2t"><tr><th style="width:56px">בחירה</th><th>ספק / אומדן</th><th class="num">סכום ₪</th><th>מסמך</th><th>הערה</th></tr><tr class="est" data-name="אומדן ראשוני" data-amount="280,000"><td><input type="radio" name="pick_07"></td><td>אומדן ראשוני</td><td class="num">(280,000)</td><td>—</td><td><span class="note" title=""></span></td></tr><tr class="sel" data-name="אלומיניום הרכס" data-amount="265,000"><td><input type="radio" name="pick_07" checked></td><td><span class="dots">⋮</span> <span class="sup">אלומיניום הרכס</span></td><td class="num">265,000</td><td><span class="pdf">PDF</span></td><td><span class="note" title="כולל זכוכית בידודית">כולל זכוכית בידודית</span></td></tr><tr class="" data-name="חלונות ארבל" data-amount="292,000"><td><input type="radio" name="pick_07"></td><td><span class="dots">⋮</span> <span class="sup">חלונות ארבל</span></td><td class="num">292,000</td><td><span class="pdf">PDF</span></td><td><span class="note" title=""></span></td></tr><tr class="" data-name="אלומיניום מודרן" data-amount=""><td></td><td><span class="dots">⋮</span> <span class="sup">אלומיניום מודרן</span></td><td class="num">—</td><td><span class="pdf none">+ PDF</span></td><td><span class="note" title="ספק ללא סכום — אינו ניתן לבחירה">ספק ללא סכום — אינו ניתן לבחירה</span></td></tr><tr><td colspan="5"><span class="add" onclick="v2open('m-sup')">+ הוסף ספק</span></td></tr><tr class="sum"><td colspan="5"><span class="v2-sumtxt">תקציב נבחר: אלומיניום הרכס — 265,000 ₪ | נבחר מתוך 2 הצעות</span> <span class="v2-btn green" onclick="v2open('m-close')">סגור התקשרות</span></td></tr></table></div></div></div><div class="v2-modal" id="m-add"><div class="v2-box"><div class="hd"><i class="fa-solid fa-calculator"></i> הוספת אומדן <span class="x">×</span></div><div class="bd"><p style="text-align:center;font-weight:700;margin:0 0 12px">כיצד להוסיף את האומדן?</p><div class="v2-choice"><a href="maquettes/estimation_ajout.html"><i class="fa-regular fa-file-pdf"></i><b>צירוף קובץ PDF</b><small>העלאת אומדן קיים (PDF)</small></a><a class="alt" href="maquettes/estimation_form.html"><i class="fa-solid fa-calculator"></i><b>חישוב אומדן במערכת</b><small>בניית אומדן לפי סעיפים, כמויות ומחירים</small></a></div></div></div></div><div class="v2-modal" id="m-item"><div class="v2-box"><div class="hd">+ סעיף חדש <span class="x">×</span></div><div class="bd"><label>תיאור</label><input type="text" placeholder="לדוגמה: ריצוף סלון"><label>אומדן ראשוני (אופציונלי)</label><input type="text" placeholder="₪"><label>פרק (אופציונלי)</label><select><option>כללי</option><option>פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח</option></select></div><div class="ft"><span class="v2-btn prim v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div><div class="v2-modal" id="m-sup"><div class="v2-box"><div class="hd">הוסף ספק <span class="x">×</span></div><div class="bd"><label>1. תחום (מאגר תחומי הספקים הקיים)</label><select><option>ריצוף וחיפוי</option><option>אלומיניום</option><option>חשמל</option></select><label>2. ספק המשויך לתחום (מאגר הספקים הקיים)</label><select><option>אבן ואריח</option><option>פסיפס ירושלים</option><option>ריצופי אופק</option></select></div><div class="ft"><span class="v2-btn prim v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div><div class="v2-modal" id="m-mat"><div class="v2-box"><div class="hd">חומר לתמחור — ריצוף סלון <span class="x">×</span></div><div class="bd v2-list"><div>📄 תוכנית ריצופים.pdf <span class="rm">הסר</span></div><div>📄 מפרט טכני.pdf <span class="rm">הסר</span></div><div>🔗 קישור לתיקיית Dropbox <span class="rm">הסר</span></div></div><div class="ft"><span class="v2-btn">+ הוסף קבצים</span><span class="v2-btn">+ הוסף קישור</span><span class="v2-btn v2-cancel">סגור</span></div></div></div><div class="v2-modal" id="m-close"><div class="v2-box"><div class="hd">סגירת התקשרות <span class="x">×</span></div><div class="bd"><label>ספק נבחר</label><input type="text" value="אבן ואריח" readonly><label>סכום חוזה סופי ₪ (ברירת מחדל: סכום ההצעה)</label><input type="text" value="42,000"><label>חוזה / הזמנת עבודה (PDF, אפשר להשלים מאוחר יותר)</label><span class="v2-btn">+ PDF</span></div><div class="ft"><span class="v2-btn green v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div><div class="v2-pop" id="v2-supmenu"><a href="#">📞 התקשר לספק</a><a href="#">✉️ שלח אימייל</a><a href="#">📇 פתח כרטיס ספק</a></div></form> 
 	<style id="maquette-menu-budget">
-/* ===== MAQUETTE - menu budget avec la meme logique que le menu du projet (menu_tasks.php) =====
-   icone au-dessus du libelle, page courante en surbrillance, hamburger en 3 paliers ; memes liens */
-.mq-bt { height:auto !important; min-height:60px; display:flex; align-items:center; flex-wrap:wrap; padding:0 20px; direction:rtl; position:relative;
-  width:100vw; max-width:100vw; box-sizing:border-box; }   /* la barre reste a la largeur de l'ecran meme si un tableau elargit la page */
-.mq-bt .menu-list, .mq-bt .mq-preview { list-style:none; display:flex; margin:0; padding:0; align-items:center; flex-grow:1; justify-content:center; gap:10px; color:#fff; }
-.mq-bt .mq-preview { display:none; }
-.mq-bt .menu-list li a, .mq-bt .mq-preview li a { display:flex; flex-direction:column; align-items:center; gap:3px; color:#fff; text-decoration:none;
-  font-size:14px; padding:4px 8px; border-radius:8px; white-space:nowrap; }
-.mq-bt .menu-list li a i, .mq-bt .mq-preview li a i { font-size:17px; }
-.mq-bt .menu-list li a:hover, .mq-bt .mq-preview li a:hover { background-color:rgba(255,255,255,0.18); }
-.mq-bt .menu-item-current { background-color:rgba(255,255,255,0.18); font-weight:700; }
-.mq-bt li.separator { color:#fff; user-select:none; }
-.mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; margin-right:auto; }   /* toujours colles a gauche, comme le menu du projet */
+/* ===== MAQUETTE - menu du budget selon la reference du client (SPEC_HE v2.0 §3, navigation_reference) =====
+   de droite a gauche : hamburger, הזמנות ותשלומים, תשלומים לביצוע, מעקב תקציבי, אומדנים והצעות מחיר ; ספקים / משימות a gauche.
+   Le hamburger contient les memes 4 ecrans + les tableaux de recapitulation (הזמנות, חשבונות, תשלומים, חשבוניות חסרות).
+   Pas de compteurs d'alertes : le cahier n'accepte que de vrais compteurs (a brancher sur le site). */
+.mq-bt { height:auto !important; min-height:60px; display:flex; align-items:center; flex-wrap:nowrap; padding:0 16px; direction:rtl; position:relative;
+  width:100vw; max-width:100vw; box-sizing:border-box; gap:10px; }
+.mq-bt > ul.menu-list { display:none !important; }   /* l'ancienne liste du site est remplacee dans la maquette */
+.mq-bt .mq-nav { list-style:none; display:flex; margin:0; padding:0; align-items:center; flex:1 1 auto; justify-content:center; gap:10px; min-width:0; overflow:hidden; }
+.mq-bt .mq-nav a, .mq-bt .mq-panel a { display:inline-flex; align-items:center; gap:7px; color:#fff; text-decoration:none; font-size:14px; padding:6px 12px;
+  border-radius:8px; white-space:nowrap; }
+.mq-bt .mq-nav a:hover { background-color:rgba(255,255,255,0.18); }
+.mq-bt .mq-nav a.mq-cur { background-color:#e8f3df; color:#1a3d2a; font-weight:700; }
+.mq-bt .mq-nav a i { font-size:16px; }
+.mq-bt .mq-ham { display:block; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
+.mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .mq-bt .mq-actions a { margin-left:0 !important; }
-/* boutons ספקים / משימות : meme taille que ספקים / תקציב du menu du projet a toutes les largeurs
-   (l'ancien menu budget les reduisait jusqu'a 7px sur petit ecran : illisibles) */
 .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { font-size:14px !important; padding:5px 15px !important; border:1px solid #fff; border-radius:10px; }
-@media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 5px !important; } }
-.mq-ham { display:none; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 8px; }
-/* palier 2 : 3 premiers + hamburger */
-.mq-bt.mq-preview-on .mq-preview { display:flex; }
-.mq-bt.mq-preview-on .menu-list:not(.open), .mq-bt.mq-collapsed .menu-list:not(.open) { display:none; }
-.mq-bt.mq-preview-on .mq-ham, .mq-bt.mq-collapsed .mq-ham { display:block; }
-/* menu ouvert (paliers 2 et 3) : memes regles que menu_tasks.php (.topbar-preview .menu-list.open) :
-   petit panneau a la largeur des libelles, colle a droite sous la barre, coins bas arrondis */
-.mq-bt .menu-list.open { display:flex; flex-direction:column; align-items:flex-end; position:absolute; top:100%; right:20px; left:auto; width:auto;
-  background-color:inherit; z-index:1000; padding:10px 15px; border-radius:0 0 10px 10px; gap:8px; flex-wrap:nowrap; flex-grow:0; }
-.mq-bt .menu-list.open li.separator { display:none; }
-.mq-bt .menu-list.open li { width:100%; }
-.mq-bt .menu-list.open li a { flex-direction:row; justify-content:flex-start; width:100%; box-sizing:border-box; gap:8px; padding:6px 10px; }
-.mq-bt.measuring .menu-list { display:flex !important; }
+/* panneau du hamburger : sous la barre, colle a droite */
+.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:12px; z-index:1000; background:#fff; border:1px solid #d6dbe0; border-radius:12px;
+  box-shadow:0 10px 28px rgba(30,45,60,.2); padding:8px; min-width:230px; width:max-content; direction:rtl; }
+.mq-bt .mq-panel.open { display:block; }
+.mq-bt .mq-panel a { color:#2d3a45; width:100%; box-sizing:border-box; font-size:14px; }
+.mq-bt .mq-panel a:hover { background:#eef3ea; }
+.mq-bt .mq-panel a.mq-cur { background:#e8f3df; font-weight:700; }
+.mq-bt .mq-panel a i { width:18px; text-align:center; color:#4d6b3c; }
+.mq-bt .mq-panel .mq-sep { border-top:1px solid #e3e6ea; margin:6px 4px; }
+.mq-bt .mq-panel .mq-cap { font-size:12px; color:#8a96a3; padding:2px 12px 4px; }
+@media (max-width:900px){ .mq-bt .mq-nav { display:none; } }   /* tablette / telephone : tout passe par le hamburger */
+@media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 6px !important; font-size:12px !important; } }
 </style>
 <script>
 (function(){
   var bar = Array.prototype.find.call(document.querySelectorAll('.topbar'), function(t){ return t.querySelector('.btn-tasks'); });
   if(!bar) return;
-  var ul = bar.querySelector('ul.menu-list');
-  var ICONS = { 'budget.php':'fa-coins', 'orders.php':'fa-file-signature', 'accounts.php':'fa-file-invoice', 'payments.php':'fa-money-bill-wave',
-    'payments_wires.php':'fa-money-check', 'payments_missing_invoice.php':'fa-triangle-exclamation', 'budget_costs_eval.php':'fa-calculator' };
-  // page courante (dans la maquette : d'apres le nom du fichier de maquette)
-  var MAP = { 'budget':'budget.php', 'commandes':'orders.php', 'commande_form':'orders.php', 'comptes':'accounts.php', 'compte_form':'accounts.php',
-    'comptes_paiements':'budget.php', 'paiements':'payments.php', 'paiement_form':'payments.php', 'paiements_virements':'payments_wires.php',
-    'paiements_sans_facture':'payments_missing_invoice.php', 'budget_estimations':'budget_costs_eval.php', 'estimation_ajout':'budget_costs_eval.php', 'estimation_form':'budget_costs_eval.php', 'menu_budget':'budget.php' };
-  var me = (location.pathname.split('/').pop() || '').replace('.html', '');
-  var current = MAP[me] || (location.pathname.split('/').pop() || '');
-  ul.querySelectorAll('li > a').forEach(function(a){
-    var page = (a.getAttribute('href') || '').split('?')[0];
-    var label = a.textContent.trim();
-    a.innerHTML = '<i class="fa-solid ' + (ICONS[page] || 'fa-circle') + '"></i><span></span>';
-    a.querySelector('span').textContent = label;
-    if(page === current) a.classList.add('menu-item-current');
-  });
+  var old = bar.querySelector('ul.menu-list');
+  var B = 'maquettes/';   // les pages de la maquette (base href="/")
+  var NAV = [   // barre verte, dans l'ordre de la reference (de droite a gauche)
+    ['הזמנות ותשלומים', 'fa-file-invoice-dollar', 'commandes.html'],
+    ['תשלומים לביצוע', 'fa-money-check', 'paiements_virements.html'],
+    ['מעקב תקציבי', 'fa-coins', 'budget_suivi.html'],
+    ['אומדנים והצעות מחיר', 'fa-calculator', 'budget_estimations.html']
+  ];
+  var TABLES = [   // tableaux de recapitulation : seulement dans le hamburger
+    ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
+    ['חשבונות', 'fa-file-lines', 'comptes.html'],
+    ['תשלומים', 'fa-credit-card', 'paiements.html'],
+    ['חשבוניות חסרות', 'fa-triangle-exclamation', 'paiements_sans_facture.html'],
+    ['תקציב מסכם', 'fa-list-ol', 'budget_synthese.html'],
+    ['תקציב (המסך הקיים)', 'fa-table', 'budget.html']
+  ];
+  var me = (location.pathname.split('/').pop() || '');
+  var SAME = { 'commande_form.html':'commandes.html', 'comptes_paiements.html':'commandes.html', 'estimation_ajout.html':'budget_estimations.html', 'estimation_form.html':'budget_estimations.html', 'paiement_form.html':'paiements.html', 'compte_form.html':'comptes.html' };
+  var cur = SAME[me] || me;
+  function link(it){ var a = document.createElement('a'); a.href = B + it[2]; a.innerHTML = '<i class="fa-solid ' + it[1] + '"></i><span></span>'; a.querySelector('span').textContent = it[0]; if(it[2] === cur) a.className = 'mq-cur'; return a; }
+  var nav = document.createElement('div'); nav.className = 'mq-nav';
+  NAV.forEach(function(it){ nav.appendChild(link(it)); });
+  var panel = document.createElement('div'); panel.className = 'mq-panel';
+  NAV.forEach(function(it){ panel.appendChild(link(it)); });
+  var sep = document.createElement('div'); sep.className = 'mq-sep'; panel.appendChild(sep);
+  var cap = document.createElement('div'); cap.className = 'mq-cap'; cap.textContent = 'טבלאות ריכוז'; panel.appendChild(cap);
+  TABLES.forEach(function(it){ panel.appendChild(link(it)); });
+  var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
   bar.classList.add('mq-bt');
-  // boutons ספקים / משימות regroupes a gauche (memes liens)
   var act = document.createElement('div'); act.className = 'mq-actions';
   bar.querySelectorAll(':scope > a').forEach(function(a){ act.appendChild(a); });
+  bar.insertBefore(ham, bar.firstChild);
+  bar.insertBefore(nav, old ? old.nextSibling : null);
   bar.appendChild(act);
-  // hamburger + apercu des 3 premiers elements
-  var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
-  bar.insertBefore(ham, ul);
-  var prev = document.createElement('ul'); prev.className = 'mq-preview';
-  var items = ul.querySelectorAll(':scope > li');
-  for(var k = 0, n = 0; k < items.length && n < 3; k++){ var c = items[k].cloneNode(true); prev.appendChild(c); if(!items[k].classList.contains('separator')) n++; }
-  if(prev.lastElementChild && prev.lastElementChild.classList.contains('separator')) prev.removeChild(prev.lastElementChild);
-  bar.insertBefore(prev, ul);
-
-  // meme logique que checkTasksMenuOverflow() de menu_tasks.php
-  function oneLine(){
-    var kids = Array.prototype.filter.call(bar.children, function(el){ return getComputedStyle(el).display !== 'none'; });
-    if(!kids.length) return true;
-    var c0 = kids[0].offsetTop + kids[0].offsetHeight / 2;
-    return kids.every(function(el){ return Math.abs((el.offsetTop + el.offsetHeight / 2) - c0) < 5; });
-  }
-  function check(){
-    var wasOpen = ul.classList.contains('open');
-    bar.classList.remove('mq-collapsed', 'mq-preview-on'); ul.classList.remove('open');
-    if(oneLine()) return;                                   // 1. tout tient
-    // ecran tres etroit (telephone) : hamburger seul, aucun element visible (comme le menu du projet)
-    if(window.innerWidth < 600){ bar.classList.add('mq-collapsed'); if(wasOpen) ul.classList.add('open'); return; }
-    bar.classList.add('mq-preview-on');
-    if(oneLine()){ if(wasOpen) ul.classList.add('open'); return; }   // 2. 3 premiers + hamburger
-    bar.classList.remove('mq-preview-on'); bar.classList.add('mq-collapsed');   // 3. hamburger seul
-    if(wasOpen) ul.classList.add('open');
-  }
-  window.addEventListener('load', check); window.addEventListener('resize', check); setInterval(check, 500); check();
+  bar.appendChild(panel);
   document.addEventListener('click', function(e){
-    if(e.target === ham || ham.contains(e.target)) ul.classList.toggle('open');
-    else if(!ul.contains(e.target)) ul.classList.remove('open');
+    if(e.target === ham || ham.contains(e.target)) panel.classList.toggle('open');
+    else if(!panel.contains(e.target)) panel.classList.remove('open');
   });
 })();
 </script>
@@ -983,217 +871,193 @@ body.mq-form-page .container { max-width:780px !important; }
   window.addEventListener('load', function(){ style(); setTimeout(style, 800); });
 })();
 </script>
-<style id="maquette-estimations-lang">
-/* ===== MAQUETTE - אומדן תקציבי (budget_costs_eval.php) : choix de langue HE/EN qui fonctionne dans la maquette =====
-   Sur le site, la page se recharge dans la langue choisie (PHP). Ici rien n'est enregistre ni recharge :
-   on garde les 2 versions de la page (copiees du site) et la liste #lang passe de l'une a l'autre. */
+<style id="maquette-budget-v2">
+/* ===== MAQUETTE - module budget v2 (SPEC_HE v2.0) : אומדנים והצעות מחיר / מעקב תקציבי / תקציב מסכם =====
+   Donnees de demonstration (images du client, B16). Rien n'est enregistre. Tout en hebreu, RTL, aligne a droite. */
+.v2 { direction:rtl; text-align:right; max-width:1120px; margin:18px auto 40px; padding:0 12px; font-size:14px; color:#2d3a45; }
+.v2 * { box-sizing:border-box; }
+.v2-head .v2-proj { font-size:15px; color:#2d3a45; }
+.v2-head h1 { color:#173a5b; font-size:28px; font-weight:800; margin:4px 0 2px; }
+.v2-head .v2-sub { color:#5b6b78; font-size:14px; margin-bottom:14px; }
+.v2-tools { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+.v2-btn { display:inline-flex; align-items:center; gap:6px; border:1px solid #173a5b; background:#fff; color:#173a5b; border-radius:8px; padding:6px 12px;
+  font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; }
+.v2-btn.prim { background:#173a5b; color:#fff; }
+.v2-btn.green { background:#2e7d32; border-color:#2e7d32; color:#fff; }
+.v2-btn:hover { opacity:.88; }
+.v2-chap { font-size:12px; color:#8a96a3; font-weight:700; margin:18px 4px 6px; }
+.v2-item { border:1px solid #d6dbe0; border-radius:10px; background:#fff; margin-bottom:10px; overflow:hidden; }
+.v2-item-h { display:flex; align-items:center; gap:10px; padding:8px 12px; background:#f6f8fa; border-bottom:1px solid #e6e9ec; }
+.v2-item-h .t { font-weight:800; color:#173a5b; }
+.v2-item-h .fold { cursor:pointer; color:#5b6b78; font-size:13px; white-space:nowrap; }
+.v2-item-h .menu { margin-inline-start:auto; cursor:pointer; color:#5b6b78; padding:0 6px; font-size:18px; }
+.v2-scroll { overflow-x:auto; }
+table.v2t { width:100%; border-collapse:collapse !important; border:none !important; border-radius:0 !important; box-shadow:none !important; font-size:13px; }
+table.v2t th, table.v2t td { border:none !important; border-bottom:1px solid #eef0f3 !important; padding:6px 10px !important; text-align:right !important;
+  background:#fff !important; color:#2d3a45 !important; white-space:nowrap; height:auto !important; }
+table.v2t th { background:#173a5b !important; color:#fff !important; font-weight:700; font-size:12px; }
+table.v2t td.num, table.v2t th.num { text-align:left !important; direction:ltr; font-variant-numeric:tabular-nums; }
+table.v2t tr.est td { color:#8a96a3 !important; }
+table.v2t tr.sel td { background:#e7f0fb !important; }
+table.v2t tr.closed td { background:#e8f5e9 !important; }
+table.v2t tr.sum td { background:#f6f8fa !important; font-weight:700; white-space:normal; }
+table.v2t tr.grp td { background:#fff !important; color:#5b6b78 !important; font-weight:700; font-size:12px; }
+table.v2t tr.sub td { background:#f6f8fa !important; font-weight:700; }
+table.v2t tr.tot td { background:#eef2f6 !important; font-weight:800; }
+table.v2t tr.hist td { background:#fafbfc !important; color:#6b7785 !important; font-size:12px; }
+.v2 .sup { color:#173a5b; cursor:pointer; font-weight:600; }
+.v2 .dots { color:#5b6b78; cursor:pointer; padding:0 4px; font-weight:900; }
+.v2 .small { font-size:11px; color:#6b7785; display:block; }
+.v2 .note { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; color:#6b7785; cursor:pointer; display:inline-block; vertical-align:middle; }
+.v2 .pdf { color:#c62828; font-weight:800; font-size:11px; cursor:pointer; }
+.v2 .pdf.none { color:#9aa5b1; font-weight:600; }
+.v2 .add { color:#173a5b; font-weight:700; cursor:pointer; padding:6px 12px; display:inline-block; font-size:13px; }
+.v2 .miss { color:#c62828; font-weight:700; }
+.v2 input.pct { width:62px; text-align:left; direction:ltr; border:1px solid #c9d3dc; border-radius:6px; padding:2px 4px; font-size:13px; }
+.v2 .warn { color:#c62828; font-size:11px; }
+.v2-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#e6e9ec; margin:6px 0 4px; }
+.v2-bar span { display:block; height:100%; }
+.v2-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:#5b6b78; }
+.v2-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-inline-end:4px; vertical-align:middle; }
+.v2-kpi { margin:14px 0 6px; font-size:14px; }
+.v2-foot { margin-top:14px; font-size:15px; }
+/* fenetres */
+.v2-modal { position:fixed; inset:0; background:rgba(20,30,40,.35); display:none; align-items:center; justify-content:center; z-index:3000; }
+.v2-modal.open { display:flex; }
+.v2-box { background:#fff; border-radius:12px; width:min(520px,92vw); box-shadow:0 12px 40px rgba(0,0,0,.25); overflow:hidden; direction:rtl; text-align:right; }
+.v2-box .hd { background:#173a5b; color:#fff; padding:10px 14px; font-weight:800; display:flex; align-items:center; gap:8px; }
+.v2-box .hd .x { margin-inline-start:auto; cursor:pointer; font-size:20px; line-height:1; }
+.v2-box .bd { padding:16px; }
+.v2-box .bd label { display:block; font-size:12px; color:#5b6b78; margin:8px 0 3px; }
+.v2-box .bd select, .v2-box .bd input[type=text] { width:100%; border:1px solid #c9d3dc; border-radius:8px; padding:6px 8px; font-size:14px; }
+.v2-box .ft { padding:10px 16px 14px; display:flex; gap:8px; justify-content:flex-start; }
+.v2-choice { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.v2-choice a { flex:1 1 200px; border:1px solid #d6dbe0; border-radius:12px; padding:16px; text-align:center; text-decoration:none; color:#2d3a45; background:#fff; }
+.v2-choice a.alt { background:#eef6e8; border-color:#9cc28a; }
+.v2-choice a i { font-size:26px; color:#173a5b; display:block; margin-bottom:6px; }
+.v2-choice a b { display:block; font-size:15px; }
+.v2-choice a small { color:#6b7785; }
+.v2-list div { padding:7px 4px; border-bottom:1px solid #eef0f3; display:flex; gap:8px; align-items:center; }
+.v2-list div .rm { margin-inline-start:auto; color:#c62828; cursor:pointer; font-size:12px; }
+.v2-pop { position:absolute; background:#fff; border:1px solid #d6dbe0; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); padding:6px; z-index:2500; display:none; min-width:170px; }
+.v2-pop.open { display:block; }
+.v2-pop a { display:block; padding:7px 10px; color:#2d3a45; text-decoration:none; border-radius:6px; font-size:13px; }
+.v2-pop a:hover { background:#eef3f8; }
+/* choix de langue HE / EN (ecran de la liste) : en EN tout passe de gauche a droite */
+.v2-lang { margin-inline-start:auto; border:1px solid #173a5b; border-radius:8px; padding:4px 8px; font-size:13px; font-weight:700; color:#173a5b; background:#fff; }
+.v2-en .v2, .v2-en .v2-box, .v2-en .v2-pop { direction:ltr; text-align:left; }
+.v2-en table.v2t th, .v2-en table.v2t td { text-align:left !important; }
+.v2-en table.v2t td.num, .v2-en table.v2t th.num { text-align:right !important; }
+.v2-demo { background:#fff8e1; border:1px solid #f1d589; color:#7a5a00; border-radius:8px; padding:6px 10px; font-size:12px; margin-bottom:10px; display:inline-block; }
 </style>
-<input type="hidden" id="lang_screen" value="HE" /><!-- le code de design des maquettes rhabille la page apres un changement de langue quand ce champ existe -->
-<template id="mq-est-HE">	
-			<div class="container">
-			    <div class="row alignCenter marginTop25">
-					<div class="col-md-12">
-						<a href="projects.php"><img src="images/davidnahmias_logo.png" width="170px" height="170px" /></a>
-					</div>
-			    </div>
-			    <div class="row marginTop15 title">	
-					<div class="col-md-12">
-						<a id="a_project_title" class="text-decoration-none color-1A5276" href="budget.php?project_id=9&lang_screen=HE">
-						    <strong class="fontSize33 line-height-1em">ALG</strong>
-														<div class="fontSize26 font-weight-bold font-family-david cursor-pointer">פרוייקט חברת אלגרו , רח הנביאים, 29</div>
-												    </a>
-                                                <div class='fontSize26 font-weight-bold font-family-david cursor-pointer'>דו''ח אומדן תקציבי</div>
-                        					</div>
-			    </div>
-				<div class="margin-top-10-x-auto d-flex justify-content-center dir-rtl">
-					<div id="div_btns_eval" class="bgColorBrown pt-3 px-3 pb-3 rounded-4 d-flex flex-wrap justify-content-center gap-3">
-						<a class="border-black borderRadius10 padding-4x-4y bgColorWhite d-flex flex-column align-items-center justify-content-center text-decoration-none cursor-pointer" onclick="location.href='add_cost_eval.php?id=0&project_id=9&lang_screen=HE'">
-						  <i class='fa fa-plus'></i>
-						  <div>אומדן תקציבי</div>
-						</a>
-						<a class="text-decoration-none d-flex flex-column align-items-center" href="budget_costs_eval_report.php?project_id=9" target="_blank">
-						  <img src="images/file-pdf-solid.svg" width="70" height="40" /><strong class="font-family-david">דו''ח</strong>						</a>
-					</div>
-				</div>
-
-				<!-- choix de la langue : meme fonctionnement que les autres pages du budget (session seulement) -->
-				<div class="row marginTop20 alignCenter">
-					<div class="col-12">
-						<select id="lang" name="lang" class="width100 height35 border-color-initial" style="padding-left:10px;">
-						   <option value="HE" selected>עברית</option>
-						   <option value="EN" >English</option>
-						</select>
-					</div>
-				</div>
-
-			    		
-				<div class="row fontSize14 marginTop15 alignCenter">
-					<div align="center" class="col-md-12 mx-2">
-												<table border="1" dir="rtl">
-							<tr class="bgColorSilver height50">
-								<th class="alignCenter" width="30px;">מס'</th>
-								<th class="alignCenter" width="180px;">שם <br/> ספק</th>
-								<th class="alignCenter" width="120px">תחום <br/> ספק</th>
-								<th class="alignCenter" width="250px;">תאור</th>
-								<th class="alignCenter" width="120px;">הערכת עלויות</th>
-								<th class="alignCenter" width="90px;">תאריך <br/> הערכה</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-							</tr>
-		
-															<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=39&project_id=9&lang_screen=HE">1</a></td>
-									<td class="alignRight paddingRight5">20230824 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=39&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(39);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=40&project_id=9&lang_screen=HE">2</a></td>
-									<td class="alignRight paddingRight5">20230824 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=40&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(40);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=47&project_id=9&lang_screen=HE">3</a></td>
-									<td class="alignRight paddingRight5">20230831 -  - Eval - ALG</td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignRight paddingRight5"><span dir="ltr"></span></td>
-									<td class="alignRight paddingRight5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=47&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(47);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=34&project_id=9&lang_screen=HE">4</a></td>
-									<td class="alignRight paddingRight5">20221116 - Gardener - Eval - ALG</td>
-									<td class="alignRight paddingRight5">גנן</td>
-									<td class="alignRight paddingRight5">קיר ירוק + אדניות + גינון טרסות וקשטות</td>
-									<td class="alignRight paddingRight5"><span dir="ltr">400,000&#8362;</span></td>
-									<td class="alignRight paddingRight5">נוב 22</td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="עריכה" onclick="location.href='add_cost_eval.php?id=34&project_id=9&lang_screen=HE'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="מחק" onclick="return removeCostEval(34);" /></td>
-								</tr>
-														</table>		
-					</div>
-				</div>
-						</div>
-		</template>
-<template id="mq-est-EN">	
-			<div class="container">
-			    <div class="row alignCenter marginTop25">
-					<div class="col-md-12">
-						<a href="projects.php"><img src="images/davidnahmias_logo.png" width="170px" height="170px" /></a>
-					</div>
-			    </div>
-			    <div class="row marginTop15 title">	
-					<div class="col-md-12">
-						<a id="a_project_title" class="text-decoration-none color-1A5276" href="budget.php?project_id=9&lang_screen=EN">
-						    <strong class="fontSize33 line-height-1em">ALG</strong>
-														<div class="fontSize26 font-weight-bold cursor-pointer">Project Neviim 29 Jerusalem</div>
-												    </a>
-                                                <div class='fontSize26 font-weight-bold cursor-pointer'>Budget Costs Evaluation Report</div>
-                        					</div>
-			    </div>
-				<div class="margin-top-10-x-auto d-flex justify-content-center dir-ltr">
-					<div id="div_btns_eval" class="bgColorBrown pt-3 px-3 pb-3 rounded-4 d-flex flex-wrap justify-content-center gap-3">
-						<a class="border-black borderRadius10 padding-4x-4y bgColorWhite d-flex flex-column align-items-center justify-content-center text-decoration-none cursor-pointer" onclick="location.href='add_cost_eval.php?id=0&project_id=9&lang_screen=EN'">
-						  <i class='fa fa-plus'></i>
-						  <div>Cost Evaluation</div>
-						</a>
-						<a class="text-decoration-none d-flex flex-column align-items-center" href="budget_costs_eval_report.php?project_id=9" target="_blank">
-						  <img src="images/file-pdf-solid.svg" width="70" height="40" /><strong class="fontSize13">Report</strong>						</a>
-					</div>
-				</div>
-
-				<!-- choix de la langue : meme fonctionnement que les autres pages du budget (session seulement) -->
-				<div class="row marginTop20 alignCenter">
-					<div class="col-12">
-						<select id="lang" name="lang" class="width100 height35 border-color-initial" style="padding-left:10px;">
-						   <option value="HE" >עברית</option>
-						   <option value="EN" selected>English</option>
-						</select>
-					</div>
-				</div>
-
-			    		
-				<div class="row fontSize14 marginTop15 alignCenter">
-					<div align="center" class="col-md-12 mx-2">
-												<table border="1" dir="ltr">
-							<tr class="bgColorSilver height50">
-								<th class="alignCenter" width="30px;">&#x2116;</th>
-								<th class="alignCenter" width="180px;">Name</th>
-								<th class="alignCenter" width="120px">Domain</th>
-								<th class="alignCenter" width="250px;">Description</th>
-								<th class="alignCenter" width="120px;">Evaluation Cost</th>
-								<th class="alignCenter" width="90px;">Evaluation <br/> Date</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-								<th class="alignCenter" width="40px;">&nbsp;</th>
-							</tr>
-		
-															<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=39&project_id=9&lang_screen=EN">1</a></td>
-									<td class="alignLeft paddingLeft5">20230824 -  - Eval - ALG</td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"><span dir="ltr"></span></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="Edit" onclick="location.href='add_cost_eval.php?id=39&project_id=9&lang_screen=EN'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="Delete" onclick="return removeCostEval(39);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=40&project_id=9&lang_screen=EN">2</a></td>
-									<td class="alignLeft paddingLeft5">20230824 -  - Eval - ALG</td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"><span dir="ltr"></span></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="Edit" onclick="location.href='add_cost_eval.php?id=40&project_id=9&lang_screen=EN'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="Delete" onclick="return removeCostEval(40);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=47&project_id=9&lang_screen=EN">3</a></td>
-									<td class="alignLeft paddingLeft5">20230831 -  - Eval - ALG</td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignLeft paddingLeft5"><span dir="ltr"></span></td>
-									<td class="alignLeft paddingLeft5"></td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="Edit" onclick="location.href='add_cost_eval.php?id=47&project_id=9&lang_screen=EN'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="Delete" onclick="return removeCostEval(47);" /></td>
-								</tr>
-																<tr height="60px;">
-									<td class="alignCenter"><a href="add_cost_eval.php?id=34&project_id=9&lang_screen=EN">4</a></td>
-									<td class="alignLeft paddingLeft5">20221116 - Gardener - Eval - ALG</td>
-									<td class="alignLeft paddingLeft5">Gardener</td>
-									<td class="alignLeft paddingLeft5">קיר ירוק + אדניות + גינון טרסות וקשטות</td>
-									<td class="alignLeft paddingLeft5"><span dir="ltr">400,000&#8362;</span></td>
-									<td class="alignLeft paddingLeft5">Nov 22</td>
-									<td class="alignCenter"><img src="images/edit-button.svg" class="padding10 cursor-pointer" title="Edit" onclick="location.href='add_cost_eval.php?id=34&project_id=9&lang_screen=EN'" /></td>
-									<td class="alignCenter"><img src="images/delete.svg" class="cursor-pointer" title="Delete" onclick="return removeCostEval(34);" /></td>
-								</tr>
-														</table>		
-					</div>
-				</div>
-						</div>
-		</template>
 <script>
+/* fonctionnement de la maquette : rien n'est envoye au serveur */
 (function(){
-  function swap(l){
-    var t = document.getElementById('mq-est-' + l), f = document.querySelector('form.form-inline');
-    if(!t || !f) return;
-    f.innerHTML = t.innerHTML;
-    var s = document.getElementById('lang'); if(s) s.value = l;
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  window.v2open = function(id){ var m = document.getElementById(id); if(m) m.classList.add('open'); };
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.classList && (t.classList.contains('x') || t.classList.contains('v2-cancel'))){ var m = t.closest('.v2-modal'); if(m) m.classList.remove('open'); }
+    if(t.classList && t.classList.contains('v2-modal')) t.classList.remove('open');
+    // historique d'un contrat ferme : afficher / masquer
+    var h = t.closest && t.closest('[data-hist]');
+    if(h){ document.querySelectorAll('tr[data-histof="' + h.getAttribute('data-hist') + '"]').forEach(function(r){ r.style.display = r.style.display === 'table-row' ? 'none' : 'table-row'; }); h.textContent = h.textContent.indexOf('⌄') >= 0 ? h.textContent.replace('⌄','⌃') : h.textContent.replace('⌃','⌄'); }
+    // menu du fournisseur (3 points ou nom)
+    var pop = document.getElementById('v2-supmenu');
+    if(pop){
+      if(t.closest && (t.closest('.dots') || t.closest('.sup'))){ var r = t.getBoundingClientRect(); pop.style.top = (window.scrollY + r.bottom + 4) + 'px'; pop.style.left = (r.left - 120) + 'px'; pop.classList.add('open'); }
+      else if(!pop.contains(t)) pop.classList.remove('open');
+    }
+  });
+  // choix unique (radio) : met a jour la ligne bleue et le resume du סעיף
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(t.type === 'radio' && t.name && t.name.indexOf('pick_') === 0){
+      var tb = t.closest('table');
+      tb.querySelectorAll('tr').forEach(function(r){ r.classList.remove('sel'); });
+      var tr = t.closest('tr'); tr.classList.add('sel');
+      var s = tb.querySelector('.v2-sumtxt');
+      if(s){ s.textContent = 'תקציב נבחר: ' + tr.getAttribute('data-name') + ' — ' + tr.getAttribute('data-amount') + ' ₪'; langApply(s); }
+    }
+    if(t.id === 'v2-lang') setLang(t.value);
+    // % de depassement modifiable : recalcul immediat de la ligne, des sous-totaux et du total
+    if(t.classList && t.classList.contains('pct')) recalc();
+  });
+  document.addEventListener('input', function(e){ if(e.target.classList && e.target.classList.contains('pct')) recalc(); });
+  function recalc(){
+    var tb = document.getElementById('v2-suivi'); if(!tb) return;
+    var G = {}, T = {base:0, paid:0, rem:0, over:0, fc:0};
+    tb.querySelectorAll('tr[data-base]').forEach(function(r){
+      var base = +r.getAttribute('data-base'), paid = +r.getAttribute('data-paid'), g = r.getAttribute('data-grp');
+      var inp = r.querySelector('input.pct'), p = parseFloat(inp.value); if(isNaN(p) || p < 0) p = 0;
+      var rem = Math.max(0, base - paid), over = rem * p / 100, fc = base + over;
+      r.querySelector('.rem').textContent = fmt(rem); r.querySelector('.over').textContent = fmt(over); r.querySelector('.fc').textContent = fmt(fc);
+      G[g] = G[g] || {base:0, paid:0, rem:0, over:0, fc:0};
+      [['base',base],['paid',paid],['rem',rem],['over',over],['fc',fc]].forEach(function(x){ G[g][x[0]] += x[1]; T[x[0]] += x[1]; });
+    });
+    tb.querySelectorAll('tr[data-subof]').forEach(function(r){ var s = G[r.getAttribute('data-subof')] || {}; ['base','paid','rem','over','fc'].forEach(function(k){ var c = r.querySelector('.' + k); if(c) c.textContent = fmt(s[k] || 0); }); });
+    var tr = tb.querySelector('tr.tot'); if(tr) ['base','paid','rem','over','fc'].forEach(function(k){ var c = tr.querySelector('.' + k); if(c) c.textContent = fmt(T[k]); });
+    var f = document.getElementById('v2-foot');
+    if(f) f.textContent = 'תקציב ללא חריגות: ' + fmt(T.base) + ' | שולם: ' + fmt(T.paid) + ' | חריגות: ' + fmt(T.over) + ' | תחזית: ' + fmt(T.fc) + ' | שיעור חריגה משוקלל: ' + (T.base ? (T.over / T.base * 100).toFixed(1) : '0') + '%';
   }
-  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'lang') swap(e.target.value); });
-  var q = new URLSearchParams(location.search).get('lang_screen');
-  if(q === 'EN'){ swap('EN'); var s = document.getElementById('lang'); if(s) s.dispatchEvent(new Event('change', {bubbles:true})); }
+  window.addEventListener('load', recalc);
+
+  // ---- langue HE / EN de l'ecran de la liste (maquette seulement : rien n'est enregistre) ----
+  var EN = {
+    'B16 – בלפור 16 | נתוני הדגמה':'B16 – Balfour 16 | demo data', 'סכומים בש״ח לפני מע״מ':'Amounts in ₪ before VAT',
+    'מוקאפ — נתוני הדגמה בלבד, שום דבר לא נשמר':'Mockup — demo data only, nothing is saved',
+    'אומדנים והצעות מחיר':'Estimates & Quotes', 'תקציב מסכם':'Budget summary', 'מעקב תקציבי':'Budget tracking',
+    'סעיף חדש':'New item', 'הוספת אומדן':'Add estimate', 'כללי':'General', 'פרק':'Chapter',
+    'עבודות ריצוף וחיפוי':'Flooring and cladding works', 'עבודות אלומיניום':'Aluminium works',
+    'מערכת חשמל ותאורה':'Electrical and lighting system', 'ריהוט סלון':'Living room furniture', 'ריצוף סלון':'Living room flooring',
+    'ריצוף מרפסות':'Balcony flooring', 'חלונות ודלתות חוץ':'Exterior windows and doors',
+    'בחירה':'Pick', 'ספק / אומדן':'Supplier / estimate', 'סכום ₪':'Amount ₪', 'מסמך':'Document', 'הערה':'Note', 'ספק':'Supplier',
+    'סכום סופי':'Final amount', 'חוזה':'Contract', 'היסטוריה':'History', 'נבחר מתוך':'chosen from', 'הצעות':'quotes',
+    'אומדן ראשוני (אופציונלי)':'Initial estimate (optional)', 'אומדן ראשוני':'Initial estimate', 'אומדן':'Estimate',
+    'הוסף ספק':'Add supplier', 'תקציב נבחר':'Selected budget', 'סגור התקשרות':'Close contract',
+    'כולל הובלה':'incl. delivery', 'לאחר הנחה':'after discount', 'ממתין למסמך':'awaiting document', 'כולל זכוכית בידודית':'incl. insulated glass',
+    'ספק ללא סכום — אינו ניתן לבחירה':'Supplier without amount — cannot be selected',
+    'אבן ואריח':'Even VeAriach', 'פסיפס ירושלים':'Psifas Jerusalem', 'ריצופי אופק':'Ritzufei Ofek',
+    'אלומיניום הרכס':'HaRechess Aluminium', 'חלונות ארבל':'Arbel Windows', 'אלומיניום מודרן':'Modern Aluminium', 'אלומיניום':'Aluminium',
+    'כיצד להוסיף את האומדן?':'How do you want to add the estimate?', 'צירוף קובץ PDF':'Attach a PDF file',
+    'העלאת אומדן קיים (PDF)':'Upload an existing estimate (PDF)', 'חישוב אומדן במערכת':'Calculate the estimate in the system',
+    'בניית אומדן לפי סעיפים, כמויות ומחירים':'Build an estimate by items, quantities and prices',
+    'תיאור':'Description', 'לדוגמה':'e.g.', 'פרק (אופציונלי)':'Chapter (optional)',
+    'פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח':'General specification chapters — official list to come from the client',
+    'אישור':'OK', 'ביטול':'Cancel', 'סגור':'Close',
+    '1. תחום (מאגר תחומי הספקים הקיים)':'1. Field (existing list of supplier fields)', 'ריצוף וחיפוי':'Flooring and cladding', 'חשמל':'Electricity',
+    '2. ספק המשויך לתחום (מאגר הספקים הקיים)':'2. Supplier of this field (existing list of suppliers)',
+    'חומר לתמחור':'Pricing material', 'תוכנית ריצופים':'Flooring plan', 'מפרט טכני':'Technical specification',
+    'קישור לתיקיית Dropbox':'Link to Dropbox folder', 'הסר':'Remove', 'הוסף קבצים':'Add files', 'הוסף קישור':'Add link',
+    'סגירת התקשרות':'Closing the contract', 'ספק נבחר':'Selected supplier', 'סכום חוזה סופי ₪ (ברירת מחדל: סכום ההצעה)':'Final contract amount ₪ (default: quote amount)',
+    'חוזה / הזמנת עבודה (PDF, אפשר להשלים מאוחר יותר)':'Contract / work order (PDF, can be added later)',
+    'התקשר לספק':'Call supplier', 'שלח אימייל':'Send email', 'פתח כרטיס ספק':'Open supplier card',
+    'תפריט סעיף (פתיחה מחדש)':'Item menu (reopen)', 'תפריט סעיף':'Item menu'
+  };
+  var KEYS = Object.keys(EN).sort(function(a, b){ return b.length - a.length; });   // les phrases longues d'abord
+  var LANG = 'HE';
+  function toEn(s){ KEYS.forEach(function(k){ if(s.indexOf(k) >= 0) s = s.split(k).join(EN[k]); }); return s; }
+  function langApply(root){
+    if(!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+    while((n = w.nextNode())){ if(n.__he === undefined) n.__he = n.nodeValue; n.nodeValue = LANG === 'EN' ? toEn(n.__he) : n.__he; }
+    var els = root.querySelectorAll ? [root].concat(Array.prototype.slice.call(root.querySelectorAll('[title],[placeholder],input[readonly]'))) : [];
+    els.forEach(function(el){ ['title','placeholder'].concat(el.readOnly ? ['value'] : []).forEach(function(a){
+      if(!el.getAttribute || !el.hasAttribute(a)) return;
+      var key = '__he_' + a; if(el[key] === undefined) el[key] = a === 'value' ? el.value : el.getAttribute(a);
+      var v = LANG === 'EN' ? toEn(el[key]) : el[key]; if(a === 'value') el.value = v; else el.setAttribute(a, v);
+    }); });
+  }
+  // galerie en EN : ?lang_screen=EN (lecture de l'adresse seulement)
+  window.addEventListener('load', function(){
+    var s = document.getElementById('v2-lang');
+    if(s && /[?&]lang_screen=EN\b/i.test(location.search)){ s.value = 'EN'; setLang('EN'); }
+  });
+  function setLang(l){
+    LANG = l === 'EN' ? 'EN' : 'HE';
+    document.body.classList.toggle('v2-en', LANG === 'EN');
+    document.querySelectorAll('.v2, .v2-modal, .v2-pop').forEach(langApply);
+  }
 })();
 </script></body>
 </html>

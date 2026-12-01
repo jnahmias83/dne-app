@@ -19,7 +19,7 @@ h2 span{color:#8a96a3;font-weight:400;font-size:14px}
 .name a{color:#1a5276;font-weight:600;text-decoration:none}
 .name a:hover{text-decoration:underline}
 .name small{color:#8a96a3}
-/* numero de la maquette (1 a 70, dans l'ordre de la liste), encadre ; les popups reprennent le numero de leur maquette + une lettre */
+/* numero de la maquette (1 a 72, dans l'ordre de la liste), encadre ; les popups reprennent le numero de leur maquette + une lettre */
 .name .num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;box-sizing:border-box;border:1.5px solid #1a5276;border-radius:6px;color:#1a5276;font-weight:700;font-size:13px;margin-inline-end:8px}
 .name .lbl{display:flex;align-items:center;min-width:0}
 @media print{ .sub a{display:none} .card{break-inside:avoid} }
@@ -39,7 +39,9 @@ var TASK_POPUPS = [
   ['popup מעקב (tracking)', 'click:[onclick^=openTrackingPopupForMeeting]']
 ];
 var POPUPS = { 'maakav.html': TASK_POPUPS, 'tableau.html': TASK_POPUPS, 'tache.html': TASK_POPUPS,
-  'responsables.html': [['inactive row (unchecked)', 'click:#responsibles_list input[id^=is_active_]']] };
+  'responsables.html': [['inactive row (unchecked)', 'click:#responsibles_list input[id^=is_active_]']],
+  'budget_estimations.html': [['popup הוספת אומדן (add estimate)', 'click:[onclick*=m-add]'], ['popup סעיף חדש (new item)', 'click:[onclick*=m-item]'],
+    ['popup הוסף ספק (add supplier)', 'click:[onclick*=m-sup]'], ['popup סגור התקשרות (close contract)', 'click:[onclick*=m-close]']] };
 // Langue : EN = ?lang_screen=EN (pages dont les libelles sont ecrits par la page ; les pages de taches restent en hebreu : leur anglais vient du serveur)
 var LANG = (new URLSearchParams(location.search).get('lang') || 'HE').toUpperCase();
 function withLang(href){ if(LANG !== 'EN') return href; return href + (href.indexOf('?') < 0 ? '?' : '&') + 'lang_screen=EN'; }
