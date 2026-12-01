@@ -13,21 +13,23 @@
 .mq-bt .mq-nav a.mq-cur { background-color:#e8f3df; color:#1a3d2a; font-weight:700; }
 .mq-bt .mq-nav a i { font-size:16px; }
 .mq-bt .mq-nav .mq-sepv { color:#fff; font-size:16px; user-select:none; }   /* « | » blanc, comme li.separator du menu des taches */
-.mq-bt .mq-ham { display:block; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
+.mq-bt .mq-ham { display:none; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
 .mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .mq-bt .mq-actions a { margin-left:0 !important; }
 .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { font-size:14px !important; padding:5px 15px !important; border:1px solid #fff; border-radius:10px; }
 /* panneau du hamburger : sous la barre, colle a droite */
-.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:12px; z-index:1000; background:#fff; border:1px solid #d6dbe0; border-radius:12px;
-  box-shadow:0 10px 28px rgba(30,45,60,.2); padding:8px; min-width:230px; width:max-content; direction:rtl; }
-.mq-bt .mq-panel.open { display:block; }
-.mq-bt .mq-panel a { color:#2d3a45; width:100%; box-sizing:border-box; font-size:14px; }
-.mq-bt .mq-panel a:hover { background:#eef3ea; }
-.mq-bt .mq-panel a.mq-cur { background:#e8f3df; font-weight:700; }
-.mq-bt .mq-panel a i { width:18px; text-align:center; color:#4d6b3c; }
+.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:20px; z-index:1000; background:#6b804d; border:none; border-radius:0 0 10px 10px;
+  box-shadow:none; padding:10px 15px; width:max-content; direction:rtl; }   /* meme style que le panneau du menu des taches, couleur de la barre du budget */
+.mq-bt .mq-panel.open { display:flex; flex-direction:column; gap:8px; }
+.mq-bt .mq-panel a { display:flex; color:#fff; width:100%; box-sizing:border-box; font-size:14px; font-weight:700; padding:6px 10px; }   /* flex (pas inline-flex) : sinon le panneau prend la largeur des 4 liens cote a cote */
+.mq-bt .mq-panel a:hover { background:rgba(255,255,255,0.18); }
+.mq-bt .mq-panel a.mq-cur { background:#e8f3df; color:#1a3d2a; font-weight:700; }
+.mq-bt .mq-panel a i { width:18px; text-align:center; color:inherit; }   /* fond vert du budget : texte et icones blancs */
 .mq-bt .mq-panel .mq-sep { border-top:1px solid #e3e6ea; margin:6px 4px; }
 .mq-bt .mq-panel .mq-cap { font-size:12px; color:#8a96a3; padding:2px 12px 4px; }
-@media (max-width:900px){ .mq-bt .mq-nav { display:none; } }   /* tablette / telephone : tout passe par le hamburger */
+/* comme le menu des taches : 7 items si la place suffit ; sinon les 3 premiers items + hamburger ; sur petit ecran, hamburger seul */
+@media (max-width:1250px){ .mq-bt .mq-ham { display:block; } .mq-bt .mq-nav > :nth-child(n+6) { display:none; } }   /* garde 3 items + 2 separateurs */
+@media (max-width:640px){ .mq-bt .mq-nav { display:none; } }
 @media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 6px !important; font-size:12px !important; } }
 </style>
 <script>
@@ -36,11 +38,14 @@
   if(!bar) return;
   var old = bar.querySelector('ul.menu-list');
   var B = 'maquettes/';   // les pages de la maquette (base href="/")
-  var NAV = [   // barre verte, dans l'ordre de la reference (de droite a gauche)
-    ['הזמנות ותשלומים', 'fa-file-invoice-dollar', 'commandes.html'],
+  var NAV = [   // les 7 items de la barre du budget du site (menu_budget_reports.php), dans le meme ordre
+    ['תקציב', 'fa-table', 'budget.html'],
+    ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
+    ['חשבונות', 'fa-file-lines', 'comptes.html'],
+    ['תשלומים', 'fa-credit-card', 'paiements.html'],
     ['תשלומים לביצוע', 'fa-money-check', 'paiements_virements.html'],
-    ['מעקב תקציבי', 'fa-coins', 'budget_suivi.html'],
-    ['אומדנים והצעות מחיר', 'fa-calculator', 'budget_estimations.html']
+    ['דו"ח חשבוניות חסרות', 'fa-triangle-exclamation', 'paiements_sans_facture.html'],
+    ['אומדן תקציבי', 'fa-calculator', 'budget_estimations.html']
   ];
   var TABLES = [   // tableaux de recapitulation : seulement dans le hamburger
     ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
@@ -60,10 +65,7 @@
     nav.appendChild(link(it));
   });
   var panel = document.createElement('div'); panel.className = 'mq-panel';
-  NAV.forEach(function(it){ panel.appendChild(link(it)); });
-  var sep = document.createElement('div'); sep.className = 'mq-sep'; panel.appendChild(sep);
-  var cap = document.createElement('div'); cap.className = 'mq-cap'; cap.textContent = 'טבלאות ריכוז'; panel.appendChild(cap);
-  TABLES.forEach(function(it){ panel.appendChild(link(it)); });
+  NAV.forEach(function(it){ panel.appendChild(link(it)); });   // le hamburger ouvre les memes items que la barre
   var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
   bar.classList.add('mq-bt');
   var act = document.createElement('div'); act.className = 'mq-actions';

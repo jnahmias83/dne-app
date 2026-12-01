@@ -1,11 +1,11 @@
 <style id="maquette-budget-v2">
-/* ===== MAQUETTE - module budget v2 (SPEC_HE v2.0) : אומדנים והצעות מחיר / מעקב תקציבי / תקציב מסכם =====
+/* ===== MAQUETTE - module budget v2 (SPEC_HE v2.0) : אומדן תקציבי / מעקב תקציבי / תקציב מסכם =====
    Donnees de demonstration (images du client, B16). Rien n'est enregistre. Tout en hebreu, RTL, aligne a droite. */
 .v2 { direction:rtl; text-align:right; max-width:1120px; margin:18px auto 40px; padding:0 12px; font-size:14px; color:#2d3a45; }
 .v2 * { box-sizing:border-box; }
 .v2 .v2-head { text-align:center !important; margin-bottom:14px; }   /* comme les autres ecrans du budget : tout centre */
 .v2-head .v2-sub { color:#5b6b78; font-size:14px; margin:6px 0 8px; }
-.v2-tools { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+.v2-tools { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; justify-content:center; }   /* boutons centres */
 .v2-btn { display:inline-flex; align-items:center; gap:6px; border:1px solid #1a5276; background:#fff; color:#1a5276; border-radius:8px; padding:6px 12px;
   font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; }
 .v2-btn.prim { background:#1a5276; color:#fff; }
@@ -147,7 +147,7 @@ table.v2t td.num, table.v2t th.num { text-align:left !important; direction:ltr; 
   var EN = {
     'פרוייקט בלפור 16':'Project Balfour 16','סכומים בש״ח לפני מע״מ':'Amounts in ₪ before VAT',
     'מוקאפ — נתוני הדגמה בלבד, שום דבר לא נשמר':'Mockup — demo data only, nothing is saved',
-    'אומדנים והצעות מחיר':'Estimates & Quotes', 'תקציב מסכם':'Budget summary', 'מעקב תקציבי':'Budget tracking',
+    'אומדן תקציבי':'Budget estimate', "דו''ח":'Report', 'תקציב מסכם':'Budget summary', 'מעקב תקציבי':'Budget tracking',
     'סעיף חדש':'New item', 'הוספת אומדן':'Add estimate', 'כללי':'General', 'פרק':'Chapter',
     'עבודות ריצוף וחיפוי':'Flooring and cladding works', 'עבודות אלומיניום':'Aluminium works',
     'מערכת חשמל ותאורה':'Electrical and lighting system', 'ריהוט סלון':'Living room furniture', 'ריצוף סלון':'Living room flooring',

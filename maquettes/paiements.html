@@ -541,21 +541,23 @@
 .mq-bt .mq-nav a.mq-cur { background-color:#e8f3df; color:#1a3d2a; font-weight:700; }
 .mq-bt .mq-nav a i { font-size:16px; }
 .mq-bt .mq-nav .mq-sepv { color:#fff; font-size:16px; user-select:none; }   /* « | » blanc, comme li.separator du menu des taches */
-.mq-bt .mq-ham { display:block; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
+.mq-bt .mq-ham { display:none; flex:0 0 auto; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; padding:0 6px; line-height:1; }
 .mq-bt .mq-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .mq-bt .mq-actions a { margin-left:0 !important; }
 .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { font-size:14px !important; padding:5px 15px !important; border:1px solid #fff; border-radius:10px; }
 /* panneau du hamburger : sous la barre, colle a droite */
-.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:12px; z-index:1000; background:#fff; border:1px solid #d6dbe0; border-radius:12px;
-  box-shadow:0 10px 28px rgba(30,45,60,.2); padding:8px; min-width:230px; width:max-content; direction:rtl; }
-.mq-bt .mq-panel.open { display:block; }
-.mq-bt .mq-panel a { color:#2d3a45; width:100%; box-sizing:border-box; font-size:14px; }
-.mq-bt .mq-panel a:hover { background:#eef3ea; }
-.mq-bt .mq-panel a.mq-cur { background:#e8f3df; font-weight:700; }
-.mq-bt .mq-panel a i { width:18px; text-align:center; color:#4d6b3c; }
+.mq-bt .mq-panel { display:none; position:absolute; top:100%; right:20px; z-index:1000; background:#6b804d; border:none; border-radius:0 0 10px 10px;
+  box-shadow:none; padding:10px 15px; width:max-content; direction:rtl; }   /* meme style que le panneau du menu des taches, couleur de la barre du budget */
+.mq-bt .mq-panel.open { display:flex; flex-direction:column; gap:8px; }
+.mq-bt .mq-panel a { display:flex; color:#fff; width:100%; box-sizing:border-box; font-size:14px; font-weight:700; padding:6px 10px; }   /* flex (pas inline-flex) : sinon le panneau prend la largeur des 4 liens cote a cote */
+.mq-bt .mq-panel a:hover { background:rgba(255,255,255,0.18); }
+.mq-bt .mq-panel a.mq-cur { background:#e8f3df; color:#1a3d2a; font-weight:700; }
+.mq-bt .mq-panel a i { width:18px; text-align:center; color:inherit; }   /* fond vert du budget : texte et icones blancs */
 .mq-bt .mq-panel .mq-sep { border-top:1px solid #e3e6ea; margin:6px 4px; }
 .mq-bt .mq-panel .mq-cap { font-size:12px; color:#8a96a3; padding:2px 12px 4px; }
-@media (max-width:900px){ .mq-bt .mq-nav { display:none; } }   /* tablette / telephone : tout passe par le hamburger */
+/* comme le menu des taches : 7 items si la place suffit ; sinon les 3 premiers items + hamburger ; sur petit ecran, hamburger seul */
+@media (max-width:1250px){ .mq-bt .mq-ham { display:block; } .mq-bt .mq-nav > :nth-child(n+6) { display:none; } }   /* garde 3 items + 2 separateurs */
+@media (max-width:640px){ .mq-bt .mq-nav { display:none; } }
 @media (max-width:600px){ .mq-bt .mq-actions .btn-tasks, .mq-bt .mq-actions .btn-attach-suppliers { padding:5px 6px !important; font-size:12px !important; } }
 </style>
 <script>
@@ -564,11 +566,14 @@
   if(!bar) return;
   var old = bar.querySelector('ul.menu-list');
   var B = 'maquettes/';   // les pages de la maquette (base href="/")
-  var NAV = [   // barre verte, dans l'ordre de la reference (de droite a gauche)
-    ['הזמנות ותשלומים', 'fa-file-invoice-dollar', 'commandes.html'],
+  var NAV = [   // les 7 items de la barre du budget du site (menu_budget_reports.php), dans le meme ordre
+    ['תקציב', 'fa-table', 'budget.html'],
+    ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
+    ['חשבונות', 'fa-file-lines', 'comptes.html'],
+    ['תשלומים', 'fa-credit-card', 'paiements.html'],
     ['תשלומים לביצוע', 'fa-money-check', 'paiements_virements.html'],
-    ['מעקב תקציבי', 'fa-coins', 'budget_suivi.html'],
-    ['אומדנים והצעות מחיר', 'fa-calculator', 'budget_estimations.html']
+    ['דו"ח חשבוניות חסרות', 'fa-triangle-exclamation', 'paiements_sans_facture.html'],
+    ['אומדן תקציבי', 'fa-calculator', 'budget_estimations.html']
   ];
   var TABLES = [   // tableaux de recapitulation : seulement dans le hamburger
     ['הזמנות', 'fa-cart-shopping', 'commandes.html'],
@@ -588,10 +593,7 @@
     nav.appendChild(link(it));
   });
   var panel = document.createElement('div'); panel.className = 'mq-panel';
-  NAV.forEach(function(it){ panel.appendChild(link(it)); });
-  var sep = document.createElement('div'); sep.className = 'mq-sep'; panel.appendChild(sep);
-  var cap = document.createElement('div'); cap.className = 'mq-cap'; cap.textContent = 'טבלאות ריכוז'; panel.appendChild(cap);
-  TABLES.forEach(function(it){ panel.appendChild(link(it)); });
+  NAV.forEach(function(it){ panel.appendChild(link(it)); });   // le hamburger ouvre les memes items que la barre
   var ham = document.createElement('button'); ham.type = 'button'; ham.className = 'mq-ham'; ham.setAttribute('aria-label', 'menu'); ham.innerHTML = '&#9776;';
   bar.classList.add('mq-bt');
   var act = document.createElement('div'); act.className = 'mq-actions';
@@ -1035,7 +1037,116 @@ body.mq-form-page .container { max-width:780px !important; }
   window.addEventListener('load', function(){ style(); setTimeout(style, 800); });
 })();
 </script>
-</body>
+<style id="maquette-btns-ergo">
+/* ===== MAQUETTE - cadre des boutons plus ergonomique (toutes les maquettes du budget qui ont un cadre #div_btns) =====
+   Bandeau vert fin, 2 groupes separes par un trait blanc, chacun avec un petit titre :
+   - הוספה : + הזמנה / + חשבון / + תשלום, icone dans une pastille de couleur (bleu / orange / vert) ;
+   - דו"ח : bouton PDF en 2 parties, l'option « צרף דוחות ספקים » devient un interrupteur dans le bouton.
+   Au survol, le bouton monte de 1px avec une ombre legere. Les elements du site (id, onclick, case a cocher) sont gardes : on les deplace seulement. */
+#div_btns.mq-ergo { display:inline-flex !important; width:auto !important; flex:0 1 auto; min-width:min-content !important; max-width:calc(100vw - 32px); flex-direction:column !important; align-items:center; justify-content:center; gap:8px; padding:10px 16px !important; border-radius:10px; }   /* ajouts en haut, PDF centre en dessous ; marge egale en haut et en bas */
+#div_btns.mq-ergo .mq-col { display:flex; flex-direction:column; align-items:center; gap:4px; }
+#div_btns.mq-ergo .mq-cap { color:rgba(255,255,255,.85); font-size:12px; font-weight:700; letter-spacing:.3px; }
+#div_btns.mq-ergo .mq-grp { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; }
+#div_btns.mq-ergo .mq-divider { width:1px; align-self:stretch; background:rgba(255,255,255,.55); margin:4px 0; }
+#div_btns.mq-ergo .mq-pill, #div_btns.mq-ergo .mq-split { background:#fff; border-radius:20px; transition:transform .12s ease, box-shadow .12s ease; }
+#div_btns.mq-ergo .mq-pill { display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 10px 0 4px; color:#2d3a45; font-weight:700; font-size:13px;
+  cursor:pointer; white-space:nowrap; text-decoration:none; }
+#div_btns.mq-ergo .mq-pill:hover, #div_btns.mq-ergo .mq-split:hover { transform:translateY(-1px); box-shadow:0 3px 8px rgba(0,0,0,.18); }
+#div_btns.mq-ergo .mq-ic { width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:10px; flex:0 0 auto; }
+/* bouton PDF en 2 parties */
+#div_btns.mq-ergo .mq-split { display:inline-flex; align-items:center; height:28px; overflow:hidden; }
+#div_btns.mq-ergo .mq-split .mq-pdf { display:inline-flex; align-items:center; gap:8px; height:100%; padding:0 10px; color:#2d3a45; font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+#div_btns.mq-ergo .mq-split .mq-pdf i { color:#c62828; font-size:13px; }
+#div_btns.mq-ergo .mq-split .mq-pdf:hover { background:#f6f8fa; }
+#div_btns.mq-ergo .mq-sw { display:inline-flex; align-items:center; gap:5px; height:100%; padding:0 10px; border-inline-start:1px solid #e3e6ea; color:#5b6b78; font-size:11px; cursor:pointer; white-space:nowrap; position:relative; }
+#div_btns.mq-ergo .mq-sw input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+#div_btns.mq-ergo .mq-track { width:28px; height:15px; border-radius:8px; background:#c9d3dc; position:relative; flex:0 0 auto; transition:background .15s; }
+#div_btns.mq-ergo .mq-track::after { content:''; position:absolute; top:2px; right:2px; width:11px; height:11px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:right .15s; }
+#div_btns.mq-ergo .mq-sw input:checked + .mq-track { background:#27ae60; }
+#div_btns.mq-ergo .mq-sw input:checked + .mq-track::after { right:15px; }
+#div_btns.mq-ergo .mq-sw input:focus-visible + .mq-track { outline:2px solid #1a5276; outline-offset:2px; }
+/* fond vert tres pale + contour 2px vert du budget (valide par l'utilisateur) : toutes les maquettes du budget */
+#div_btns.mq-ergo.mq-light { background:#eef3e6 !important; border:none !important; border-radius:10px !important; box-shadow:inset 0 0 0 2px #6b804d !important; }   /* contour 2px dessine A L'INTERIEUR : le fond ne peut pas depasser */   /* contour bien visible : couleur de la barre du budget */
+#div_btns.mq-ergo.mq-light .mq-pill, #div_btns.mq-ergo.mq-light .mq-split { border:1px solid #c9d6b8; }
+/* petit ecran (telephone) : le bouton PDF et ses interrupteurs s'empilent, rien ne sort de l'ecran */
+@media (max-width:600px){
+  #div_btns.mq-ergo .mq-split { flex-direction:column; height:auto; border-radius:14px; }
+  #div_btns.mq-ergo .mq-split .mq-pdf, #div_btns.mq-ergo .mq-sw { height:30px; width:100%; justify-content:center; }
+  #div_btns.mq-ergo .mq-sw { border-inline-start:none; border-top:1px solid #e3e6ea; }
+}
+@media (max-width:700px){ #div_btns.mq-ergo .mq-divider { display:none; } #div_btns.mq-ergo .mq-pill, #div_btns.mq-ergo .mq-split .mq-pdf { font-size:14px; } }
+</style>
+<script>
+(function(){
+  // ajout : icone + couleur selon le type (le mot vient du site, donc HE ou EN)
+  function kind(a){ var k = (a.id || '') + ' ' + (a.getAttribute('href') || '') + ' ' + (a.getAttribute('onclick') || '');
+    if(/order/.test(k)) return ['fa-cart-shopping','#2e86c1']; if(/account/.test(k)) return ['fa-file-lines','#e67e22'];
+    if(/payment/.test(k)) return ['fa-credit-card','#27ae60']; if(/estimation|cost_eval/.test(k)) return ['fa-calculator','#8e44ad']; return ['fa-plus','#1a5276']; }
+  function addsOf(box){ return Array.prototype.slice.call(box.querySelectorAll('a[id^="btn_add_"], a[id^="add_new_"], a[href*="estimation_ajout"]')); }
+  function pdfOf(box){ var a = box.querySelector('a[onclick*="PdfReport"]'); if(a) return a; var i = box.querySelector('img[src*="file-pdf"]'); return i ? i.closest('a') : null; }
+  function apply(){
+    var box = document.getElementById('div_btns'); if(!box) return;
+    if(!box.classList.contains('mq-ergo')){
+      var adds = document.createElement('div'); adds.className = 'mq-grp';
+      addsOf(box).forEach(function(a){ adds.appendChild(a); });
+      var rep = document.createElement('div'); rep.className = 'mq-grp';
+      var split = document.createElement('div'); split.className = 'mq-split';
+      var pdf = pdfOf(box); if(pdf) split.appendChild(pdf);
+      box.querySelectorAll('input[type="checkbox"]').forEach(function(cb){   // chaque case du cadre devient un interrupteur dans le bouton PDF
+        var sp = cb.nextElementSibling && cb.nextElementSibling.tagName === 'SPAN' ? cb.nextElementSibling : null;
+        var lab = document.createElement('label'); lab.className = 'mq-sw'; lab.appendChild(cb);
+        var tr = document.createElement('span'); tr.className = 'mq-track'; lab.appendChild(tr); if(sp) lab.appendChild(sp); split.appendChild(lab);
+      });
+      rep.appendChild(split);
+      box.innerHTML = ''; if(adds.children.length) box.appendChild(adds); if(split.children.length) box.appendChild(rep);
+      box.classList.add('mq-ergo');
+      box.classList.add('mq-light');   // fond vert pale + contour 2px du budget, sur toutes les maquettes du budget (valide)
+      if(box.parentElement) box.parentElement.style.setProperty('margin-top', '8px', 'important');   /* my-3 de Bootstrap est en !important */
+    }
+    addsOf(box).forEach(function(a){
+      if(a.querySelector('.mq-pill')) return;
+      var s = a.querySelector('strong'); var t = s ? s.textContent.trim() : a.textContent.trim(); if(!t) return;
+      var k = kind(a);
+      a.innerHTML = '<span class="mq-pill"><span class="mq-ic" style="background:' + k[1] + '"><i class="fa-solid ' + k[0] + '"></i></span><span></span></span>';
+      a.querySelector('.mq-pill > span:last-child').textContent = '+ ' + t;
+      a.style.textDecoration = 'none';
+    });
+    var pdf = pdfOf(box);
+    if(pdf && !pdf.classList.contains('mq-pdf')){
+      var st = pdf.querySelector('strong'); var t = st ? st.textContent.trim() : 'PDF';
+      pdf.className = 'mq-pdf'; pdf.innerHTML = '<i class="fa-solid fa-file-pdf"></i><span></span>';
+      pdf.querySelector('span').textContent = t + ' PDF';
+    }
+  }
+  apply(); window.addEventListener('load', function(){ apply(); setTimeout(apply, 300); });
+  setInterval(apply, 700);   // si la page remet ses boutons (changement de langue), on les remet en forme
+})();
+</script><style id="maquette-ordre-boutons"></style>
+<script>
+/* ===== MAQUETTE - ordre des boutons : « שמור » (bleu) TOUJOURS A DROITE de « ביטול / בטל » (noir), sur toutes les maquettes =====
+   Quand les deux boutons sont cote a cote (meme ligne) et que שמור est a gauche, on echange leurs places dans la page.
+   Verifie aussi dans les popups au moment ou elles s'ouvrent (toutes les 500 ms). Aucun onclick ni id n'est modifie. */
+(function(){
+  var SAVE = ['שמור', 'Save'], CANCEL = ['ביטול', 'בטל', 'Cancel'];
+  function txt(e){ return ((e.tagName === 'INPUT' ? e.value : e.textContent) || '').trim(); }
+  function vis(e){ return e.offsetParent !== null && e.offsetWidth > 0; }
+  function swap(a, b){ var t = document.createElement('span'); a.parentNode.insertBefore(t, a); b.parentNode.insertBefore(a, b); t.parentNode.insertBefore(b, t); t.parentNode.removeChild(t); }
+  function fix(){
+    var btns = Array.prototype.filter.call(document.querySelectorAll('input[type=button], input[type=submit], button'), vis);
+    btns.forEach(function(s){
+      if(SAVE.indexOf(txt(s)) < 0) return;
+      var c = Array.prototype.find.call(s.parentNode.children, function(x){ return x !== s && vis(x) && CANCEL.indexOf(txt(x)) >= 0; });
+      if(!c) return;
+      var a = s.getBoundingClientRect(), b = c.getBoundingClientRect();
+      if(Math.abs(a.top - b.top) > 5 || a.left > b.left) return;   // pas sur la meme ligne, ou deja dans le bon ordre
+      swap(s, c);
+      if(s.getBoundingClientRect().left < c.getBoundingClientRect().left) swap(s, c);   // si l'echange n'a pas aide, on revient comme avant
+    });
+  }
+  window.addEventListener('load', function(){ fix(); setTimeout(fix, 600); });
+  setInterval(fix, 500);
+})();
+</script></body>
 </html>
 
 <script>

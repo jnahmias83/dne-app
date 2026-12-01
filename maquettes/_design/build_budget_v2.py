@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Construit les maquettes du module budget v2 (SPEC_HE v2.0) a partir des maquettes existantes :
-#  - budget_estimations.html : ecran אומדנים והצעות מחיר (le contenu du formulaire est remplace)
+#  - budget_estimations.html : ecran אומדן תקציבי (le contenu du formulaire est remplace)
 #  - budget_suivi.html       : ecran מעקב תקציבי (nouveau, base = budget.html)
 #  - budget_synthese.html    : ecran תקציב מסכם (nouveau, base = budget.html)
 # et met la nouvelle barre de navigation (maquette_menu_budget.inc) dans toutes les maquettes du budget.
@@ -60,12 +60,7 @@ def modal(mid, title, body, foot=SAVE):
             '<button type="button" class="btn-close btn-close-white-small x" aria-label="Close"></button><div class="modal-title">' + title + '</div></div>'
             '<div class="modal-body">' + body + foot + '</div></div></div></div>')
 MODALS = (
-  modal('m-add', 'הוספת אומדן',
-    lab('כיצד להוסיף את האומדן?') + '<div class="v2-choice marginTop15">'
-    '<a href="maquettes/estimation_ajout.html"><i class="fa-regular fa-file-pdf"></i><b>צירוף קובץ PDF</b><small>העלאת אומדן קיים (PDF)</small></a>'
-    '<a class="alt" href="maquettes/estimation_form.html"><i class="fa-solid fa-calculator"></i><b>חישוב אומדן במערכת</b><small>בניית אומדן לפי סעיפים, כמויות ומחירים</small></a></div>',
-    '<hr class="hr-popup"/><div class="marginTop15 marginBottom10 alignCenter" style="direction:rtl"><input type="button" class="btn bg-dark text-white font-weight-bold v2-cancel" value="בטל" style="padding:.375rem .75rem!important;" /></div>')
-  + modal('m-item', 'סעיף חדש',
+  modal('m-item', 'סעיף חדש',
     lab('תיאור') + '<input type="text" placeholder="לדוגמה: ריצוף סלון">' + lab('אומדן ראשוני (אופציונלי)') + '<input type="text" placeholder="₪">'
     + lab('פרק (אופציונלי)') + '<select><option>כללי</option><option>פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח</option></select>')
   + modal('m-sup', 'הוסף ספק',
@@ -81,11 +76,17 @@ MODALS = (
     + lab('חוזה / הזמנת עבודה (PDF, אפשר להשלים מאוחר יותר)') + '<div class="alignCenter marginTop5"><span class="v2-btn">+ PDF</span></div>')
   + '<div class="v2-pop" id="v2-supmenu"><a href="#">📞 התקשר לספק</a><a href="#">✉️ שלח אימייל</a><a href="#">📇 פתח כרטיס ספק</a></div>')
 
-EST = ('<div class="v2">' + HEAD('אומדנים והצעות מחיר') +
-  '<div class="v2-tools"><span class="v2-btn prim" onclick="v2open(\'m-item\')">+ סעיף חדש</span>'
-  '<span class="v2-btn" onclick="v2open(\'m-add\')"><i class="fa-solid fa-calculator"></i> הוספת אומדן</span>'
-  '<a class="v2-btn" href="maquettes/budget_synthese.html">תקציב מסכם</a><a class="v2-btn" href="maquettes/budget_suivi.html">מעקב תקציבי</a>'
-  '<select class="v2-lang" id="v2-lang" title="שפה / Language"><option value="HE">HE</option><option value="EN">EN</option></select></div>'
+EST = ('<div class="v2">' + HEAD('אומדן תקציבי') +
+  # comme la page du site (budget_costs_eval.php) et les autres ecrans du budget : cadre vert centre (ajout + PDF), puis choix de langue centre
+  '<div class="margin-top-10-x-auto alignCenter"><div id="div_btns" class="d-inline-flex flex-column align-items-center gap-2 bgColorBrown pt-3 px-3 pb-3 rounded-4" style="border-radius:10px;min-width:210px;font-size:16px;">'   # meme cadre que commandes.html
+  '<div class="d-flex justify-content-center"><a href="maquettes/estimation_ajout.html" class="text-decoration-none" style="color:inherit">'
+  '<div class="alignCenter border-black borderRadius10 padding-4x-4y bgColorWhite cursor-pointer"><i class="fa-solid fa-plus colorGrey"></i><br/><strong class="fontSize13">אומדן תקציבי</strong></div></a></div>'
+  '<div class="text-center mt-2"><a class="text-decoration-none cursor-pointer d-flex flex-column align-items-center" href="#" onclick="return false;">'
+  '<img src="images/file-pdf-solid.svg" width="50" height="30" alt="PDF Icon" /><strong class="font-family-david mt-1 text-center">דו\'\'ח</strong></a></div>'
+  '</div></div>'
+  '<div class="row marginTop20 alignCenter"><div class="col-12"><select id="v2-lang" class="width100 height35 border-color-initial" style="padding-left:10px;"><option value="HE">עברית</option><option value="EN">English</option></select></div></div>'
+  '<div class="v2-tools" style="margin-top:16px"><span class="v2-btn prim" onclick="v2open(\'m-item\')">+ סעיף חדש</span>'
+  '<a class="v2-btn" href="maquettes/budget_synthese.html">תקציב מסכם</a><a class="v2-btn" href="maquettes/budget_suivi.html">מעקב תקציבי</a></div>'
   '<div class="v2-chap">כללי</div>'
   + item_open('01', 'מערכת חשמל ותאורה', '0', [row_offer('01', 'אומדן ראשוני', '145,000', False, '', sel=True, est=True)], 'תקציב נבחר: אומדן — 145,000 ₪', chosen=False)
   + item_open('02', 'ריהוט סלון', '1', [row_offer('02', 'אומדן ראשוני', '65,000', False, '', sel=True, est=True)], 'תקציב נבחר: אומדן — 65,000 ₪', chosen=False)
@@ -115,7 +116,7 @@ def subrow(g, label):
     return '<tr class="sub" data-subof="' + g + '"><td colspan="2">' + label + '</td>' + cols + '<td class="num paid"></td><td class="num rem"></td><td></td><td class="num over"></td><td class="num fc"></td></tr>'
 
 SUIVI = ('<div class="v2">' + HEAD('מעקב תקציבי') +
-  '<div class="v2-tools"><a class="v2-btn" href="maquettes/budget_estimations.html">אומדנים והצעות מחיר</a><a class="v2-btn" href="maquettes/budget_synthese.html">תקציב מסכם</a></div>'
+  '<div class="v2-tools"><a class="v2-btn" href="maquettes/budget_estimations.html">אומדן תקציבי</a><a class="v2-btn" href="maquettes/budget_synthese.html">תקציב מסכם</a></div>'
   '<div class="v2-kpi"><b>התקדמות כספית</b> — 3 מתוך 7 סעיפים בהתקשרות סגורה (43%)</div>'
   '<div class="v2-bar"><span style="width:32.4%;background:#2e7d32"></span><span style="width:21.2%;background:#9cc28a"></span><span style="width:46.4%;background:#c9d3dc"></span></div>'
   '<div class="v2-legend"><span><i style="background:#2e7d32"></i>שולם 360,500</span><span><i style="background:#9cc28a"></i>סגור שלא שולם 235,500</span><span><i style="background:#c9d3dc"></i>פתוח 517,000</span></div>'
@@ -139,7 +140,7 @@ def syn(title, sup, sub, amount, cls):
     return '<tr class="' + cls + '"><td>' + title + '</td><td>' + sup + ('<span class="small">' + sub + '</span>' if sub else '') + '</td><td class="num">' + amount + '</td></tr>'
 
 SYN = ('<div class="v2">' + HEAD('תקציב מסכם') +
-  '<div class="v2-tools"><a class="v2-btn" href="maquettes/budget_estimations.html">אומדנים והצעות מחיר</a><a class="v2-btn" href="maquettes/budget_suivi.html">מעקב תקציבי</a></div>'
+  '<div class="v2-tools"><a class="v2-btn" href="maquettes/budget_estimations.html">אומדן תקציבי</a><a class="v2-btn" href="maquettes/budget_suivi.html">מעקב תקציבי</a></div>'
   '<div class="v2-scroll"><table class="v2t"><tr><th>סעיף</th><th>קבלן / ספק</th><th class="num">סכום ₪</th></tr>'
   + syn('יציקת תקרות וקירות', 'אופק עבודות בטון', 'הזמנה קיימת', '420,000', 'closed')
   + syn('מערכות מים וביוב', 'מעיין מערכות מים', 'הזמנה קיימת', '102,000', 'closed')
@@ -184,6 +185,25 @@ h = re.sub(r'<template id="mq-est-(HE|EN)">.*?</template>', '', h, flags=re.S)
 h = set_form(h, EST)
 h = put_block(h, 'maquette-budget-v2', V2)
 wr('budget_estimations.html', h)
+
+# formulaire d'ajout d'אומדן : plus de popup ni de modes -> on retire le tri ajoute un moment (bloc maquette-estim-mode)
+wr('estimation_ajout.html', drop_block(rd('estimation_ajout.html'), 'maquette-estim-mode'))
+
+# cadre des boutons plus ergonomique : toutes les maquettes du budget qui ont un cadre #div_btns
+ERGO = rd('_design/maquette_btns_ergo.inc').rstrip(chr(13) + chr(10))
+for f in sorted(os.listdir('.')):
+    if f.endswith('.html') and not f.startswith('_'):
+        h = rd(f)
+        if '<style id="maquette-menu-budget">' in h and 'id="div_btns"' in h: wr(f, put_block(h, 'maquette-btns-ergo', ERGO)); print('  boutons :', f)
+
+# ordre des boutons : « שמור » toujours a droite de « ביטול / בטל », dans TOUTES les maquettes (budget et taches)
+ORDRE = rd('_design/maquette_ordre_boutons.inc').rstrip(chr(13) + chr(10))
+no = 0
+for f in sorted(os.listdir('.')):
+    if f.endswith('.html') and not f.startswith('_') and f not in ('index.html', 'galerie.html', 'voir.html'):
+        h = rd(f)
+        if '</body>' in h: wr(f, put_block(h, 'maquette-ordre-boutons', ORDRE)); no += 1
+print('ordre des boutons :', no, 'maquettes')
 
 # 2. nouvelle barre de navigation dans toutes les maquettes du budget
 n = 0
