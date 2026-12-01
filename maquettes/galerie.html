@@ -39,9 +39,7 @@ var TASK_POPUPS = [
   ['popup מעקב (tracking)', 'click:[onclick^=openTrackingPopupForMeeting]']
 ];
 var POPUPS = { 'maakav.html': TASK_POPUPS, 'tableau.html': TASK_POPUPS, 'tache.html': TASK_POPUPS,
-  'responsables.html': [['inactive row (unchecked)', 'click:#responsibles_list input[id^=is_active_]']],
-  'budget_estimations.html': [['popup הוספת אומדן (add estimate)', 'click:[onclick*=m-add]'], ['popup סעיף חדש (new item)', 'click:[onclick*=m-item]'],
-    ['popup הוסף ספק (add supplier)', 'click:[onclick*=m-sup]'], ['popup סגור התקשרות (close contract)', 'click:[onclick*=m-close]']] };
+  'responsables.html': [['inactive row (unchecked)', 'click:#responsibles_list input[id^=is_active_]']] };
 // Langue : EN = ?lang_screen=EN (pages dont les libelles sont ecrits par la page ; les pages de taches restent en hebreu : leur anglais vient du serveur)
 var LANG = (new URLSearchParams(location.search).get('lang') || 'HE').toUpperCase();
 function withLang(href){ if(LANG !== 'EN') return href; return href + (href.indexOf('?') < 0 ? '?' : '&') + 'lang_screen=EN'; }

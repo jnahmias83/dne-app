@@ -13,9 +13,13 @@ def wr(p, s): io.open(p, 'w', encoding='utf-8', newline='').write(s)
 V2 = rd('_design/maquette_budget_v2.inc').rstrip('\r\n')
 MENU = rd('_design/maquette_menu_budget.inc').rstrip('\r\n')
 
-HEAD = lambda title: ('<div class="v2-head"><div class="v2-proj">B16 – בלפור 16 | נתוני הדגמה</div>'
-                      '<h1>' + title + '</h1><div class="v2-sub">29.11.2026 | סכומים בש״ח לפני מע״מ</div></div>'
-                      '<div class="v2-demo">מוקאפ — נתוני הדגמה בלבד, שום דבר לא נשמר</div>')
+# en-tete identique aux autres ecrans du budget : logo, code projet, nom du projet, titre bleu (memes classes, sans les id que le JS de la page remplit)
+HEAD = lambda title: ('<div class="v2-head"><div class="row alignCenter marginTop25"><div class="col-md-12"><a href="projects.php"><img src="images/davidnahmias_logo.png" width="170px" height="170px" /></a></div></div>'
+                      '<div class="row marginTop15 title"><div class="col-md-12"><a class="text-decoration-none color-1A5276" href="projects.php">'
+                      '<strong class="fontSize33 line-height-1em">B16</strong><div><span class="fontSize26 font-weight-bold font-family-david cursor-pointer">פרוייקט בלפור 16</span></div></a>'
+                      '<div><span class="fontSize26 font-weight-bold font-family-david">' + title + '</span></div></div></div>'
+                      '<div class="v2-sub">29.11.2026 | סכומים בש״ח לפני מע״מ</div>'
+                      '<div class="v2-demo">מוקאפ — נתוני הדגמה בלבד, שום דבר לא נשמר</div></div>')
 
 def row_offer(item, name, amount, pdf, note, sel=False, est=False):
     amt = '(' + amount + ')' if est else (amount if amount else '—')
@@ -33,7 +37,7 @@ def item_open(num, title, folder, rows, summary, chosen=True):
     return ('<div class="v2-item"><div class="v2-item-h"><span class="t">' + num + ' | ' + title + '</span>'
             '<span class="fold" onclick="v2open(\'m-mat\')" title="חומר לתמחור">📁 (' + folder + ')</span><span class="menu" title="תפריט סעיף">⋯</span></div>'
             '<div class="v2-scroll"><table class="v2t"><tr><th style="width:56px">בחירה</th><th>ספק / אומדן</th><th class="num">סכום ₪</th><th>מסמך</th><th>הערה</th></tr>'
-            + tb + '<tr><td colspan="5"><span class="add" onclick="v2open(\'m-sup\')">+ הוסף ספק</span></td></tr>'
+            + tb + '<tr class="addrow"><td colspan="5"><span class="add" onclick="v2open(\'m-sup\')">+ הוסף ספק</span></td></tr>'
             '<tr class="sum"><td colspan="5">' + sumtxt + close + '</td></tr></table></div></div>')
 
 def item_closed(num, title, folder, sup, nofs, amount, hist, hid):
@@ -45,28 +49,37 @@ def item_closed(num, title, folder, sup, nofs, amount, hist, hid):
             '<td class="num">' + amount + ' ₪</td><td><span class="pdf">PDF</span></td><td><span class="add" data-hist="' + hid + '">⌄ (' + nofs + ')</span></td></tr>'
             + h + '</table></div></div>')
 
+# fenetres : meme structure et memes classes que les popups du site (modal-content / modal-header avec btn-close a gauche du titre,
+# libelles centres en gras, trait hr-popup, bouton שמור bleu (btn-primary) et בטל noir (bg-dark), centres)
+def lab(t): return '<div class="marginTop5 fontSize13 font-weight-bold alignCenter">' + t + '</div>'
+SAVE = ('<hr class="hr-popup"/><div class="marginTop15 marginBottom10 alignCenter" style="direction:rtl">'
+        '<input type="button" class="btn btn-primary text-white font-weight-bold marginLeft10 v2-cancel" value="שמור" style="padding:.375rem .75rem!important;" />'
+        '<input type="button" class="btn bg-dark text-white font-weight-bold v2-cancel" value="בטל" style="padding:.375rem .75rem!important;" /></div>')
+def modal(mid, title, body, foot=SAVE):
+    return ('<div class="v2-modal dir-rtl" id="' + mid + '"><div class="modal-dialog"><div class="modal-content"><div class="modal-header">'
+            '<button type="button" class="btn-close btn-close-white-small x" aria-label="Close"></button><div class="modal-title">' + title + '</div></div>'
+            '<div class="modal-body">' + body + foot + '</div></div></div></div>')
 MODALS = (
-  '<div class="v2-modal" id="m-add"><div class="v2-box"><div class="hd"><i class="fa-solid fa-calculator"></i> הוספת אומדן <span class="x">×</span></div>'
-  '<div class="bd"><p style="text-align:center;font-weight:700;margin:0 0 12px">כיצד להוסיף את האומדן?</p><div class="v2-choice">'
-  '<a href="maquettes/estimation_ajout.html"><i class="fa-regular fa-file-pdf"></i><b>צירוף קובץ PDF</b><small>העלאת אומדן קיים (PDF)</small></a>'
-  '<a class="alt" href="maquettes/estimation_form.html"><i class="fa-solid fa-calculator"></i><b>חישוב אומדן במערכת</b><small>בניית אומדן לפי סעיפים, כמויות ומחירים</small></a>'
-  '</div></div></div></div>'
-  '<div class="v2-modal" id="m-item"><div class="v2-box"><div class="hd">+ סעיף חדש <span class="x">×</span></div><div class="bd">'
-  '<label>תיאור</label><input type="text" placeholder="לדוגמה: ריצוף סלון"><label>אומדן ראשוני (אופציונלי)</label><input type="text" placeholder="₪">'
-  '<label>פרק (אופציונלי)</label><select><option>כללי</option><option>פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח</option></select></div>'
-  '<div class="ft"><span class="v2-btn prim v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div>'
-  '<div class="v2-modal" id="m-sup"><div class="v2-box"><div class="hd">הוסף ספק <span class="x">×</span></div><div class="bd">'
-  '<label>1. תחום (מאגר תחומי הספקים הקיים)</label><select><option>ריצוף וחיפוי</option><option>אלומיניום</option><option>חשמל</option></select>'
-  '<label>2. ספק המשויך לתחום (מאגר הספקים הקיים)</label><select><option>אבן ואריח</option><option>פסיפס ירושלים</option><option>ריצופי אופק</option></select></div>'
-  '<div class="ft"><span class="v2-btn prim v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div>'
-  '<div class="v2-modal" id="m-mat"><div class="v2-box"><div class="hd">חומר לתמחור — ריצוף סלון <span class="x">×</span></div><div class="bd v2-list">'
-  '<div>📄 תוכנית ריצופים.pdf <span class="rm">הסר</span></div><div>📄 מפרט טכני.pdf <span class="rm">הסר</span></div><div>🔗 קישור לתיקיית Dropbox <span class="rm">הסר</span></div></div>'
-  '<div class="ft"><span class="v2-btn">+ הוסף קבצים</span><span class="v2-btn">+ הוסף קישור</span><span class="v2-btn v2-cancel">סגור</span></div></div></div>'
-  '<div class="v2-modal" id="m-close"><div class="v2-box"><div class="hd">סגירת התקשרות <span class="x">×</span></div><div class="bd">'
-  '<label>ספק נבחר</label><input type="text" value="אבן ואריח" readonly><label>סכום חוזה סופי ₪ (ברירת מחדל: סכום ההצעה)</label><input type="text" value="42,000">'
-  '<label>חוזה / הזמנת עבודה (PDF, אפשר להשלים מאוחר יותר)</label><span class="v2-btn">+ PDF</span></div>'
-  '<div class="ft"><span class="v2-btn green v2-cancel">אישור</span><span class="v2-btn v2-cancel">ביטול</span></div></div></div>'
-  '<div class="v2-pop" id="v2-supmenu"><a href="#">📞 התקשר לספק</a><a href="#">✉️ שלח אימייל</a><a href="#">📇 פתח כרטיס ספק</a></div>')
+  modal('m-add', 'הוספת אומדן',
+    lab('כיצד להוסיף את האומדן?') + '<div class="v2-choice marginTop15">'
+    '<a href="maquettes/estimation_ajout.html"><i class="fa-regular fa-file-pdf"></i><b>צירוף קובץ PDF</b><small>העלאת אומדן קיים (PDF)</small></a>'
+    '<a class="alt" href="maquettes/estimation_form.html"><i class="fa-solid fa-calculator"></i><b>חישוב אומדן במערכת</b><small>בניית אומדן לפי סעיפים, כמויות ומחירים</small></a></div>',
+    '<hr class="hr-popup"/><div class="marginTop15 marginBottom10 alignCenter" style="direction:rtl"><input type="button" class="btn bg-dark text-white font-weight-bold v2-cancel" value="בטל" style="padding:.375rem .75rem!important;" /></div>')
+  + modal('m-item', 'סעיף חדש',
+    lab('תיאור') + '<input type="text" placeholder="לדוגמה: ריצוף סלון">' + lab('אומדן ראשוני (אופציונלי)') + '<input type="text" placeholder="₪">'
+    + lab('פרק (אופציונלי)') + '<select><option>כללי</option><option>פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח</option></select>')
+  + modal('m-sup', 'הוסף ספק',
+    lab('1. תחום (מאגר תחומי הספקים הקיים)') + '<select><option>ריצוף וחיפוי</option><option>אלומיניום</option><option>חשמל</option></select>'
+    + lab('2. ספק המשויך לתחום (מאגר הספקים הקיים)') + '<select><option>אבן ואריח</option><option>פסיפס ירושלים</option><option>ריצופי אופק</option></select>')
+  + modal('m-mat', 'חומר לתמחור — ריצוף סלון',
+    '<div class="v2-list"><div>📄 תוכנית ריצופים.pdf <span class="rm">הסר</span></div><div>📄 מפרט טכני.pdf <span class="rm">הסר</span></div><div>🔗 קישור לתיקיית Dropbox <span class="rm">הסר</span></div></div>'
+    '<div class="marginTop15 alignCenter"><input type="button" class="btn btn-primary text-white font-weight-bold marginLeft10" value="+ הוסף קבצים" style="padding:.375rem .75rem!important;" />'
+    '<input type="button" class="btn btn-primary text-white font-weight-bold" value="+ הוסף קישור" style="padding:.375rem .75rem!important;" /></div>',
+    '<hr class="hr-popup"/><div class="marginTop15 marginBottom10 alignCenter" style="direction:rtl"><input type="button" class="btn bg-dark text-white font-weight-bold v2-cancel" value="סגור" style="padding:.375rem .75rem!important;" /></div>')
+  + modal('m-close', 'סגירת התקשרות',
+    lab('ספק נבחר') + '<input type="text" value="אבן ואריח" readonly>' + lab('סכום חוזה סופי ₪ (ברירת מחדל: סכום ההצעה)') + '<input type="text" value="42,000">'
+    + lab('חוזה / הזמנת עבודה (PDF, אפשר להשלים מאוחר יותר)') + '<div class="alignCenter marginTop5"><span class="v2-btn">+ PDF</span></div>')
+  + '<div class="v2-pop" id="v2-supmenu"><a href="#">📞 התקשר לספק</a><a href="#">✉️ שלח אימייל</a><a href="#">📇 פתח כרטיס ספק</a></div>')
 
 EST = ('<div class="v2">' + HEAD('אומדנים והצעות מחיר') +
   '<div class="v2-tools"><span class="v2-btn prim" onclick="v2open(\'m-item\')">+ סעיף חדש</span>'
@@ -136,7 +149,7 @@ SYN = ('<div class="v2">' + HEAD('תקציב מסכם') +
   + syn('חלונות ודלתות חוץ', 'אלומיניום הרכס', 'נבחר מתוך 2 הצעות', '265,000', 'sel')
   + syn('ריהוט סלון', 'אומדן', '', '(65,000)', 'est')
   + '<tr class="tot"><td colspan="2">סה״כ</td><td class="num">1,113,000</td></tr></table></div>'
-  '<div class="v2-legend" style="margin-top:8px"><span><i style="background:#e8f5e9;border:1px solid #9cc28a"></i>חוזה סגור</span><span><i style="background:#e7f0fb;border:1px solid #9bb8dc"></i>הצעה נבחרת</span><span>(אפור בסוגריים) אומדן</span></div></div>')
+  '<div class="v2-legend" style="margin-top:8px"><span><i style="background:#e8f5e9;border:1px solid #9cc28a"></i>חוזה סגור</span><span><b>הצעה נבחרת</b> (שורה רגילה)</span><span>(אפור בסוגריים) אומדן</span></div></div>')
 
 def set_form(html, content):
     a = html.index('<form method="post" action="" class="form-inline">'); a2 = html.index('>', a) + 1
