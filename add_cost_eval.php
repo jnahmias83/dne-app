@@ -113,6 +113,8 @@ $msg_req_fields = 'נא למלאות את כל השדות החובות';
 $msg_confirm_delete = 'האם אתה בטוח למחוק את הערכת העלויות הזאת ?';
 
 include 'menu_budget_reports.php';
+$bud_menu_current = 'budget_costs_eval.php';
+include 'include/bud_menu.php';   // barre verte comme la maquette
 ?>
 		<form method="post" action="" enctype="multipart/form-data" class="form-inline">
 			<input type="hidden" id="id" value="<?=@$id?>" />
@@ -144,7 +146,7 @@ include 'menu_budget_reports.php';
 				   </div>
 				<?php } ?>
 				
-				<div class="row marginTop10">
+				<div class="row marginTop10<?=((int)$id > 0 && (int)@$costs_eval_modul_num_rows > 0) ? ' cev-wide' : ''?>" id="cev_row">
 				   <div class="col-1"></div>
 				   <div class="col-10 card bg-f2f6f9 border-frame borderRadius15 padding0">
 						<div class="card-header bgColor-1a5276 colorWhite alignCenter fontSize20" style="border-top-left-radius:15px;border-top-right-radius:15px;"><strong><?=@$title?></strong></div>	  
@@ -383,9 +385,8 @@ include 'menu_budget_reports.php';
 									<div class="row marginTop20">
 										<div class="col-12">
 											<div id="div_message_alert_down"></div>	
-											<input type="button" id="cancel_btn" class="btn bgColorBlack colorWhite marginLeft8 mb-2" value="<?=@$title_cancel_btn?>" />
-											<input type="button" id="save_btn" name="save_btn" class="btn bgColorBlue colorWhite mb-2" 
-											value="<?=@$title_save_btn?>" />						
+											<input type="button" id="save_btn" name="save_btn" class="btn bgColorBlue colorWhite marginLeft8 mb-2" value="<?=@$title_save_btn?>" />
+											<input type="button" id="cancel_btn" class="btn bgColorBlack colorWhite mb-2" value="<?=@$title_cancel_btn?>" />
 										</div>
 									</div>  
 								</div>
@@ -695,4 +696,23 @@ table,th,td {
 #a_project_title:hover {
 	color: grey;
 }
+
+/* ===== comme la maquette (estimation_ajout / estimation_form) ===== */
+/* carte : 400px centree ; avec un tableau de modules : jusqu'a 760px */
+#cev_row { justify-content: center; }
+#cev_row > .col-1 { display: none; }
+#cev_row > .card { flex: 0 0 auto; width: 400px; max-width: 100%; margin-left: auto; margin-right: auto; }
+#cev_row.cev-wide > .card { width: fit-content; min-width: 400px; max-width: min(760px, 100%); }
+/* une seule colonne de champs, centree */
+#cev_row:not(.cev-wide) .card-body .row > [class*="col-"]:empty { display: none; }
+#cev_row:not(.cev-wide) .card-body .row > [class*="col-"]:not(:empty) { flex: 0 0 100%; max-width: 100%; }
+#cev_row .card-body textarea { width: 300px !important; max-width: 100%; min-height: 90px; display: block; margin-left: auto; margin-right: auto; }
+#cev_row .card-body select { width: 300px; max-width: 100%; }
+#cev_row .card-body #evaluation_cost, #cev_row .card-body #evaluation_date { width: 150px; max-width: 150px; }
+/* boutons en pilule (comme les maquettes) : שמור bleu a droite, ביטול noir a gauche */
+#cev_row #save_btn, #cev_row #cancel_btn { border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; height: 34px; line-height: 1; }
+#cev_row #save_btn { background-color: #218fd6; }
+#cev_row #cancel_btn { background-color: #000; }
+#cev_row #add_costs_eval_modul_btn { border-radius: 999px !important; padding: 5px 16px !important; font-size: 14px !important; font-weight: 700; background: #fff !important; color: #1a5276 !important; border: 1.5px solid #1a5276 !important; }
+#cev_row #add_costs_eval_modul_btn:hover { background: #eaf2f8; color: #1a5276; }
 </style>

@@ -24,7 +24,7 @@ include 'include/bud_menu.php';
 $dir = $is_en ? 'ltr' : 'rtl';
 $q = 'project_id=' . $project_id . '&lang_screen=' . ($is_en ? 'EN' : 'HE');
 ?>
-<link rel="stylesheet" href="css/bud_items.css?v=20261206g" />
+<link rel="stylesheet" href="css/bud_items.css?v=20261206i" />
 		<div class="container">
 		    <div class="row alignCenter marginTop25">
 				<div class="col-md-12"><a href="projects.php"><img src="images/davidnahmias_logo.png" width="170px" height="170px" /></a></div>

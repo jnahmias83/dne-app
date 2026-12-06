@@ -50,10 +50,11 @@ table.bud-t tr.hist > td { color: #5b6b78; font-size: 14px; }
 /* popups (classes Bootstrap du site) en vert du budget */
 .bud-modal .modal-header { background: #6b804d; color: #fff; }
 .bud-modal .modal-title { color: #fff; font-size: 18px; font-weight: 700; }
+.bud-modal .modal-dialog { max-width: 360px; }   /* comme le popup de la maquette */
 .bud-modal .modal-content { border-radius: 20px; overflow: hidden; }
 .bud-modal .modal-body { text-align: center; }
 .bud-modal .lab { margin-top: 8px; font-size: 13px; font-weight: 700; }
-.bud-modal input[type=text], .bud-modal select { display: block; width: 60%; min-width: 200px; margin: 5px auto 0; border: 1px solid #c9d3dc; border-radius: 8px; padding: 5px 8px; font-size: 14px; text-align: center; }
+.bud-modal input[type=text], .bud-modal select { display: block; width: 200px; max-width: 100%; margin: 5px auto 0; border: 1px solid #c9d3dc; border-radius: 8px; padding: 5px 8px; font-size: 14px; text-align: center; }
 .bud-modal input[readonly] { background: #f2f2f2; }
 .bud-modal .bud-mat div { padding: 7px 4px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; }
 .bud-modal .bud-mat .rm { margin-inline-start: auto; color: #c62828; cursor: pointer; font-size: 12px; }
@@ -98,3 +99,7 @@ table.bud-t tr.sub > td, table.bud-t tr.tot > td { background: #dedede; color: #
 .bud-bar span { display: block; height: 100%; }
 .bud-foot { margin-top: 14px; font-size: 15px; }
 .bud .saved { color: #2e7d32; font-size: 12px; }
+/* boutons des popups : comme les maquettes (pilule, 14px gras, hauteur 34px) ; שמור bleu a droite, ביטול noir a gauche */
+.bud-modal input.btn { border-radius: 999px !important; padding: 6px 12px !important; font-size: 14px !important; font-weight: 700; height: 34px; line-height: 1; }
+.bud-modal input.btn.btn-primary { background-color: #218fd6 !important; border-color: #218fd6 !important; }
+.bud-modal input.btn.bg-dark { background-color: #000 !important; border-color: #000 !important; }

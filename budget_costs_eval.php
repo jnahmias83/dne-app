@@ -87,7 +87,7 @@ $budget_costs_eval = fetch($query);
 include 'menu_budget_reports.php';
 $dir = $is_en ? 'ltr' : 'rtl';
 ?>
-<link rel="stylesheet" href="css/bud_items.css?v=20261206g" />
+<link rel="stylesheet" href="css/bud_items.css?v=20261206i" />
 <?php $bud_menu_current = 'budget_costs_eval.php'; include 'include/bud_menu.php'; ?>
 
 
@@ -121,7 +121,7 @@ $dir = $is_en ? 'ltr' : 'rtl';
 						<a class="bud-pill" href="add_cost_eval.php?id=0&project_id=<?=@$project_id?>&lang_screen=<?=@$lang_screen?>">
 							<span class="bud-ic" style="background:#8e44ad"><i class="fa-solid fa-calculator"></i></span><span>+ <?=$is_en ? 'Cost Evaluation' : 'אומדן תקציבי'?></span>
 						</a>
-						<a class="bud-pill" href="budget_costs_eval_report.php?project_id=<?=@$project_id?>" target="_blank">
+						<a class="bud-pill" href="budget_costs_eval_report.php?project_id=<?=@$project_id?>&lang_screen=<?=$is_en ? 'EN' : 'HE'?>" target="_blank">
 							<i class="fa-solid fa-file-pdf bud-pdf-i"></i><span><?=$is_en ? 'Report PDF' : 'דו"ח PDF'?></span>
 						</a>
 					</div>
@@ -143,7 +143,8 @@ $dir = $is_en ? 'ltr' : 'rtl';
 			<div class="bud <?=$dir?>" dir="<?=$dir?>">
 				<div class="bud-tools"><span class="bud-btn prim" onclick="budItemOpen(0)">+ <?=L('סעיף חדש','New item')?></span>
 					<a class="bud-btn" href="budget_synthese.php?project_id=<?=$project_id?>&lang_screen=<?=$is_en ? 'EN' : 'HE'?>"><?=L('תקציב מסכם','Budget summary')?></a>
-					<a class="bud-btn" href="budget_suivi.php?project_id=<?=$project_id?>&lang_screen=<?=$is_en ? 'EN' : 'HE'?>"><?=L('מעקב תקציבי','Budget tracking')?></a></div>
+					<a class="bud-btn" href="budget_suivi.php?project_id=<?=$project_id?>&lang_screen=<?=$is_en ? 'EN' : 'HE'?>"><?=L('מעקב תקציבי','Budget tracking')?></a>
+					<a class="bud-btn" href="budget_chapters.php?project_id=<?=$project_id?>&lang_screen=<?=$is_en ? 'EN' : 'HE'?>"><?=L('פרקים','Chapters')?></a></div>
 				<?php if (count($items) == 0) { ?>
 					<div class="empty"><?=L('אין עדיין סעיפים. לחצו על « + סעיף חדש » כדי להתחיל.','No items yet. Click « + New item » to start.')?></div>
 				<?php }
@@ -255,8 +256,8 @@ $dir = $is_en ? 'ltr' : 'rtl';
 					<?php if ($save_js !== '') { ?>
 					<hr class="hr-popup"/>
 					<div class="marginTop15 marginBottom10 alignCenter" style="direction:rtl">
-						<input type="button" class="btn btn-primary text-white font-weight-bold marginLeft10" value="<?=L('שמור','Save')?>" style="padding:.375rem .75rem!important;" onclick="<?=$save_js?>" />
-						<input type="button" class="btn bg-dark text-white font-weight-bold" value="<?=L('ביטול','Cancel')?>" style="padding:.375rem .75rem!important;" data-bs-dismiss="modal" />
+						<input type="button" class="btn btn-primary text-white font-weight-bold marginLeft10" value="<?=L('שמור','Save')?>" onclick="<?=$save_js?>" />
+						<input type="button" class="btn bg-dark text-white font-weight-bold" value="<?=L('ביטול','Cancel')?>" data-bs-dismiss="modal" />
 					</div>
 					<?php } ?>
 				</div>
@@ -265,7 +266,7 @@ $dir = $is_en ? 'ltr' : 'rtl';
 		<?php }
 		$opt_ch = '<option value="0">'.L('כללי','General').'</option>';
 		foreach ($chapters as $c) $opt_ch .= '<option value="'.(int)$c->id.'">'.htmlspecialchars(trim($c->code.' '.($is_en && $c->name_en != '' ? $c->name_en : $c->name_he))).'</option>';
-		if (count($chapters) == 0) $opt_ch .= '<option value="0" disabled>'.L('פרקי המפרט הכללי — הרשימה הרשמית תתקבל מהלקוח','Official chapter list — to come from the client').'</option>';
+		if (count($chapters) == 0) $opt_ch .= '<option value="0" disabled>'.L('אין עדיין פרקים — ניתן להוסיף במסך « פרקים »','No chapters yet — add them in the « Chapters » screen').'</option>';
 		$opt_f = '<option value="0">—</option>';
 		foreach ($fields as $f) $opt_f .= '<option value="'.(int)$f->id.'">'.htmlspecialchars($is_en ? ($f->name != '' ? $f->name : $f->name_he) : ($f->name_he != '' ? $f->name_he : $f->name)).'</option>';
 		$pdf_input = function($id) { return '<div class="marginTop5"><label for="'.$id.'" class="custom-file-upload marginTop5">'.L('בחר קובץ PDF','Choose PDF file').'</label> <span id="'.$id.'_name" class="fontSize13"></span><input type="file" id="'.$id.'" accept="application/pdf,.pdf" hidden onchange="budFileName(this)" /></div>'; };
