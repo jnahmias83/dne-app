@@ -35,8 +35,10 @@ if((int)@$_POST['id'] == 0) {
 	$query->bind_param('siissds',$ceb_name,$_POST['id_project'],$_POST['id_field_of_work'],$_POST['description'],$pdf_evaluation_name,$_POST['evaluation_cost'],
 	                   $_POST['evaluation_date']); 
 	$query->execute();
+	$new_cost_eval_id = $query->insert_id;
+	bud_link_item($new_cost_eval_id);   // module budget v2 : seulement si id_item est envoye
 	if($_POST['fromAddCem'] == 'Yes')
-		echo $query->insert_id;
+		echo $new_cost_eval_id;
 	else echo "inserted";
 }
 else if((int)@$_POST['id'] > 0) {
@@ -54,5 +56,27 @@ else if((int)@$_POST['id'] > 0) {
 		$query->bind_param('si',$pdf_evaluation_name,$_POST['id']);
 		$query->execute();
 	}
+	bud_link_item((int)$_POST['id']);   // module budget v2 : seulement si id_item est envoye
+}
+
+// Module budget v2 : lie cet אומדן au סעיף choisi (id_item > 0) ou retire le lien (id_item = 0).
+// Si id_item n'est pas envoye (ancien formulaire), rien ne change. N'ecrit rien a l'ecran.
+function bud_link_item($cost_eval_id) {
+	global $mysqli;
+	if (!isset($_POST['id_item']) || (int)$cost_eval_id <= 0) return;
+	$id_item = (int)$_POST['id_item'];
+	$q = $mysqli->prepare("UPDATE dne_bud_items SET id_costs_eval = NULL WHERE id_costs_eval = ? AND id <> ?");
+	if (!$q) return;   // tables du module absentes : on ne fait rien
+	$q->bind_param('ii', $cost_eval_id, $id_item);
+	$q->execute();
+	if ($id_item > 0) {
+		$q = $mysqli->prepare("UPDATE dne_bud_items SET id_costs_eval = ?, updated_date = NOW() WHERE id = ? AND id_project = ?");
+		$id_project = (int)$_POST['id_project'];
+		$q->bind_param('iii', $cost_eval_id, $id_item, $id_project);
+		$q->execute();
+	}
+	// un סעיף qui n'a plus aucun אומדן ne peut plus avoir l'אומדן comme choix
+	$q = $mysqli->prepare("UPDATE dne_bud_items SET chosen_type = NULL WHERE chosen_type = 'estimate' AND estimate_amount IS NULL AND id_costs_eval IS NULL");
+	$q->execute();
 }
 ?>

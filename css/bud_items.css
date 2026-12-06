@@ -1,0 +1,100 @@
+/* Module budget v2 - ecran אומדן תקציבי (budget_costs_eval.php) : style repris de la maquette budget_estimations */
+.bud { max-width: 860px; margin: 10px auto 40px; padding: 0 12px; font-size: 14px; color: #2d3a45; }
+.bud * { box-sizing: border-box; }
+.bud-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+.bud-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #1a5276; background: #fff; color: #1a5276; border-radius: 8px;
+  padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.bud-btn.prim { background: #1a5276; color: #fff; }
+.bud-btn.green { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+.bud-btn:hover { opacity: .88; }
+.bud-chap { font-size: 15px; color: #5b6b78; font-weight: 700; margin: 20px 4px 6px; }
+.bud-item { margin-bottom: 16px; }
+.bud-item-h { display: flex; align-items: center; gap: 10px; padding: 4px 6px 6px; }
+.bud-item-h .t { font-weight: 700; color: #1a5276; font-size: 18px; }
+.bud-item-h .fold { cursor: pointer; color: #5b6b78; font-size: 15px; white-space: nowrap; }
+.bud-item-h .menu { margin-inline-start: auto; cursor: pointer; color: #5b6b78; padding: 0 8px; font-size: 20px; line-height: 1; position: relative; }
+.bud-scroll { overflow-x: auto; }
+table.bud-t { width: 100%; border-collapse: separate !important; border-spacing: 0; border: 1px solid #C5B8AA !important; border-radius: 14px; overflow: hidden; background: #fff; font-size: 15px; }
+table.bud-t th, table.bud-t td { border: none !important; border-bottom: 1px solid #eef0f3 !important; padding: 5px 10px !important; white-space: nowrap; height: 35px; color: #212529; background: #fff; }
+table.bud-t tr:last-child > td { border-bottom: none !important; }
+table.bud-t th { background: #dedede; color: #1a5276; font-weight: 700; height: 46px; }
+table.bud-t td.num, table.bud-t th.num { direction: ltr; font-variant-numeric: tabular-nums; }
+.bud.rtl table.bud-t th, .bud.rtl table.bud-t td { text-align: right; }
+.bud.rtl table.bud-t td.num, .bud.rtl table.bud-t th.num { text-align: left; }
+.bud.ltr table.bud-t th, .bud.ltr table.bud-t td { text-align: left; }
+.bud.ltr table.bud-t td.num, .bud.ltr table.bud-t th.num { text-align: right; }
+table.bud-t tr.r-d > td { background: #a9c6e0; }
+table.bud-t tr.r-l > td { background: #d4e4f2; }
+table.bud-t tr.est > td { color: #5b6b78; }
+table.bud-t tr.sel > td { font-weight: 700; }
+table.bud-t tr.closed > td { background: #e8f5e9; font-weight: 700; }
+table.bud-t tr.sum > td { background: #dedede; color: #1a5276; font-weight: 700; white-space: normal; }
+table.bud-t tr.addrow > td { background: #fff; }
+table.bud-t tr.hist > td { color: #5b6b78; font-size: 14px; }
+.bud .sup { color: #1a5276; cursor: pointer; font-weight: 600; }
+.bud .dots { color: #5b6b78; cursor: pointer; padding: 0 4px; font-weight: 900; }
+.bud .small { font-size: 13px; color: #6b7785; }
+.bud .note { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; font-size: 14px; color: #6b7785; }
+.bud .pdf { color: #c62828; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; }
+.bud .pdf.none { color: #9aa5b1; font-weight: 600; }
+.bud .add { color: #1a5276; font-weight: 700; cursor: pointer; padding: 2px 6px; display: inline-block; font-size: 15px; }
+.bud .empty { text-align: center; color: #6b7785; margin: 18px 0; }
+.bud input[type=radio] { width: 16px; height: 16px; cursor: pointer; }
+.bud input[type=radio]:disabled { cursor: not-allowed; }
+.bud-pop { position: absolute; background: #fff; border: 1px solid #d6dbe0; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px;
+  z-index: 2500; display: none; min-width: 180px; }
+.bud-pop.open { display: block; }
+.bud-pop a { display: block; padding: 7px 10px; color: #2d3a45; text-decoration: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+.bud-pop a:hover { background: #eef3f8; }
+.bud-pop a.danger { color: #c62828; }
+/* popups (classes Bootstrap du site) en vert du budget */
+.bud-modal .modal-header { background: #6b804d; color: #fff; }
+.bud-modal .modal-title { color: #fff; font-size: 18px; font-weight: 700; }
+.bud-modal .modal-content { border-radius: 20px; overflow: hidden; }
+.bud-modal .modal-body { text-align: center; }
+.bud-modal .lab { margin-top: 8px; font-size: 13px; font-weight: 700; }
+.bud-modal input[type=text], .bud-modal select { display: block; width: 60%; min-width: 200px; margin: 5px auto 0; border: 1px solid #c9d3dc; border-radius: 8px; padding: 5px 8px; font-size: 14px; text-align: center; }
+.bud-modal input[readonly] { background: #f2f2f2; }
+.bud-modal .bud-mat div { padding: 7px 4px; border-bottom: 1px solid #eef0f3; display: flex; gap: 8px; align-items: center; }
+.bud-modal .bud-mat .rm { margin-inline-start: auto; color: #c62828; cursor: pointer; font-size: 12px; }
+.bud-modal .bud-err { color: #c62828; font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+/* ===== haut de page comme la maquette ===== */
+/* cadre des boutons : fond vert pale, contour 2px vert du budget dessine a l'interieur, boutons arrondis */
+.bud-box { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;   /* comme la maquette : ajout au-dessus, PDF en dessous */ padding: 10px 16px; border-radius: 10px;
+  background: #eef3e6; box-shadow: inset 0 0 0 2px #6b804d; max-width: calc(100vw - 32px); }
+.bud-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 4px; background: #fff; border: 1px solid #c9d6b8; border-radius: 20px;
+  color: #2d3a45 !important; font-weight: 700; font-size: 13px; text-decoration: none !important; white-space: nowrap; transition: transform .12s ease, box-shadow .12s ease; }
+.bud-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+.bud-pill .bud-ic { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; }
+.bud-pill .bud-pdf-i { color: #c62828; font-size: 14px; margin-inline-start: 8px; }
+/* choix de langue : arrondi avec le globe */
+.bud-lang-box { position: relative; display: inline-flex; align-items: center; direction: rtl; }
+.bud-lang-box > i { position: absolute; right: 10px; color: #1a5276; font-size: 14px; pointer-events: none; }
+.bud-lang-box > select { -webkit-appearance: none; appearance: none; min-width: 110px; height: 32px; margin: 0; padding: 0 30px 0 28px; border: 1.5px solid #c9d7e3;
+  border-radius: 999px; background-color: #fff; color: #1a5276; font-weight: 700; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a5276'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: left 11px center; }
+/* ancienne liste (אומדנים ללא סעיף) : meme style que les autres tableaux */
+table.bud-old { border-collapse: separate; border-spacing: 0; border: 1px solid #C5B8AA; border-radius: 14px; overflow: hidden; background: #fff; }
+table.bud-old th, table.bud-old td { border: none; border-bottom: 1px solid #eef0f3; padding: 4px 6px; }
+table.bud-old tr:last-child > td { border-bottom: none; }
+table.bud-old th { background: #dedede; color: #1a5276; font-weight: 700; }
+table.bud-old tr.r-d > td { background: #a9c6e0; }
+table.bud-old tr.r-l > td { background: #d4e4f2; }
+/* colonne d'actions en bout de ligne (modifier / supprimer), comme l'ancien tableau */
+table.bud-t th.act, table.bud-t td.act { width: 76px; text-align: center !important; white-space: nowrap; }
+table.bud-t td.act img { width: 18px; height: 18px; padding: 4px; box-sizing: content-box; vertical-align: middle; border-radius: 50%; margin: 0 2px; }
+table.bud-t td.act img:hover { background: rgba(255,255,255,.65); }
+/* legende (תקציב מסכם) */
+.bud-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #5b6b78; margin-top: 8px; }
+.bud-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-inline-end: 4px; vertical-align: middle; }
+/* מעקב תקציבי */
+table.bud-t tr.grp > td { background: #fff; color: #1a5276; font-weight: 700; }
+table.bud-t tr.sub > td, table.bud-t tr.tot > td { background: #dedede; color: #1a5276; font-weight: 700; }
+.bud input.pct { width: 66px; text-align: left; direction: ltr; border: 1px solid #c9d3dc; border-radius: 6px; padding: 2px 4px; font-size: 14px; background: #fff; }
+.bud-kpi { margin: 14px 0 6px; font-size: 14px; }
+.bud-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #e6e9ec; margin: 6px 0 4px; }
+.bud-bar span { display: block; height: 100%; }
+.bud-foot { margin-top: 14px; font-size: 15px; }
+.bud .saved { color: #2e7d32; font-size: 12px; }

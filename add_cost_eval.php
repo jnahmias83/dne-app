@@ -60,6 +60,20 @@ $query->execute();
 $query->store_result();
 $project = fetch_unique($query);
 
+// module budget v2 : choix facultatif du סעיף auquel cet אומדן est lie (prerempli par ?id_item= ou par le lien existant)
+$bud_items = array();
+$bud_item_selected = (int)@$_GET['id_item'];
+$query = $mysqli->prepare("SELECT id, item_no, title, id_costs_eval FROM dne_bud_items WHERE id_project = ? ORDER BY item_no, id");
+if ($query) {
+	$query->bind_param("i",$project_id);
+	$query->execute();
+	$query->store_result();
+	foreach (fetch($query) as $bi) {
+		$bud_items[] = $bi;
+		if ($bud_item_selected == 0 && (int)$id > 0 && (int)$bi->id_costs_eval === (int)$id) $bud_item_selected = (int)$bi->id;
+	}
+}
+
 $query = $mysqli->prepare("SELECT DISTINCT name,id FROM dne_sup_field_of_work WHERE sup_type = ? ORDER BY name ASC");
 $query->bind_param("s",$sup_type);
 $query->execute();
@@ -195,9 +209,32 @@ include 'menu_budget_reports.php';
 										</div>
 									</div>
 				
+									<?php if (count($bud_items) > 0 || (int)$id == 0) { ?>
+									<!-- module budget v2 : le סעיף est obligatoire pour un nouvel אומדן (seuls les אומדנים rattaches a un סעיף sont affiches) -->
 									<div class="row marginTop20">
 										<div class="col-12 paddingTop2">
-											<strong><?=@$description_label?></strong>													
+											<strong>סעיף<?=((int)$id == 0) ? ' *' : ' (אופציונלי)'?></strong>
+										</div>
+									</div>
+									<div class="row dir-rtl">
+										<div class="col-12 paddingTop2">
+											<?php if (count($bud_items) == 0) { ?>
+											<span id="bud_item_none" style="color:red;font-size:13px;">אין עדיין סעיפים בפרויקט: יש ליצור קודם סעיף במסך « אומדן תקציבי » (+ סעיף חדש)</span>
+											<?php } else { ?>
+											<select id="bud_item" class="height35" style="min-width:250px;">
+												<option value="0">—</option>
+												<?php foreach ($bud_items as $bi) { ?>
+												<option value="<?=(int)$bi->id?>" <?=((int)$bi->id === $bud_item_selected) ? 'selected' : ''?>><?=str_pad((int)$bi->item_no, 2, '0', STR_PAD_LEFT)?> | <?=htmlspecialchars($bi->title)?></option>
+												<?php } ?>
+											</select>
+											<?php } ?>
+										</div>
+									</div>
+									<?php } ?>
+
+									<div class="row marginTop20">
+										<div class="col-12 paddingTop2">
+											<strong><?=@$description_label?></strong>
 										</div>
 									</div>
 									
@@ -403,10 +440,15 @@ function displayDomainsList() {
 	}
 }
 
-$('#add_costs_eval_modul_btn').click (function (e){ 
+$('#add_costs_eval_modul_btn').click (function (e){
     if($("input:radio[name='domain_type']").is(':checked'))
 	    domain_type = $('#domain_type:checked').val();
-	
+	// ce bouton cree aussi un nouvel אומדן : le סעיף est obligatoire
+	if($('#bud_item_none').length || ($('#bud_item').length && $('#bud_item').val() == 0)) {
+		$('#div_message_alert_down').html("<span style=color:red;font-size:13px;>חובה לבחור סעיף</span>");
+		return;
+	}
+
 	let id_field_of_work = 0;
 	if(domain_type == 'S')
 	   id_field_of_work = $('#suppliers').val();
@@ -421,6 +463,7 @@ $('#add_costs_eval_modul_btn').click (function (e){
 	form_data.append('description',$('#description').val());
 	form_data.append('evaluation_cost',$('#evaluation_cost').val());
 	form_data.append('evaluation_date',$('#evaluation_date').val());
+	if ($('#bud_item').length) form_data.append('id_item',$('#bud_item').val());   // module budget v2 : lien facultatif avec un סעיף
 
 	let pdf_eval_file_new = $('#pdf_evaluation')[0].files[0];
 
@@ -555,10 +598,20 @@ $('#save_add_cost_eval_btn').click (function (e){
 	});												       			   
 })
 
-$('#save_btn').click (function (e){ 
+$('#save_btn').click (function (e){
     if($("input:radio[name='domain_type']").is(':checked'))
 	    domain_type = $('#domain_type:checked').val();
-	
+	// sans תחום, la base refuse l'enregistrement : on le dit au lieu de faire semblant d'enregistrer
+	if(domain_type != 'S' && domain_type != 'D') {
+		$('#div_message_alert_down').html("<span style=color:red;font-size:13px;>חובה לבחור תחום (ספק או מתכנן)</span>");
+		return;
+	}
+	// nouvel אומדן : le סעיף est obligatoire (sinon il n'apparaitrait nulle part sur l'ecran אומדן תקציבי)
+	if($('#id').val() == 0 && ($('#bud_item_none').length || ($('#bud_item').length && $('#bud_item').val() == 0))) {
+		$('#div_message_alert_down').html("<span style=color:red;font-size:13px;>חובה לבחור סעיף</span>");
+		return;
+	}
+
 	let form_data = new FormData();	
 	form_data.append('id',$('#id').val());
 	form_data.append('id_project',$('#project_id').val());
@@ -570,6 +623,7 @@ $('#save_btn').click (function (e){
 	form_data.append('description',$('#description').val());
 	form_data.append('evaluation_cost',$('#evaluation_cost').val());
 	form_data.append('evaluation_date',$('#evaluation_date').val());
+	if ($('#bud_item').length) form_data.append('id_item',$('#bud_item').val());   // module budget v2 : lien facultatif avec un סעיף
 
 	let pdf_eval_file = $('#pdf_evaluation')[0].files[0];
 
