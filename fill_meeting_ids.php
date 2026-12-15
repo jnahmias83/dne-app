@@ -107,6 +107,7 @@ if($_POST['from'] == 'projects'){
 									   AND p.is_project_active = ?
 									   AND m.id_track_responsible = ?
 									   AND m.track_type = ?
+									   AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 									   AND EXISTS (
 											SELECT 1
 											FROM dne_responsibles r
@@ -229,6 +230,7 @@ if($_POST['from'] == 'projects'){
 									   AND m.id_project = ?
 									   AND m.id_track_responsible = ?
 									   AND m.track_type = ?
+									   AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 							           ORDER BY m.id DESC");
 			$query->bind_param('sssiii',$ps1,$ps2,$ps3,$_POST['currentProject'],$_SESSION['id_user'],$is_active_tracking);	
 			$query->execute(); 

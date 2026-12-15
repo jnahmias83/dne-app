@@ -3321,8 +3321,9 @@ include 'menu_tasks.php';
 									</div>
 									<div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
 										<div class="reminder-btns" dir="rtl">
-											<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off">
-											<label class="btn btn-sm reminder-btn" for="not_reminders"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
+											<!-- cloche : simple indicateur, plus un choix (barree grise = pas encore de rappel ; rouge = rappel enregistre) -->
+											<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off" disabled>
+											<label class="btn btn-sm reminder-btn" for="not_reminders" style="pointer-events:none;cursor:default;opacity:1;background:transparent !important;border:none !important;box-shadow:none !important;"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
 											<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
 											<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
 											<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
@@ -3366,7 +3367,7 @@ include 'menu_tasks.php';
 								<div class="row" dir="rtl">
 									<div class="col-12 d-flex justify-content-center align-items-center gap-3">
 										<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter"
-												onclick="fillLogTaskTracking($('#hidden_meeting_id').val(),$('#hidden_iteration').val(),'for_closing',1)">
+												onclick="if(!$('input[name=&quot;set_reminder_date_radio&quot;]:checked').length){ alert('יש לבחור תזכורת'); return; } fillLogTaskTracking($('#hidden_meeting_id').val(),$('#hidden_iteration').val(),'for_closing',1)">
 											<img src="images/red-target-icon-transparent.png" alt="target icon" style="width:36px;height:36px;" /><br/>שמור
 										</button>
 										<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter"
@@ -4339,8 +4340,9 @@ $(document).ready(function(){
 	    $('#modalTaskTracking .modal-title').html("<span dir='ltr' style='display:inline-flex;align-items:center;gap:8px;'><img src='"+trackIconSrc+"' alt='target icon' style='width:22px;height:22px;vertical-align:middle;' /><span dir='rtl'>מעקב אקטיבי</span></span>");
 		$('.subtitle').html(chapter+"<br/>"+subject+"&nbsp;<span class=\"fontSize20 colorRed\">|</span>&nbsp;"+area).css('line-height','1.1em');
 
+	    $('input[name="set_reminder_date_radio"]').prop('checked',false);   // on repart de zero (un choix d'une ouverture precedente ne reste plus coche)
 	    if($('#hidden_reminder_time').val() == 0) {
-		  $('#not_reminders').prop('checked',true);
+		  // pas encore de rappel : aucun choix coche (la cloche n'est plus un choix)
 	    }
 	    else if($('#hidden_reminder_time').val() == 1) {
 		  $('#reminder_tomorrow').prop('checked',true);

@@ -3669,8 +3669,9 @@ document.addEventListener('click', function(e){
 									</div>
 									<div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
 										<div class="reminder-btns" dir="rtl">
-											<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off">
-											<label class="btn btn-sm reminder-btn" for="not_reminders"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
+											<!-- cloche : simple indicateur, plus un choix (barree grise = pas encore de rappel ; rouge = rappel enregistre) -->
+											<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off" disabled>
+											<label class="btn btn-sm reminder-btn" for="not_reminders" style="pointer-events:none;cursor:default;opacity:1;background:transparent !important;border:none !important;box-shadow:none !important;"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
 											<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
 											<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
 											<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
@@ -5045,7 +5046,8 @@ $(document).ready(function(){
 		$('.subtitle').html(chapter+"<br/>"+subject+"&nbsp;<span class=\"fontSize20 colorRed\">|</span>&nbsp;"+area).css('line-height','1.1em');
 
 	    if($('#hidden_reminder_time').val() == 0) {
-		  $('#not_reminders').prop('checked',true);
+		  // pas encore de rappel : aucun choix coche (la cloche n'est plus un choix)
+		  $('input[name="set_reminder_date_radio"]').prop('checked',false);
 	    }
 	    else if($('#hidden_reminder_time').val() == 1) {
 		  $('#reminder_tomorrow').prop('checked',true);
