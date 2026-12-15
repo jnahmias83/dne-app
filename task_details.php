@@ -214,7 +214,7 @@ if(@$_POST['all_ids_to_edit'] == '') {
 				$remark = html_entity_decode(@$item->remark);
 
 			$action_date = smartDate(@$item->action_date, @$meeting->p_lang);
-			$remark_color_class = ($tracking_row_index === 0) ? 'colorRed' : 'colorGrey';
+			$remark_color_class = ($tracking_row_index === $tracking_items_count - 1) ? 'colorRed' : 'colorGrey';   // la plus recente (derniere, tri id ASC) en rouge, les anciennes en gris
 
 			$tracking_table .= "<tr class='alignCenter' style='background-color:".@$bg_color_inputs->b_bgcolor.";'>";
 			if($tracking_rowspans[$tracking_row_index] > 0){
