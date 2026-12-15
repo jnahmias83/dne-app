@@ -105,7 +105,6 @@ if($_POST['from'] == 'projects'){
 									   AND ps.name_he <> ?
 									   AND ps.name_he <> ?
 									   AND p.is_project_active = ?
-									   AND m.id_track_responsible = ?
 									   AND m.track_type = ?
 									   AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 									   AND EXISTS (
@@ -115,7 +114,7 @@ if($_POST['from'] == 'projects'){
 											AND r.id_user = ?
 									   )
 									   ORDER BY m.id DESC");
-			$query->bind_param('sssiiii',$ps1,$ps2,$ps3,$is_active_project,$_SESSION['id_user'],$is_active_tracking,$_SESSION['id_user']);	
+			$query->bind_param('sssiii',$ps1,$ps2,$ps3,$is_active_project,$is_active_tracking,$_SESSION['id_user']);	
 			$query->execute(); 
 			$query->store_result();
 			$active_tracking = fetch($query);
@@ -228,11 +227,10 @@ if($_POST['from'] == 'projects'){
 									   AND ps.name_he <> ?
 									   AND ps.name_he <> ?
 									   AND m.id_project = ?
-									   AND m.id_track_responsible = ?
 									   AND m.track_type = ?
 									   AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 							           ORDER BY m.id DESC");
-			$query->bind_param('sssiii',$ps1,$ps2,$ps3,$_POST['currentProject'],$_SESSION['id_user'],$is_active_tracking);	
+			$query->bind_param('sssii',$ps1,$ps2,$ps3,$_POST['currentProject'],$is_active_tracking);	
 			$query->execute(); 
 			$query->store_result();
 			$active_tracking = fetch($query);

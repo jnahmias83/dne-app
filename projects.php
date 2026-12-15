@@ -168,7 +168,6 @@ $query = $mysqli->prepare("SELECT m.id AS id,m.id_user AS id_user,
                           AND ps.name_he <> ?	
                           AND ps.name_he <> ?						  
 						  AND p.is_project_active = ?
-						  AND m.id_track_responsible = ?
 						  AND m.track_type = ?
 						  AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 						  AND EXISTS (
@@ -178,7 +177,7 @@ $query = $mysqli->prepare("SELECT m.id AS id,m.id_user AS id_user,
 								AND r.id_user = ?
 						  )				
 			              ORDER BY m.id DESC");
-$query->bind_param('sssiiii',$ps1,$ps2,$ps3,$is_active_project,$_SESSION['id_user'],$is_active_tracking,$_SESSION['id_user']);	
+$query->bind_param('sssiii',$ps1,$ps2,$ps3,$is_active_project,$is_active_tracking,$_SESSION['id_user']);	
 $query->execute(); 
 $query->store_result();
 $all_active_tracking_num_rows = $query->num_rows;
@@ -1012,11 +1011,10 @@ foreach($all_what_news as $wn){
 														  AND ps.name_he <> ?
 														  AND ps.name_he <> ?
 														  AND m.id_project = ?
-														  AND m.id_track_responsible = ?
 														  AND m.track_type = ?
 														  AND m.reminder_date <> '0000-00-00' AND m.reminder_date <= CURDATE()
 														  ORDER BY m.id DESC");
-								$query->bind_param('sssiii',$ps1,$ps2,$ps3,$pr->id,$_SESSION['id_user'],$is_active_tracking);	
+								$query->bind_param('sssii',$ps1,$ps2,$ps3,$pr->id,$is_active_tracking);	
 								$query->execute(); 
 								$query->store_result();
 								$active_tracking_num_rows = $query->num_rows;
@@ -2223,7 +2221,8 @@ foreach($all_what_news as $wn){
 				</div>
             </div>
 		</div>		
-	</body>
+	<?php include 'include/maakav_popup_design.php';   // design du popup מעקב (maquette maakav) ?>
+</body>
 </html>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.min.js"></script>

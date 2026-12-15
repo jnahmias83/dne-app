@@ -3424,7 +3424,8 @@ include 'menu_tasks.php';
 				</div>
             </div>
 		</div>
-	</body>
+	<?php include 'include/maakav_popup_design.php';   // design du popup מעקב (maquette maakav) ?>
+</body>
 </html>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.min.js"></script>
