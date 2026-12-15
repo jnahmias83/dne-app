@@ -776,7 +776,8 @@ foreach($all_what_news as $wn){
 
 					<div class="marginTop10 width100Percents overflow-y-scroll scrollbar-colored alignCenter dir-rtl badge-task-list" style="background-color:<?=@$bg_color_inputs->d_bgcolor?>;max-height:530px;border-radius:0 0 10px 10px;">
 						<table align="center" class="dir-rtl" cellpadding="4" width="100%">
-							<?php foreach ($all_what_news as $wn){
+							<?php $active_tracking_ids_wn = array_map(function($t){ return (int)$t->id; }, (array)$all_active_tracking);   // taches de מעקב אקטיבי : fond rose aussi dans מה חדש
+							foreach ($all_what_news as $wn){
 								$user_id = @$wn->id_user;
 								
 								$reminder_time = @$wn->reminder_time;	
@@ -851,7 +852,7 @@ foreach($all_what_news as $wn){
 								}
 								?>
 								<tr class="task-row fontSize13 meeting_<?=@$wn->id?>">
-									<td<?php if(@$wn->id_log_meeting_updates == 0 && @$wn->id_log_meeting_tracking != 0){ ?> style="background-color:<?=@$bg_color_inputs->b_bgcolor?>;"<?php } ?>>
+									<td<?php if((@$wn->id_log_meeting_updates == 0 && @$wn->id_log_meeting_tracking != 0) || in_array((int)@$wn->id, $active_tracking_ids_wn)){ ?> style="background-color:<?=@$bg_color_inputs->b_bgcolor?>;"<?php } ?>>
 										<a id="task_name_<?=@$wn->id?>" class="text-decoration-none w-100 d-block">
 											<div class="marginTop5 marginBottom5 flex flex-wrap justify-content-center align-items-start task_name width100Percents cursor-pointer" data-projectnickname="<?=@$wn->p_nickname?>" data-meetingid="<?=@$wn->id?>" data-projectid="<?=@$wn->p_id?>" data-userid="<?=@$user_id?>" data-lang="<?=@$wn->p_lang?>" data-chapter="<?=@$wn->chapter_name?>" data-name="<?=@$wn->subject?>" data-area="<?=@$wn->area?>" data-recipient="<?=@$responsible_email?>" data-responsibleid="<?=@$wn->id_responsible?>" data-destinationdate="<?=@$wn->destination_date?>" data-progresstatusid="<?=@$wn->id_progress_status?>" data-ispriority="<?=@$wn->is_priority?>" data-trackresponsibleid="<?=@$id_track_responsible?>" data-tracktype="<?=@$track_type?>" data-reminderdate="<?=@$reminder_date?>" data-remindertime="<?=@$reminder_time?>" data-istodotoday="0">
 												<div class="width15Percents d-flex flex-row align-items-center justify-content-center" style="align-self:center;gap:10px;">
@@ -1447,7 +1448,8 @@ foreach($all_what_news as $wn){
 
 										<div class="marginTop10 width100Percents overflow-y-scroll scrollbar-colored alignCenter dir-rtl badge-task-list" style="background-color:<?=@$bg_color_inputs->d_bgcolor?>;max-height:530px;border-radius:0 0 10px 10px;">
 											<table align="center" class="dir-rtl" cellpadding="4" width="100%">
-												<?php foreach ($what_news as $wn){
+												<?php $active_tracking_ids_wn = array_map(function($t){ return (int)$t->id; }, (array)$active_tracking);   // taches de מעקב אקטיבי du projet : fond rose aussi dans מה חדש
+												foreach ($what_news as $wn){
 													$user_id = @$wn->id_user;																					
 													
 													$reminder_time = @$wn->reminder_time;
@@ -1522,7 +1524,7 @@ foreach($all_what_news as $wn){
 													}
 													?>
 													<tr class="task-row fontSize13">
-														<td<?php if(@$wn->id_log_meeting_updates == 0 && @$wn->id_log_meeting_tracking != 0){ ?> style="background-color:<?=@$bg_color_inputs->b_bgcolor?>;"<?php } ?>>
+														<td<?php if((@$wn->id_log_meeting_updates == 0 && @$wn->id_log_meeting_tracking != 0) || in_array((int)@$wn->id, $active_tracking_ids_wn)){ ?> style="background-color:<?=@$bg_color_inputs->b_bgcolor?>;"<?php } ?>>
 															<input type="hidden" id="p_nickname_<?=@$wn->id?>" value="<?=@$pr->nickname?>">
 															<a id="task_name_<?=@$wn->id?>" class="text-decoration-none w-100 d-block">
 																<div class="marginTop5 marginBottom5 flex flex-wrap justify-content-center align-items-start task_name width100Percents cursor-pointer" data-projectnickname="<?=@$wn->p_nickname?>" data-meetingid="<?=@$wn->id?>" data-projectid="<?=@$wn->p_id?>" data-userid="<?=@$user_id?>" data-lang="<?=@$wn->p_lang?>" data-chapter="<?=@$wn->chapter_name?>" data-name="<?=@$wn->subject?>" data-area="<?=@$wn->area?>" data-recipient="<?=@$responsible_email?>" data-responsibleid="<?=@$wn->id_responsible?>" data-destinationdate="<?=@$wn->destination_date?>" data-progresstatusid="<?=@$wn->id_progress_status?>" data-ispriority="<?=@$wn->is_priority?>" data-trackresponsibleid="<?=@$id_track_responsible?>" data-tracktype="<?=@$track_type?>" data-reminderdate="<?=@$reminder_date?>" data-remindertime="<?=@$reminder_time?>" data-istodotoday="0">
