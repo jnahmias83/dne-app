@@ -569,7 +569,7 @@ foreach($all_what_news as $wn){
 													</div>
 													<?php if($track_type == 1){
 														$one_ut = 1; $empty_ut = '';
-														$q_ut = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id ASC");
+														$q_ut = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id DESC");
 														$q_ut->bind_param('isi',$ut->id,$empty_ut,$one_ut);
 														$tr_ut = fetch($q_ut);
 														if($q_ut->num_rows > 0){ ?>
@@ -652,7 +652,7 @@ foreach($all_what_news as $wn){
 														   WHERE lmt.id_meeting = ?
 														   AND lmt.remark <> ?
 														   AND lmt.is_remark_appears_log = ?
-														   ORDER BY lmt.id ASC");
+														   ORDER BY lmt.id DESC");
 								$query->bind_param('isi',$at->id,$empty_remark,$one);	
 								$query->execute(); 
 								$query->store_result();
@@ -845,7 +845,7 @@ foreach($all_what_news as $wn){
 								
 								if($track_type == 1){
 									$one_wn = 1; $empty_wn = '';
-									$q_wn = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id ASC");
+									$q_wn = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id DESC");
 									$q_wn->bind_param('isi',$wn->id,$empty_wn,$one_wn);
 									$log_meeting_tracking_wn = fetch($q_wn);
 									$log_meeting_tracking_num_rows_wn = $q_wn->num_rows;
@@ -1219,14 +1219,14 @@ foreach($all_what_news as $wn){
 																			$tr_pr = fetch($q_pr);
 																			if($q_pr->num_rows > 0){ ?>
 																		<div class="d-flex flex-column">
-																			<?php foreach($tr_pr as $tr_item){
+																			<?php $tr_pr_i = 0; foreach($tr_pr as $tr_item){ $tr_pr_i++;   // la plus recente (derniere, tri id ASC) en rouge, les anciennes en gris
 																				$tr_remark = @$tr_item->remark;
 																				if(mb_strlen(@$tr_remark,'UTF-8') > 30) $tr_remark = mb_substr($tr_remark,0,30,'UTF-8').'...';
 																			?>
 																			<div class="marginTop5 fontSize11 text-end" style="line-height:1;min-height:22px;">
 																				<span class="border-black padding-2x-2y fontSize9 borderRadius20 align-items-center justify-content-center colorWhite bgColorBlack" style="width:22px;min-width:22px;height:22px;flex-shrink:0;padding:2px;box-sizing:border-box;border-radius:50%;font-size:10px;font-weight:bold;display:inline-flex;line-height:1;background-color:#f2f6f9;color:#c0392b;font-weight:bold;"><?=@$tr_item->user_nickname?></span>
 																				<span class="marginRight2 log-date-grey dir-rtl unicode-bidi-embed" style="margin-inline-end:8px;"><?=smartDate(@$tr_item->action_date)?></span>
-																				<span class="colorRed dir-rtl unicode-bidi-embed display-inline-block"><?=html_entity_decode(@$tr_remark)?></span>
+																				<span class="<?=($tr_pr_i === $q_pr->num_rows) ? 'colorRed' : 'colorGrey'?> dir-rtl unicode-bidi-embed display-inline-block"><?=html_entity_decode(@$tr_remark)?></span>
 																			</div>
 																			<?php } ?>
 																		</div>
@@ -1309,7 +1309,7 @@ foreach($all_what_news as $wn){
 																			   WHERE lmt.id_meeting = ?
 																			   AND lmt.remark <> ?
 																			   AND lmt.is_remark_appears_log = ?
-																			   ORDER BY lmt.id ASC");
+																			   ORDER BY lmt.id DESC");
 													$query->bind_param('isi',$at->id,$empty_remark,$one);	
 													$query->execute(); 
 													$query->store_result();
@@ -1517,7 +1517,7 @@ foreach($all_what_news as $wn){
 													$log_meeting_tracking_num_rows_wn = 0; $log_meeting_tracking_wn = new stdClass();
 													if($track_type == 1){
 														$one_wn = 1; $empty_wn = '';
-														$q_wn = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id ASC");
+														$q_wn = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id DESC");
 														$q_wn->bind_param('isi',$wn->id,$empty_wn,$one_wn);
 														$log_meeting_tracking_wn = fetch($q_wn);
 														$log_meeting_tracking_num_rows_wn = $q_wn->num_rows;
@@ -1737,7 +1737,7 @@ foreach($all_what_news as $wn){
 																		   WHERE lmt.id_meeting = ?
 																		   AND lmt.remark <> ?
 																		   AND lmt.is_remark_appears_log = ?
-																		   ORDER BY lmt.id ASC");
+																		   ORDER BY lmt.id DESC");
 												$query->bind_param('isi',$tdt->id,$empty_remark,$one);
 												$query->execute();
 												$query->store_result();
@@ -1747,7 +1747,7 @@ foreach($all_what_news as $wn){
 											$log_meeting_tracking_num_rows_ut = 0; $log_meeting_tracking_ut = new stdClass();
 											if(@$list_from == 'user_tasks' && $track_type == 1){
 												$one_tdt = 1; $empty_tdt = '';
-												$q_tdt = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id ASC");
+												$q_tdt = $mysqli->prepare("SELECT lmt.action_date,lmt.remark,u.nickname AS user_nickname FROM dne_log_meeting_tracking lmt LEFT JOIN dne_users u ON lmt.id_user = u.id WHERE lmt.id_meeting = ? AND lmt.remark <> ? AND lmt.is_remark_appears_log = ? ORDER BY lmt.id DESC");
 												$q_tdt->bind_param('isi',$tdt->id,$empty_tdt,$one_tdt);
 												$log_meeting_tracking_ut = fetch($q_tdt);
 												$log_meeting_tracking_num_rows_ut = $q_tdt->num_rows;
@@ -2113,35 +2113,6 @@ foreach($all_what_news as $wn){
 
 								    <div class="row marginTop5" dir="rtl">
 									    <div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
-										    <img src="images/bell-solid.svg" width="20" height="20" />
-										    <div class="fw-bold fontSize13 color-1A5276 marginTop5 text-nowrap">תזכורת</div>
-									    </div>
-									    <div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
-										    <div class="reminder-btns" dir="rtl">
-										    	<!-- cloche : simple indicateur, plus un choix (barree grise = pas encore de rappel ; rouge = rappel enregistre) -->
-										    	<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off" disabled>
-										    	<label class="btn btn-sm reminder-btn" for="not_reminders" style="pointer-events:none;cursor:default;opacity:1;background:transparent !important;border:none !important;box-shadow:none !important;"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
-										    	<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
-										    	<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
-										    	<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
-										    	<label class="btn btn-sm reminder-btn" for="reminder_after_one_week">בעוד שבוע</label>
-										    	<input type="radio" class="btn-check" id="reminder_after_selected_date" name="set_reminder_date_radio" value="6" autocomplete="off" onclick="setReminderDate(this.value);">
-										    	<label class="btn btn-sm reminder-btn reminder-btn-date" style="position:relative;" for="reminder_after_selected_date">
-										    		<span id="reminder_date_text"></span>
-										    		<span id="date_col_wrapper"><span id="div_reminder_date">
-										    			<input type="date" id="reminder_date" tabindex="-1" style="position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none;" />
-										    			<input type="hidden" id="computed_reminder_date" />
-										    		</span></span>
-										    	</label>
-										    </div>
-									    </div>
-								    </div>
-
-								    <div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
-
-
-								    <div class="row marginTop5" dir="rtl">
-									    <div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
 										    <img src="images/edit-button.svg" width="20" height="20" />
 										    <div class="fw-bold fontSize13 color-1A5276 marginTop5">עדכון</div>
 									    </div>
@@ -2162,13 +2133,39 @@ foreach($all_what_news as $wn){
 									    </div>
 								    </div>
 
+								    <div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
+
+
+								    <div class="row marginTop5" dir="rtl">
+									    <div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
+										    <img src="images/bell-solid.svg" width="20" height="20" />
+										    <div class="fw-bold fontSize13 color-1A5276 marginTop5 text-nowrap">תזכורת</div>
+									    </div>
+									    <div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
+										    <div class="reminder-btns" dir="rtl">
+										    	<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
+										    	<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
+										    	<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
+										    	<label class="btn btn-sm reminder-btn" for="reminder_after_one_week">בעוד שבוע</label>
+										    	<input type="radio" class="btn-check" id="reminder_after_selected_date" name="set_reminder_date_radio" value="6" autocomplete="off" onclick="setReminderDate(this.value);">
+										    	<label class="btn btn-sm reminder-btn reminder-btn-date" style="position:relative;" for="reminder_after_selected_date">
+										    		<span id="reminder_date_text"></span>
+										    		<span id="date_col_wrapper"><span id="div_reminder_date">
+										    			<input type="date" id="reminder_date" tabindex="-1" style="position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none;" />
+										    			<input type="hidden" id="computed_reminder_date" />
+										    		</span></span>
+										    	</label>
+										    </div>
+									    </div>
+								    </div>
+
 		   
 									<div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
 									<div class="row" dir="rtl">
 										<div class="col-12 d-flex justify-content-center align-items-center gap-3">
 											<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter" style="color:#212529;"
 													onclick="if(!$('input[name=&quot;set_reminder_date_radio&quot;]:checked').length){ alert('יש לבחור תזכורת'); return; } fillLogTaskTracking($('#hidden_meeting_id').val(),'','for_closing',1)">
-												<img src="images/red-target-icon-transparent.png" alt="target icon" style="width:36px;height:36px;" /><br/>שמור
+												<i class="fa-solid fa-paper-plane maakav-send-icon" aria-hidden="true"></i><br/>מעקב
 											</button>
 											<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter" style="color:#212529;"
 													onclick="advanceToNextTaskAndCancelTracking()">
@@ -2713,6 +2710,7 @@ $(document).ready(function(){
 	    $('#modalTaskTracking .modal-title').html("<span dir='ltr' style='display:inline-flex;align-items:center;gap:8px;'><img src='"+trackIconSrc+"' alt='target icon' style='width:22px;height:22px;vertical-align:middle;' /><span dir='rtl'>מעקב אקטיבי</span></span>");
 		$('.subtitle').html(chapter+"<br/>"+subject+"&nbsp;<span class=\"fontSize20 colorRed\">|</span>&nbsp;"+area).css('line-height','1.1em');
 
+	    $('#modalTaskTracking .subtitle').html(chapter+"<div class=\"mk-sub-line\"><span class=\"mk-sub-a\">"+subject+"</span><span class=\"fontSize20 colorRed\">|</span><span class=\"mk-sub-b\">"+area+"</span></div>");   // barre | au milieu du popup
 	    $('input[name="set_reminder_date_radio"]').prop('checked',false);   // on repart de zero (un choix d'une ouverture precedente ne reste plus coche)
 	    if($('#hidden_reminder_time').val() == 0){
 		  // pas encore de rappel : aucun choix coche (la cloche n'est plus un choix)

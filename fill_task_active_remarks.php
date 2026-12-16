@@ -71,7 +71,10 @@ if(@$_POST['isTracking'] == 1){
 		$content =	"<div class='marginTop5 fontSize13 color-349feb font-weight-bold alignCenter'>עדכונים</div>";
 		$content .= "<div class='margin-10-x-auto max-height-180 overflow-x-hidden overflow-y-scroll'>";
 
+		$tracking_row_index = 0;
 		foreach(@$log_meeting_tracking as $item){
+			$tracking_row_index++;
+			$remark_color_class = ($tracking_row_index === $log_meeting_tracking_num_rows) ? 'colorRed ' : '';   // la plus recente (derniere, tri id ASC) en rouge, les anciennes en gris
 			if(@$item->remark == '')
 				$tracking_remark = 'מעקב';
 			else
@@ -88,7 +91,7 @@ if(@$_POST['isTracking'] == 1){
 			$content .=                "<span class='badge-circle' style='display:inline-flex;align-items:center;justify-content:center;background-color:#333;width:22px;height:22px;font-size:10px;font-weight:bold;'>".$tracking_initials."</span>";
 			$content .=                "<span class='dir-rtl unicode-bidi-embed'>".smartDate(@$item->action_date, @$_POST['lang'])."</span>";
 			$content .=           "</span>";
-			$content .= " </span><span class='dir-rtl unicode-bidi-embed' style='flex:1;min-width:0;margin-inline-start:10px;'>".html_entity_decode(@$tracking_remark)."</span>
+			$content .= " </span><span class='".$remark_color_class."dir-rtl unicode-bidi-embed' style='flex:1;min-width:0;margin-inline-start:10px;'>".html_entity_decode(@$tracking_remark)."</span>
 			              </div></div></div>";
 		}
 

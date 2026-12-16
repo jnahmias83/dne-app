@@ -1709,7 +1709,7 @@ include 'menu_tasks.php';
 											                           WHERE lmt.id_meeting = ? 
 																	   AND lmt.is_remark_appears_log = ?
 																	   AND lmt.remark <> ?
-																	   ORDER BY lmt.id ASC");
+																	   ORDER BY lmt.id DESC");
 											$query->bind_param("iis",$meeting_id,$one,$empty_remark);
 											$query->execute();
 											$query->store_result();	
@@ -2331,7 +2331,7 @@ include 'menu_tasks.php';
 											                               WHERE lmt.id_meeting = ? 
 																	       AND lmt.is_remark_appears_log = ?
 																	       AND lmt.remark <> ?
-																	       ORDER BY lmt.id ASC");
+																	       ORDER BY lmt.id DESC");
 												$query->bind_param("iis",$meeting_id,$one,$empty_remark);
 												$query->execute();
 												$query->store_result();	
@@ -3316,35 +3316,6 @@ include 'menu_tasks.php';
 
 								<div class="row marginTop5" dir="rtl">
 									<div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
-										<img src="images/bell-solid.svg" width="20" height="20" />
-										<div class="fw-bold fontSize13 color-1A5276 marginTop5 text-nowrap">תזכורת</div>
-									</div>
-									<div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
-										<div class="reminder-btns" dir="rtl">
-											<!-- cloche : simple indicateur, plus un choix (barree grise = pas encore de rappel ; rouge = rappel enregistre) -->
-											<input type="radio" class="btn-check" id="not_reminders" name="set_reminder_date_radio" value="0" autocomplete="off" disabled>
-											<label class="btn btn-sm reminder-btn" for="not_reminders" style="pointer-events:none;cursor:default;opacity:1;background:transparent !important;border:none !important;box-shadow:none !important;"><i id="reminder_bell_icon" class="fa-solid fa-bell-slash" style="color:#888;font-size:16px;"></i></label>
-											<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
-											<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
-											<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
-											<label class="btn btn-sm reminder-btn" for="reminder_after_one_week">בעוד שבוע</label>
-											<input type="radio" class="btn-check" id="reminder_after_selected_date" name="set_reminder_date_radio" value="6" autocomplete="off" onclick="setReminderDate(this.value);">
-											<label class="btn btn-sm reminder-btn reminder-btn-date" style="position:relative;" for="reminder_after_selected_date">
-												<span id="reminder_date_text"></span>
-												<span id="date_col_wrapper"><span id="div_reminder_date">
-													<input type="date" id="reminder_date" tabindex="-1" style="position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none;" />
-													<input type="hidden" id="computed_reminder_date" />
-												</span></span>
-											</label>
-										</div>
-									</div>
-								</div>
-
-								<div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
-
-
-								<div class="row marginTop5" dir="rtl">
-									<div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
 										<img src="images/edit-button.svg" width="20" height="20" />
 										<div class="fw-bold fontSize13 color-1A5276 marginTop5">עדכון</div>
 									</div>
@@ -3364,11 +3335,37 @@ include 'menu_tasks.php';
 								</div>
 
 								<div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
+
+
+								<div class="row marginTop5" dir="rtl">
+									<div class="col-2 p-2 text-center d-flex flex-column align-items-center justify-content-center">
+										<img src="images/bell-solid.svg" width="20" height="20" />
+										<div class="fw-bold fontSize13 color-1A5276 marginTop5 text-nowrap">תזכורת</div>
+									</div>
+									<div class="col-10 p-2 text-end d-flex flex-column justify-content-center align-items-center">
+										<div class="reminder-btns" dir="rtl">
+											<input type="radio" class="btn-check" id="reminder_tomorrow" name="set_reminder_date_radio" value="1" autocomplete="off">
+											<label class="btn btn-sm reminder-btn" for="reminder_tomorrow">מחר</label>
+											<input type="radio" class="btn-check" id="reminder_after_one_week" name="set_reminder_date_radio" value="3" autocomplete="off">
+											<label class="btn btn-sm reminder-btn" for="reminder_after_one_week">בעוד שבוע</label>
+											<input type="radio" class="btn-check" id="reminder_after_selected_date" name="set_reminder_date_radio" value="6" autocomplete="off" onclick="setReminderDate(this.value);">
+											<label class="btn btn-sm reminder-btn reminder-btn-date" style="position:relative;" for="reminder_after_selected_date">
+												<span id="reminder_date_text"></span>
+												<span id="date_col_wrapper"><span id="div_reminder_date">
+													<input type="date" id="reminder_date" tabindex="-1" style="position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none;" />
+													<input type="hidden" id="computed_reminder_date" />
+												</span></span>
+											</label>
+										</div>
+									</div>
+								</div>
+
+								<div class="row" dir="rtl"><div class="col-12"><hr class="marginTop5" style="border:none;border-top:2px solid #999;opacity:1;margin-left:-35px;margin-right:-35px;" /></div></div>
 								<div class="row" dir="rtl">
 									<div class="col-12 d-flex justify-content-center align-items-center gap-3">
 										<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter"
 												onclick="if(!$('input[name=&quot;set_reminder_date_radio&quot;]:checked').length){ alert('יש לבחור תזכורת'); return; } fillLogTaskTracking($('#hidden_meeting_id').val(),$('#hidden_iteration').val(),'for_closing',1)">
-											<img src="images/red-target-icon-transparent.png" alt="target icon" style="width:36px;height:36px;" /><br/>שמור
+											<i class="fa-solid fa-paper-plane maakav-send-icon" aria-hidden="true"></i><br/>מעקב
 										</button>
 										<button type="button" class="btn font-weight-bold px-3 py-0 lh-sm text-nowrap alignCenter"
 												onclick="let meeting_ids_array=$('#meetings_table [id^=&quot;task_actions_&quot;]').map(function(){return String($(this).data('meetingid'));}).get();let current_meeting_id=$('#hidden_meeting_id').val();let index=meeting_ids_array.indexOf(current_meeting_id);index++;let next_meeting_id=(index<meeting_ids_array.length)?meeting_ids_array[index]:'';localStorage.setItem('next_meeting_id',next_meeting_id);localStorage.setItem('meeting_id',next_meeting_id);fillLogTaskTracking($('#hidden_meeting_id').val(),$('#hidden_iteration').val(),'for_closing',0,true)">
@@ -4341,6 +4338,7 @@ $(document).ready(function(){
 	    $('#modalTaskTracking .modal-title').html("<span dir='ltr' style='display:inline-flex;align-items:center;gap:8px;'><img src='"+trackIconSrc+"' alt='target icon' style='width:22px;height:22px;vertical-align:middle;' /><span dir='rtl'>מעקב אקטיבי</span></span>");
 		$('.subtitle').html(chapter+"<br/>"+subject+"&nbsp;<span class=\"fontSize20 colorRed\">|</span>&nbsp;"+area).css('line-height','1.1em');
 
+	    $('#modalTaskTracking .subtitle').html(chapter+"<div class=\"mk-sub-line\"><span class=\"mk-sub-a\">"+subject+"</span><span class=\"fontSize20 colorRed\">|</span><span class=\"mk-sub-b\">"+area+"</span></div>");   // barre | au milieu du popup
 	    $('input[name="set_reminder_date_radio"]').prop('checked',false);   // on repart de zero (un choix d'une ouverture precedente ne reste plus coche)
 	    if($('#hidden_reminder_time').val() == 0) {
 		  // pas encore de rappel : aucun choix coche (la cloche n'est plus un choix)

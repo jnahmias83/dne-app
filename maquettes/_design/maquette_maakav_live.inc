@@ -8,6 +8,15 @@
 #modalTaskTracking .modal-header .modal-title img { filter:brightness(0) invert(1); }
 /* (6) titre de la tache sur fond blanc */
 #modalTaskTracking .subtitle { background:#fff; }
+/* titre "sujet | lieu" : barre | toujours au milieu du popup (3 colonnes) */
+#modalTaskTracking .mk-sub-line { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; column-gap:10px; }
+#modalTaskTracking .mk-sub-a { text-align:end; overflow-wrap:anywhere; }
+#modalTaskTracking .mk-sub-b { text-align:start; overflow-wrap:anywhere; }
+/* rappels : les 3 boutons sur une ligne, centres dans leur colonne */
+#modalTaskTracking .reminder-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 8px; left:0; width:100%; }
+#modalTaskTracking .reminder-btns .reminder-btn { width:auto; white-space:nowrap; }
+/* bouton מעקב : icone envoi, toujours rouge, meme place que la cible de בטל מעקב (36px) */
+#modalTaskTracking .maakav-send-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; font-size:30px; line-height:1; color:#d93a3a !important; vertical-align:middle; }
 /* (2) liste אחראי מעקב : teinte מעקב */
 #modalTaskTracking #users { background:#fde6e6 !important; border:1px solid #f3b5b5 !important; border-radius:8px; padding:3px 12px; font-weight:700; }
 /* (3) colonne "עדכון" (icone + mot) supprimee : l'icone passe a cote du titre MemoChat */
