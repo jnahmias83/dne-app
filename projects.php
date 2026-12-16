@@ -1367,7 +1367,7 @@ foreach($all_what_news as $wn){
 																				<div class="d-flex flex-column">
 													<?php foreach($log_meeting_tracking as $item){ ?>
 														<?php /* remarque sur plusieurs lignes : alignee comme dans la fenetre des actions (badge/date a part, texte en bloc) */ ?>
-														<div class="marginTop5 fontSize11 text-end" style="line-height:1;min-height:22px;display:flex;justify-content:flex-end;align-items:baseline;">
+														<div class="marginTop5 fontSize11 text-end" style="line-height:1;min-height:22px;display:flex;justify-content:flex-start;align-items:baseline;">
 															<span style="flex:0 0 auto;white-space:nowrap;">
 															<span class="border-black padding-2x-2y fontSize9 borderRadius20 align-items-center justify-content-center colorWhite bgColorBlack" style="width:22px;min-width:22px;height:22px;flex-shrink:0;padding:2px;box-sizing:border-box;border-radius:50%;font-size:10px;font-weight:bold;display:inline-flex;line-height:1;background-color:#f2f6f9;color:#c0392b;font-weight:bold;">
 																<?=@$item->user_nickname?>
@@ -1387,7 +1387,7 @@ foreach($all_what_news as $wn){
 																				</div>
 																		<?php } ?>
 																	</div>										
-															`	</div>
+																</div>
 															 </a>													
 														</td>
 													</tr>
