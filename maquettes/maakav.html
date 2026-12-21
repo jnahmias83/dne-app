@@ -6843,13 +6843,6 @@ $(function() {
 		sel.addEventListener('change', d);
 		new MutationObserver(d).observe(sel, { attributes:true, attributeFilter:['style'] });   // couleur changee par le site
 	});
-	// MAQUETTE SEULEMENT (ne pas reprendre sur le site) : changer un responsable n'enregistre rien et ne renvoie pas vers meetings.php,
-	// on reste sur la maquette et le nouveau nom s'affiche
-	document.addEventListener('change', function(e){
-		if(!e.target.closest || !e.target.closest('#meetings_table .mq-resp')) return;
-		e.stopImmediatePropagation();
-		all.forEach(function(d){ d(); });
-	}, true);
 	// valeur changee par un popup : relire l'affichage apres chaque reponse du serveur
 	if(window.jQuery) jQuery(document).ajaxComplete(function(){ all.forEach(function(d){ d(); }); });
 })();

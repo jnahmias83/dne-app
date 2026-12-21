@@ -53,7 +53,6 @@ Bloc `maquette-vocal-17-12`, identique à la fin de `tableau.html`, `maakav.html
 4. משימה / אחראי / סטטוס : la couleur sur une pastille, la case garde la couleur de la ligne.
 5. אחראי : nom en gras, société dessous (pas en gras). Coupure au tiret, aussi sans espaces (« Dani-ABC ») ; pas de société = une seule ligne. למסור ל : non demandé, ne pas changer.
 6. En plus (demandé pendant les essais) : cadre du bouton « + פרק » centré ; une seule ombre rouge droite sur la dernière tâche sélectionnée, fond vert très pâle sur les autres tâches cochées.
-- **À NE PAS reprendre** : le bloc « MAQUETTE SEULEMENT » qui bloque l'enregistrement d'un אחראי.
 - À tester en hébreu **et** en anglais, PC / tablette / smartphone, portrait et paysage.
 
 ## Mettre les maquettes en ligne (pour les montrer) : procédure
