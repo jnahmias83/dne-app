@@ -67,6 +67,8 @@ function redirectToAddTaskForThisChapter(chapter_id){
 				url+= '&task_id='+data_array[0]+'&responsible_id='+data_array[1]+'&pass_on_id='+data_array[2];
 			if($('#is_specific_filter').val()) 
    			   url+= '&is_specific_filter=1';
+			if($('#project_lang').val())   // langue du tableau affiche, comme les popups et le bouton d'ajout du haut
+				url+= '&lang='+$('#project_lang').val();
 		    location.href = url;
 		},
 	});
