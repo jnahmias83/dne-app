@@ -6775,3 +6775,83 @@ $(function() {
 
 })();
 </script>
+
+<!-- ===== MAQUETTE : demandes du vocal du 17/12 (tableau des taches). Bloc identique dans tableau, maakav et tache.
+     Affichage seulement. Pour revenir en arriere : supprimer tout jusqu'a FIN VOCAL 17/12 ===== -->
+<style id="maquette-vocal-17-12">
+/* 1. "+" du chapitre : centre dans la bande du chapitre (il etait a cheval sur le trait) ; toujours au-dessus des numeros */
+#meetings_table tr.bgColor-cbddec .chapter-add-task-btn { top:50%; bottom:auto; transform:translateY(-50%); }
+/* 2. 6 petits points : juste apres le "+" (inset-inline-start = miroir automatique en anglais) ; le nom du chapitre leur laisse la place */
+#meetings_table tr.bgColor-cbddec .meetings-chapter-drag-handle { left:auto; right:auto; inset-inline-start:76px; }
+#meetings_table tr.bgColor-cbddec > td { padding-inline-start:max(var(--mq-chapter-indent, 86px), 96px) !important; }
+
+/* Bouton "+ פרק" de l'en-tete : le cadre descend, le mot reste a sa place (meme marge au-dessus et en dessous, meme hauteur) */
+#meetings_table .chapter-head-bar .chapter-add-chapter-btn { position:relative; top:1px; padding-top:2px; padding-bottom:4px; }
+
+/* 3. Ronds des initiales : fond blanc, ecriture et contour de couleur. Rouge = suivi (מעקב), vert = mises a jour (עדכונים) */
+#meetings_table tr td .badge-circle-track,
+#meetings_table tr td[id^="td_description_"] .badge-circle { background-color:#fff !important; color:#e53935 !important; border:1px solid #e53935 !important; box-sizing:border-box; }
+#meetings_table tr td .badge-nickname-green { background-color:#fff !important; color:#2d7a52 !important; border:1px solid #2d7a52 !important; }
+
+/* 4. משימה / אחראי / סטטוס : la couleur sur une pastille, la case reste blanche (deja le cas dans tableau.html) */
+#meetings_table [id^="td_task_"], #meetings_table [id^="td_responsible_"], #meetings_table [id^="td_progress_status_"] { text-align:center !important; vertical-align:middle; }
+#meetings_table tr:not(.task-row-highlight):not(.row-darken) > [id^="td_task_"],
+#meetings_table tr:not(.task-row-highlight):not(.row-darken) > [id^="td_responsible_"],
+#meetings_table tr:not(.task-row-highlight):not(.row-darken) > [id^="td_progress_status_"] { background-color:#fff !important; }
+#meetings_table [id^="td_task_"] select, #meetings_table [id^="td_progress_status_"] select {
+	display:inline-block; width:auto !important; max-width:96%; height:auto !important; padding:3px 12px !important;
+	border-radius:999px !important; border:none !important; line-height:1.4; font-size:12px !important; text-align-last:center; }
+
+/* 5. אחראי : nom en gras, societe dessous (pas en gras). Le texte est pose sur la vraie liste, qui garde son clic, ses choix et sa couleur */
+#meetings_table .mq-resp { position:relative; display:inline-block; max-width:96%; min-width:64px; vertical-align:middle; }
+#meetings_table .mq-resp > select { position:absolute; top:0; right:0; bottom:0; left:0; width:100% !important; max-width:none; height:100% !important;
+	border:none !important; border-radius:14px !important; -webkit-text-fill-color:transparent; }
+#meetings_table .mq-resp > select option { -webkit-text-fill-color:currentcolor; }
+#meetings_table .mq-resp-txt { position:relative; z-index:1; display:block; padding:4px 10px; pointer-events:none; text-align:center; font-size:12px; line-height:1.25; overflow-wrap:break-word; }
+#meetings_table .mq-resp-txt b, #meetings_table .mq-resp-txt i { display:block; font-style:normal; color:inherit; }
+#meetings_table .mq-resp-txt b { font-weight:700; }
+#meetings_table .mq-resp-txt i { font-weight:400; font-size:11px; }
+
+/* Tache cochee : une seule ombre rouge, droite, autour de toute la ligne (avant : une ombre, des coins arrondis et un agrandissement
+   par case, d'ou des marches entre les cases) */
+#meetings_table tr[id^="row_"].row-darken:has(> td.in-strong-relief) { position:relative; z-index:2; box-shadow:0 0 10px rgba(255, 0, 0, 0.5); }
+#meetings_table tr[id^="row_"] > td.in-strong-relief { transform:none !important; border-radius:0 !important; box-shadow:none !important; }
+/* Taches cochees avant la derniere : toujours cochees, mais sans ombre -> fond vert tres pale (la derniere garde le vert vif et l'ombre) */
+#meetings_table tr[id^="row_"]:not(.row-darken):has(> td.in-strong-relief) > td { background-color:#e3f8ea !important; }
+#meetings_table tr[id^="row_"]:not(.row-darken):has(> td.in-strong-relief) > td :is([id^="subject_"], [id^="area_"], [id^="description_"], [id^="destination_date_"]) { background-color:transparent !important; }
+</style>
+<script>
+/* Affichage seulement : "nom - societe" sur deux lignes dans la colonne אחראי. Aucun enregistrement, aucune valeur changee. */
+(function(){
+	function draw(sel, txt){
+		var o = sel.options[sel.selectedIndex], s = o ? o.text.trim() : '', m = s.match(/^(.+?)\s+-\s+(.+)$/);
+		var col = getComputedStyle(sel).color, key = s + '|' + col;
+		if(txt.getAttribute('data-k') === key) return;
+		txt.setAttribute('data-k', key);
+		txt.textContent = '';
+		var b = document.createElement('b'); b.dir = 'auto'; b.textContent = m ? m[1] : (s || ' '); txt.appendChild(b);
+		if(m){ var i = document.createElement('i'); i.dir = 'auto'; i.textContent = m[2]; txt.appendChild(i); }
+		txt.style.color = col;
+	}
+	var all = [];
+	document.querySelectorAll('#meetings_table td[id^="td_responsible_"] > select[id^="responsible_"]').forEach(function(sel){
+		var w = document.createElement('span'); w.className = 'mq-resp';
+		var t = document.createElement('span'); t.className = 'mq-resp-txt';
+		sel.parentNode.insertBefore(w, sel); w.appendChild(sel); w.appendChild(t);
+		function d(){ draw(sel, t); }
+		d(); all.push(d);
+		sel.addEventListener('change', d);
+		new MutationObserver(d).observe(sel, { attributes:true, attributeFilter:['style'] });   // couleur changee par le site
+	});
+	// MAQUETTE SEULEMENT (ne pas reprendre sur le site) : changer un responsable n'enregistre rien et ne renvoie pas vers meetings.php,
+	// on reste sur la maquette et le nouveau nom s'affiche
+	document.addEventListener('change', function(e){
+		if(!e.target.closest || !e.target.closest('#meetings_table .mq-resp')) return;
+		e.stopImmediatePropagation();
+		all.forEach(function(d){ d(); });
+	}, true);
+	// valeur changee par un popup : relire l'affichage apres chaque reponse du serveur
+	if(window.jQuery) jQuery(document).ajaxComplete(function(){ all.forEach(function(d){ d(); }); });
+})();
+</script>
+<!-- ===== FIN VOCAL 17/12 ===== -->

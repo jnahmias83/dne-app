@@ -45,6 +45,17 @@ Ce qui a changé sur le site, et que `dne-design.css` ne doit pas écraser :
   - `maquette_maakav_live.inc` : badge de tracking forcé à 18 px / police 8, et `flex` + `gap:5px` des lignes. Il reste seulement « sans cadre » (`border:none; padding:2px 0`).
   - Mesuré après : badges de journal 22 × 22 px, ronds, en gras ; remarque alignée sur le statut (0 px) avec 10 px de marge, comme sur le site. Les badges de suivi de 18 px sous le numéro de tâche (`badge-circle-track`) ont la même taille sur le site.
 
+## Tableau des tâches : demandes du vocal du 17/12 (maquettes du 21/12)
+Bloc `maquette-vocal-17-12`, identique à la fin de `tableau.html`, `maakav.html` et `tache.html` → **meetings.php**.
+1. « + » du chapitre sur la ligne du פרק (plus à cheval sur le trait), toujours au-dessus des numéros.
+2. 6 points juste après le « + » (décalage depuis le début de la ligne : à gauche en hébreu, à droite en anglais).
+3. Ronds des initiales sur fond blanc : **rouge = מעקב**, **vert = עדכונים**, contour fin.
+4. משימה / אחראי / סטטוס : la couleur sur une pastille, la case garde la couleur de la ligne.
+5. אחראי : nom en gras, société dessous (pas en gras). למסור ל : non demandé, ne pas changer.
+6. En plus (demandé pendant les essais) : cadre du bouton « + פרק » centré ; une seule ombre rouge droite sur la dernière tâche sélectionnée, fond vert très pâle sur les autres tâches cochées.
+- **À NE PAS reprendre** : le bloc « MAQUETTE SEULEMENT » qui bloque l'enregistrement d'un אחראי.
+- À tester en hébreu **et** en anglais, PC / tablette / smartphone, portrait et paysage.
+
 ## Mettre les maquettes en ligne (pour les montrer) : procédure
 Les scripts de déploiement ignorent `maquettes/`. Une mise en ligne se fait donc toujours à la main, et seulement avec l'accord de l'utilisateur.
 
