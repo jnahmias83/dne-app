@@ -6732,7 +6732,7 @@ $(function() {
 /* Affichage seulement : "nom - societe" sur deux lignes dans la colonne אחראי. Aucun enregistrement, aucune valeur changee. */
 (function(){
 	function draw(sel, txt){
-		var o = sel.options[sel.selectedIndex], s = o ? o.text.trim() : '', m = s.match(/^(.+?)\s+-\s+(.+)$/);
+		var o = sel.options[sel.selectedIndex], s = o ? o.text.trim() : '', m = s.match(/^(.+?)(?:\s+-\s*|\s*-\s+)(.+)$/) || s.match(/^([^\s-]+)-(.+)$/);
 		var col = getComputedStyle(sel).color, key = s + '|' + col;
 		if(txt.getAttribute('data-k') === key) return;
 		txt.setAttribute('data-k', key);

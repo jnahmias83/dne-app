@@ -603,6 +603,21 @@ $query->execute();
 $query->store_result();
 $responsibles = fetch($query);
 
+/* אחראי sur deux lignes (affichage seulement) : nom / societe.
+   1. "prenom-nickname" cree par add_responsible.php ; 2. tiret avec un espace d'un cote au moins ;
+   3. tiret colle apres un seul mot ("Dani-ABC"). Sinon ("Eyal Shar-Shalom") : une seule ligne. */
+$resp_2l = array();
+foreach($responsibles as $resp_item){
+	$resp_txt = trim(html_entity_decode((string)@$resp_item->name, ENT_QUOTES, 'UTF-8'));
+	$resp_first = trim(html_entity_decode((string)@$resp_item->firstname, ENT_QUOTES, 'UTF-8'));
+	if($resp_first !== '' && strpos($resp_txt, $resp_first.'-') === 0 && trim(substr($resp_txt, strlen($resp_first) + 1)) !== '')
+		$resp_2l[$resp_item->id] = array($resp_first, trim(substr($resp_txt, strlen($resp_first) + 1)));
+	else if(preg_match('/^(.+?)(?:\s+-\s*|\s*-\s+)(.+)$/us', $resp_txt, $resp_m) || preg_match('/^([^\s-]+)-(.+)$/us', $resp_txt, $resp_m))
+		$resp_2l[$resp_item->id] = array(trim($resp_m[1]), trim($resp_m[2]));
+	else
+		$resp_2l[$resp_item->id] = array($resp_txt, '');
+}
+
 $query = $mysqli->prepare("SELECT * FROM dne_tasks
                           WHERE id_project = ? AND is_appears_tasks_list = 1
 						  ORDER BY id_display, id");
@@ -1988,7 +2003,7 @@ include 'menu_tasks.php';
 												<?php } 
 												
 												if(in_array('_task',$columns_list_array)){ ?>
-													<td id="td_task_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "_task") echo $border_cell_table_end;?> cursor-pointer col-w-task" style="<?=@$task_bgcolor?>;">
+													<td id="td_task_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "_task") echo $border_cell_table_end;?> cursor-pointer col-w-task" style="<?=@$task_creation_date_bgcolor?>;">
 														<div style="max-width:100%;overflow:hidden;box-sizing:border-box;margin:0 auto;">
 														<select id="task_<?=@$meeting_id?>" class="form-control font-weight-bold fontSize12 border-none cursor-pointer alignCenter" style="direction:<?=@$dir?>;width:98%;<?=@$task_color?>;<?=@$task_bgcolor?>;" onchange="setData(<?=@$meeting_id?>,<?=@$iteration?>,'id_task',0,0,'screen');">
 															<?php
@@ -2007,18 +2022,26 @@ include 'menu_tasks.php';
 											    <?php }
 												
 												if(in_array('responsible',$columns_list_array)){ ?>
-													<td id="td_responsible_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "responsible") echo $border_cell_table_end;?> cursor-pointer" style="<?=@$responsible_bgcolor?>">
+													<td id="td_responsible_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "responsible") echo $border_cell_table_end;?> cursor-pointer" style="<?=@$task_creation_date_bgcolor?>">
+														<span class="resp-2l"><?php // la vraie liste (clic, choix, enregistrement) reste dessous ; le texte sur deux lignes est pose dessus ?>
 														<select id="responsible_<?=@$meeting_id?>" class="form-control fontSize12 border-none font-weight-bold cursor-pointer alignCenter" style="direction:<?=@$dir?>;width:98%;<?=@$responsible_color?>;<?=@$responsible_bgcolor?>;" onchange="setData(<?=@$meeting_id?>,<?=@$iteration?>,'id_responsible',0,0,'screen');">
-															<?php 
+															<?php
+															$resp_shown = null;   // responsable affiche dans la liste (choisi, sinon le 1er, comme le navigateur)
 															foreach($responsibles as $item){
+																if($resp_shown === null || $item->id == @$responsible_id) $resp_shown = $item->id;
 															?>
-																<option value="<?=@$item->id?>" <?php if($item->id == @$responsible_id) echo "selected";?>>
+																<option value="<?=@$item->id?>" data-resp-n="<?=htmlspecialchars($resp_2l[$item->id][0])?>" data-resp-c="<?=htmlspecialchars($resp_2l[$item->id][1])?>" <?php if($item->id == @$responsible_id) echo "selected";?>>
 																	<strong><?=@$item->name?></strong>
 																</option>
 																<?php
 															}
 															?>
 														</select>
+														<?php
+														$resp_parts = isset($resp_2l[$resp_shown]) ? $resp_2l[$resp_shown] : array('', '');
+														?>
+														<span class="resp-2l-txt" style="<?=@$responsible_color?>"><b dir="auto"><?=htmlspecialchars($resp_parts[0])?></b><?php if($resp_parts[1] !== ''){ ?><i dir="auto"><?=htmlspecialchars($resp_parts[1])?></i><?php } ?></span>
+														</span>
 													</td>
 												<?php } 
 												
@@ -2051,7 +2074,7 @@ include 'menu_tasks.php';
 												<?php }
 												
 												if(in_array('progress status',$columns_list_array)){ ?>
-													<td id="td_progress_status_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "progress status") echo $border_cell_table_end;?> cursor-pointer" style="<?=@$text_align?>;<?=@$padding?>:5px;<?=@$progress_status_color?>;<?=@$progress_status_bgcolor?>;">
+													<td id="td_progress_status_<?=@$meeting_id?>" class="<?php if(end($columns_list_array) == "progress status") echo $border_cell_table_end;?> cursor-pointer" style="<?=@$text_align?>;<?=@$padding?>:5px;<?=@$progress_status_color?>;<?=@$task_creation_date_bgcolor?>;">
 														<div style="max-width:100%;overflow:hidden;box-sizing:border-box;margin:0 auto;">
 														<select id="_progress_status_<?=@$meeting_id?>" class="form-control fontSize12 font-weight-bold border-none cursor-pointer alignCenter<?php if(trim(@$progress_status_he) === '') echo ' status-blank-when-empty'; ?>" style="direction:<?=@$dir?>;width:98%;<?=@$progress_status_bgcolor?>;" data-meetingid="<?=@$meeting_id?>" data-iteration=<?=@$iteration?> data-chapter="<?=@$chapter_name?>" data-name="<?=@$subject?>" data-area="<?=@$area?>" data-destinationdate="<?=@$destination_date?>">
 															<option>---סטטוס---</option>
@@ -5694,15 +5717,31 @@ $(function() {
 	background-color:transparent !important;
 	border:1px solid #ffffff;
 	color:#ffffff;
-	padding:3px 7px;
+	padding:2px 7px 4px;   /* cadre 1px plus bas, mot a la meme place : meme marge au-dessus et en dessous */
+	position:relative;
+	top:1px;
 	font-size:12px;
 }
 
-/* Bouton "+" (ajouter une tache) : cercle a contour bleu, interieur transparent, centre sur l'axe B
-   et pose exactement sur le trait entre le chapitre et la 1re tache (moitie dans chaque ligne) */
+<?php if(@$dir != 'rtl'){ ?>
+/* anglais : "+ Chapter" est plus long que "+ פרק" et touchait "Subject" -> bouton un peu plus serre, titre decale apres le bouton */
+.chapter-head-bar .chapter-add-chapter-btn{
+	font-size:11px;
+	padding-left:5px;
+	padding-right:5px;
+}
+#meetings_table th.col-w-subject{
+	padding-inline-start:28px !important;
+	padding-inline-end:2px !important;
+}
+<?php } ?>
+
+/* Bouton "+" (ajouter une tache) : cercle a contour bleu, interieur transparent, centre sur l'axe B,
+   au milieu de la ligne du chapitre (vocal du 17/12 ; avant : a cheval sur le trait) */
 .chapter-add-task-btn{
 	position:absolute;
-	bottom:-12px;
+	top:50%;
+	transform:translateY(-50%);
 	<?=(@$dir=='rtl')?'right':'left'?>:50px;   /* centre = centre des numeros (mesure : 61px du bord de depart) */
 	width:22px;
 	height:22px;
@@ -5728,11 +5767,11 @@ $(function() {
 .chapter-add-task-btn::before{ width:10px; height:2px; }
 .chapter-add-task-btn::after{ width:2px; height:10px; }
 
-/* Poignee de glisser-depose (6 points, 2 colonnes de 3), juste apres le triangle du chapitre */
+/* Poignee de glisser-depose (6 points, 2 colonnes de 3), juste apres le "+" (vocal du 17/12) */
 .meetings-chapter-drag-handle{
 	position:absolute;
 	top:50%;
-	<?=(@$dir=='rtl')?'right':'left'?>:42px;
+	<?=(@$dir=='rtl')?'right':'left'?>:76px;
 	transform:translateY(-50%);
 	display:inline-flex;
 	align-items:center;
@@ -5767,9 +5806,9 @@ $(function() {
 .chapter-collapse-toggle.is-collapsed{
 	transform:rotate(-90deg);
 }
-/* nom du chapitre aligne sur le debut du texte de la colonne "נושא" */
+/* nom du chapitre aligne sur le debut du texte de la colonne "נושא", mais jamais sur les 6 points (96px au moins) */
 #meetings_table tr.bgColor-cbddec > td{
-	padding-inline-start:var(--mq-chapter-indent, 86px) !important;   /* valeur exacte calculee par placeTrackBadges() selon l'ecran */
+	padding-inline-start:max(var(--mq-chapter-indent, 86px), 96px) !important;   /* valeur exacte calculee par placeTrackBadges() selon l'ecran */
 }
 
 /* Ligne de tache : 3 points verticaux a la place de la case a cocher (la case reste, invisible, et garde sa fonction) */
@@ -5800,15 +5839,24 @@ $(function() {
 	color:#6b7785;
 	pointer-events:none;
 }
-/* tache cochee : le relief existant (in-strong-relief : cadre rouge + agrandi de 5%) est garde, mais sur la case
-   des 3 points il ne les deplace plus (pas d'agrandissement, cadre de meme epaisseur) */
-#meetings_table td[id^="td_cbx_meetings_to_update_"].in-strong-relief,
-#meetings_table td[id^="td_count_"].in-strong-relief{
-	/* meme chose pour la case du numero : le numero et le rond rouge ne collent plus au bord et restent sur l'axe du "+" */
+/* Tache cochee (in-strong-relief) : une seule ombre rouge, droite, autour de toute la ligne, sur la derniere tache selectionnee ;
+   les autres taches cochees ont un fond vert tres pale. (Avant : cadre, coins arrondis et agrandissement par case, d'ou des marches.) */
+#meetings_table tr[id^="row_"] > td.in-strong-relief{
 	transform:none !important;
-	border-width:1px !important;
-	/* sans le halo rouge de 10px, qui debordait sur le numero et donnait l'impression qu'il collait au bord */
+	border:1px solid #d6d2d2 !important;
+	border-radius:0;
 	box-shadow:none !important;
+}
+#meetings_table tr[id^="row_"]:is(.row-darken, .task-row-highlight):has(> td.in-strong-relief){
+	position:relative;
+	z-index:2;
+	box-shadow:0 0 10px rgba(255, 0, 0, 0.5);
+}
+#meetings_table tr[id^="row_"]:not(.row-darken):not(.task-row-highlight):has(> td.in-strong-relief) > td{
+	background-color:#e3f8ea !important;
+}
+#meetings_table tr[id^="row_"]:not(.row-darken):not(.task-row-highlight):has(> td.in-strong-relief) > td :is([id^="subject_"], [id^="area_"], [id^="description_"], [id^="task_creation_date_"], [id^="destination_date_"]){
+	background-color:transparent !important;
 }
 /* repere provisoire d'une tache selectionnee (en attente de la decision du client) */
 #meetings_table td[id^="td_cbx_meetings_to_update_"]:has(> input:checked)::before{
@@ -5855,8 +5903,103 @@ $(function() {
 #meetings_table tbody.chapter-group.sortable-ghost{
 	opacity:0.4;
 }
+
+/* ===== Demandes du vocal du 17/12 (maquettes tableau / maakav / tache) ===== */
+/* Ronds des initiales : fond blanc, ecriture et contour de couleur. Rouge = suivi (מעקב), vert = mises a jour (עדכונים) */
+#meetings_table tr td .badge-circle-track,
+#meetings_table tr td[id^="td_description_"] .badge-circle{
+	background-color:#fff !important;
+	color:#e53935 !important;
+	border:1px solid #e53935 !important;
+	box-sizing:border-box;
+}
+#meetings_table tr td .badge-nickname-green{
+	background-color:#fff !important;
+	color:#2d7a52 !important;
+	border:1px solid #2d7a52 !important;
+}
+/* משימה / אחראי / סטטוס : la couleur ne remplit plus la case, seulement une pastille */
+#meetings_table td[id^="td_task_"]:not([id^="td_task_creation"]),
+#meetings_table td[id^="td_responsible_"],
+#meetings_table td[id^="td_progress_status_"]{
+	text-align:center !important;
+	vertical-align:middle;
+}
+#meetings_table td[id^="td_task_"] select,
+#meetings_table td[id^="td_progress_status_"] select{
+	display:inline-block;
+	width:auto !important;
+	max-width:96%;
+	height:auto !important;
+	padding:3px 12px !important;
+	border:none !important;
+	border-radius:999px !important;
+	line-height:1.4;
+	font-size:12px !important;
+	text-align-last:center;
+}
+/* אחראי : nom en gras, societe dessous (pas en gras) */
+#meetings_table .resp-2l{
+	position:relative;
+	display:inline-block;
+	max-width:96%;
+	min-width:64px;
+	vertical-align:middle;
+}
+#meetings_table .resp-2l > select{
+	position:absolute;
+	top:0;
+	right:0;
+	bottom:0;
+	left:0;
+	width:100% !important;
+	max-width:none;
+	height:100% !important;
+	border:none !important;
+	border-radius:14px !important;
+	background-image:none;
+	-webkit-text-fill-color:transparent;   /* le texte de la liste est cache, pas sa couleur : les choix ouverts restent lisibles */
+}
+#meetings_table .resp-2l > select option{
+	-webkit-text-fill-color:currentcolor;
+}
+#meetings_table .resp-2l-txt{
+	position:relative;
+	z-index:1;
+	display:block;
+	padding:4px 10px;
+	pointer-events:none;   /* le clic va a la vraie liste */
+	text-align:center;
+	font-size:12px;
+	line-height:1.25;
+	overflow-wrap:break-word;
+}
+#meetings_table .resp-2l-txt b,
+#meetings_table .resp-2l-txt i{
+	display:block;
+	font-style:normal;
+	color:inherit;
+}
+#meetings_table .resp-2l-txt b{ font-weight:700; }
+#meetings_table .resp-2l-txt i{ font-weight:400; font-size:11px; }
 </style>
 <script>
+/* אחראי sur deux lignes : quand on choisit un autre responsable, le texte suit tout de suite (l'enregistrement ne change pas) */
+document.addEventListener('change', function(e){
+	var sel = e.target;
+	if(!sel.closest || !sel.closest('#meetings_table .resp-2l')) return;
+	var txt = sel.parentNode.querySelector('.resp-2l-txt'), o = sel.options[sel.selectedIndex];
+	if(!txt || !o) return;
+	txt.textContent = '';
+	[['b', o.getAttribute('data-resp-n') || o.text.trim()], ['i', o.getAttribute('data-resp-c')]].forEach(function(p){
+		if(!p[1]) return;
+		var el = document.createElement(p[0]);
+		el.dir = 'auto';
+		el.textContent = p[1];
+		txt.appendChild(el);
+	});
+});
+
 /* Affichage seulement (refonte 30/11) : le rond du responsable du suivi (colonne du numero) est place a la hauteur
    de la 1re ligne de suivi de la meme tache ; sans suivi visible, il reste en bas de la case. Aucune logique changee. */
 (function(){
