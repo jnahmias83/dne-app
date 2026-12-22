@@ -55,6 +55,11 @@ Bloc `maquette-vocal-17-12`, identique à la fin de `tableau.html`, `maakav.html
 6. En plus (demandé pendant les essais) : cadre du bouton « + פרק » centré ; une seule ombre rouge droite sur la dernière tâche sélectionnée, fond vert très pâle sur les autres tâches cochées.
 - À tester en hébreu **et** en anglais, PC / tablette / smartphone, portrait et paysage.
 
+## Popup מעקב : rappel par défaut (22/12, fait sur le site et dans les maquettes)
+- À l'ouverture : le dernier rappel choisi pour la tâche (מחר / בעוד שבוע / date). Si rien n'est choisi (aucun rappel, ou ancien choix « 2 semaines » / « 1 mois » qui n'existe plus) : **בעוד שבוע**, en vert.
+- Une seule ligne, juste avant `updateReminderBellIcon(...)` : `if(!$('input[name="set_reminder_date_radio"]:checked').length) $('#reminder_after_one_week').prop('checked',true);`
+- Pages : meetings.php, projects.php ; maquettes maakav, tableau, tache, tableau_de_bord. Rien n'est enregistré avant le clic sur מעקב.
+
 ## Mettre les maquettes en ligne (pour les montrer) : procédure
 Les scripts de déploiement ignorent `maquettes/`. Une mise en ligne se fait donc toujours à la main, et seulement avec l'accord de l'utilisateur.
 

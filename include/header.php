@@ -3,14 +3,14 @@ ini_set('display_errors','1');
 error_reporting(E_ALL);
 
 if (session_status() == PHP_SESSION_NONE) {
-    // Duree de vie de la session : 30 jours (2 592 000 s). Etait 86400 (24h) -> deconnexion quotidienne.
-    ini_set('session.gc_maxlifetime',2592000);
+    // Duree de vie de la session : 60 jours (5 184 000 s, 30 jours avant le 22/12/2026). Etait 86400 (24h) -> deconnexion quotidienne.
+    ini_set('session.gc_maxlifetime',5184000);
     ini_set('session.gc_probability',0);
 
     $session_cookie_secure = !empty($_SERVER['HTTPS']) || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 
     session_set_cookie_params([
-        'lifetime' => 2592000,
+        'lifetime' => 5184000,
         'path' => '/',
         'secure' => $session_cookie_secure,
         'httponly' => true,
@@ -18,10 +18,10 @@ if (session_status() == PHP_SESSION_NONE) {
     ]);
     session_start();
 
-    // Session glissante : tant que l'utilisateur navigue, on repousse l'expiration du cookie a +30 jours.
+    // Session glissante : tant que l'utilisateur navigue, on repousse l'expiration du cookie a +60 jours.
     if(isset($_SESSION['id_user'])){
         setcookie(session_name(), session_id(), [
-            'expires'  => time() + 2592000,
+            'expires'  => time() + 5184000,
             'path'     => '/',
             'secure'   => $session_cookie_secure,
             'httponly' => true,

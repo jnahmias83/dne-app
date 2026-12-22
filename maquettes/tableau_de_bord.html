@@ -9528,6 +9528,9 @@ $(document).ready(function(){
 	      $('#reminder_after_selected_date').prop('checked',true);
 		}
 
+		// demande du 22/12 : rien de choisi (pas encore de rappel, ou ancien choix 2 semaines / 1 mois qui n'existe plus) -> « בעוד שבוע » par defaut ; rien n'est enregistre avant le clic sur מעקב
+		if(!$('input[name="set_reminder_date_radio"]:checked').length) $('#reminder_after_one_week').prop('checked',true);
+
 		updateReminderBellIcon($('#hidden_reminder_time').val() == 0 ? '0' : '1');
 
         $('#users option').each(function(){			

@@ -7,7 +7,7 @@
  * puis ouvre la session PHP avec EXACTEMENT les memes cles $_SESSION que login.php.
  *
  * N'inclut PAS include/header.php (qui emet du HTML) : on reprend juste le bloc session,
- * aligne sur header.php (duree 30 jours).
+ * aligne sur header.php (duree 60 jours).
  *
  * Reponses (text/plain) : ok | not_linked | invalid | no_token | not_configured
  */
@@ -21,7 +21,7 @@ if (session_status() === PHP_SESSION_NONE) {
         || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 
     session_set_cookie_params([
-        'lifetime'  => 2592000,
+        'lifetime'  => 5184000,
         'path'      => '/',
         'secure'    => $session_cookie_secure,
         'httponly'  => true,
