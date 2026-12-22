@@ -309,7 +309,28 @@ if($abr == 1){
 		$query->execute();
 		$query->store_result();
 		$account_payment = fetch_unique($query);
-		
+
+		// 22/12 : fournisseur sans חשבון/תשלום -> nom et תחום vides ; on les lit alors dans la fiche du fournisseur du projet (comme budget_report.php)
+		$bud_name = @$account_payment->name;
+		$bud_name_he = @$account_payment->name_he;
+		$bud_sfow_name = @$account_payment->sfow_name;
+		$bud_sfow_name_he = @$account_payment->sfow_name_he;
+		if($bud_name == '' && $bud_name_he == ''){
+			$query = $mysqli->prepare("SELECT s.name AS name,s.name_he AS name_he,sfow.name AS sfow_name,sfow.name_he AS sfow_name_he
+									  FROM dne_projects_suppliers ps
+									  LEFT JOIN dne_suppliers s ON ps.id_supplier = s.id
+									  LEFT JOIN dne_sup_field_of_work sfow ON s.id_field_of_work = sfow.id
+									  WHERE ps.id = ?");
+			$query->bind_param("i",$item->id_projects_suppliers);
+			$query->execute();
+			$query->store_result();
+			$bud_supplier = fetch_unique($query);
+			$bud_name = @$bud_supplier->name;
+			$bud_name_he = @$bud_supplier->name_he;
+			$bud_sfow_name = @$bud_supplier->sfow_name;
+			$bud_sfow_name_he = @$bud_supplier->sfow_name_he;
+		}
+
 		$val = floatval($item->total_sum_order);
 		$total_sum_order_unique =
 			number_format($val,($val == floor($val)?0:2),'.',',');
@@ -357,16 +378,16 @@ if($abr == 1){
 		$html2_body.='<tr height="30px;" style="font-size:12px;background-color:'.$data_bg_color.';">'; 
 		$html2_body.='<td width="30px;" style="text-align:center;border:1px solid black;'.@$border_bottom.'">'.$count2.'</td>';
 		$html2_body.='<td width="120px;" style="'.$style_td.'border:1px solid black;'.@$border_bottom.'">&nbsp;';
-		if($lang != 'HE') 
-			$html2_body.=@$account_payment->name;
-		else 
-			$html2_body.=@$account_payment->name_he;
+		if($lang != 'HE')
+			$html2_body.=$bud_name;
+		else
+			$html2_body.=$bud_name_he;
 		$html2_body.='</td>';
 		$html2_body.='<td width="120px;" style="'.$style_td.'border:1px solid black;'.@$border_bottom.'">';
-		if($lang != 'HE') 
-			$html2_body.=@$account_payment->sfow_name;
-		else 
-			$html2_body.=@$account_payment->sfow_name_he;
+		if($lang != 'HE')
+			$html2_body.=$bud_sfow_name;
+		else
+			$html2_body.=$bud_sfow_name_he;
 		$html2_body.='</td>';
 		$html2_body.='<td width="90px;" style="direction:ltr;'.@$text_align.';'.@$padding.':12px;border:1px solid black;'.@$border_bottom.'">'.$total_sum_order_unique.'&nbsp;&#x20aa;</td>';
 		$html2_body.='<td width="90px;" style="direction:ltr;'.@$text_align.';'.@$padding.':12px;border:1px solid black;'.@$border_bottom.'">'.$sum_paid_amount.'&nbsp;&#x20aa;</td>';
