@@ -1540,7 +1540,72 @@ body.mq-form-page .container { max-width:780px !important; }
   window.addEventListener('load', function(){ fix(); setTimeout(fix, 600); });
   setInterval(fix, 500);
 })();
-</script></body>
+</script>
+<style id="maquette-croix-tasks">
+/* ===== 22/12 (demande client) : croix en haut a droite des ecrans du menu Taches -> retour au tableau des taches du projet.
+   Toujours a droite (hebreu et anglais), juste sous les barres de menu. Sur le site : un simple lien <a> dans le PHP. ===== */
+#mq-croix-tasks { position:absolute; right:16px; z-index:20; width:38px; height:38px; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center; border-radius:50%;
+  border:1.5px solid #1a5276; background:#fff; color:#1a5276 !important; font-size:18px; font-weight:700; line-height:1;
+  text-decoration:none !important; cursor:pointer; transition:background .15s; }
+#mq-croix-tasks:hover { background:#e7eef5; }
+@media (max-width:600px){ #mq-croix-tasks { right:8px; } }
+</style>
+<script>
+(function(){
+  // lien : celui de la page vers le tableau des taches du projet (sinon construit avec l'id du projet)
+  function tasksUrl(){
+    var a = document.querySelector('a[href^="meetings.php?project_id="]');
+    if(a) return a.getAttribute('href');
+    var ids = ['project_id','id_project','id'];
+    for(var i=0;i<ids.length;i++){ var e = document.getElementById(ids[i]); if(e && /^\d+$/.test(e.value || '')) return 'meetings.php?project_id=' + e.value; }
+    return 'meetings.php';
+  }
+  // place : juste sous la derniere barre de menu du haut
+  function place(x){
+    var bottom = 0;
+    document.querySelectorAll('nav, .topbar').forEach(function(b){
+      var r = b.getBoundingClientRect();
+      if(r.height > 0 && r.top + window.scrollY < 250) bottom = Math.max(bottom, r.bottom + window.scrollY);
+    });
+    x.style.top = (bottom + 12) + 'px';
+  }
+  function go(){
+    if(document.getElementById('mq-croix-tasks')) return;
+    var x = document.createElement('a');
+    x.id = 'mq-croix-tasks'; x.href = tasksUrl(); x.innerHTML = '&#x2715;';
+    x.title = 'רשימת המשימות'; x.setAttribute('aria-label', 'רשימת המשימות');
+    document.body.appendChild(x);
+    place(x);
+    window.addEventListener('resize', function(){ place(x); });
+    setTimeout(function(){ place(x); }, 600);   // apres la pose des barres par les autres blocs
+  }
+  if(document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
+<style id="maquette-traits-22-12">
+/* ===== 22/12 (photo du client) : lignes des tableaux sur fond BLANC, trait horizontal gris tres clair #e9eeef
+   (comme le tableau des taches), aucun trait vertical. En-tetes, cadre arrondi, tailles : inchanges.
+   Exceptions qui gardent leur couleur : colonne blanche de separation du budget, lignes de total/sous-total grises,
+   contrat ferme vert (budget v2), bords du cadre #C5B8AA. Pas dans tableau / maakav / tache / tableau_de_bord. ===== */
+/* fonds blancs (meme precision que les regles bleues, place apres = gagne) */
+table.mq-t tr.mq-dark > td.mq-bg, table.mq-t tr.mq-light > td.mq-bg { background-color:#fff !important; }
+table.dataTable tbody tr:nth-child(odd) > td, table.dataTable tbody tr:nth-child(odd) > td.sorting_1,
+table.dataTable tbody tr:nth-child(even) > td, table.dataTable tbody tr:nth-child(even) > td.sorting_1 { background-color:#fff !important; }
+.v2 table.v2t tr.v2d > td, .v2 table.v2t tr.v2l > td { background:#fff !important; }
+#chapters_tbody tr.height35:nth-child(n) td, #progress_status_tbody tr.height35:nth-child(n) td, #tasks_tbody tr.height35:nth-child(n) td,
+#responsibles_list tr.height35:nth-child(n) td,
+#designers_list tr.height35:nth-child(n) td, #suppliers_list tr.height35:nth-child(n) td { background:#fff !important; }
+/* trait entre les lignes : gris tres clair (les tableaux qui avaient #eef0f3) */
+table.mq-t td, table.v2t td,
+#chapters_list td, #responsibles_list td, #progress_status_list td, #tasks_list td, #designers_list td, #suppliers_list td { border-bottom-color:#e9eeef !important; }
+/* DataTables : n'avaient aucun trait entre les lignes -> trait gris tres clair dessine DANS la case (ombre interieure :
+   aucune hauteur ajoutee), sauf sous la derniere ligne (le cadre est juste dessous) */
+table.dataTable tbody td { box-shadow:inset 0 -1px 0 #e9eeef !important; }
+table.dataTable tbody tr:last-child > td { box-shadow:none !important; }
+</style>
+<script>/* fin du bloc maquette-traits-22-12 (balise de fin pour rebuild_mq.js) */</script>
+</body>
 </html>
 
 <script>

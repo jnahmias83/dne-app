@@ -60,6 +60,17 @@ Bloc `maquette-vocal-17-12`, identique à la fin de `tableau.html`, `maakav.html
 - Une seule ligne, juste avant `updateReminderBellIcon(...)` : `if(!$('input[name="set_reminder_date_radio"]:checked').length) $('#reminder_after_one_week').prop('checked',true);`
 - Pages : meetings.php, projects.php ; maquettes maakav, tableau, tache, tableau_de_bord. Rien n'est enregistré avant le clic sur מעקב.
 
+## Tableaux : lignes blanches + trait gris clair (22/12, photo du client, maquettes seulement)
+- Bloc `_design/maquette_traits.inc` (`<style id="maquette-traits-22-12">`), dans les 29 maquettes qui ont un tableau. Pas dans tableau / maakav / tache (déjà comme la photo) ni tableau_de_bord (aucun changement d'apparence).
+- Lignes sur fond **blanc** (fini le bleu alterné #a9c6e0 / #d4e4f2), trait horizontal **#e9eeef** entre les lignes, aucun trait vertical. En-têtes, cadre arrondi #C5B8AA, colonne blanche du budget, lignes de total grises, contrat fermé vert : inchangés.
+- DataTables (fournisseurs, domaines, utilisateurs…) : le trait est une ombre intérieure (`box-shadow:inset 0 -1px 0 #e9eeef`), pour ne rien ajouter à la hauteur des lignes. Mesuré : aucune taille ni position changée sur les 75 maquettes, seulement la couleur de fond des lignes.
+- Sur le site : ce bloc va dans `dne-design.css`, après les règles des bleus alternés.
+
+## Croix « retour aux tâches » (22/12, demande client, maquettes seulement)
+- Bloc `_design/maquette_croix_tasks.inc` dans les 25 écrans du menu Tâches (chapitres, rapports, responsables, statuts, types, réunions, fiches tâche, projet, sup_projet…). Pas sur le budget (partie séparée), ni la gestion générale, ni np_*.
+- « ✕ » rond 38 px, bord #1a5276, **toujours en haut à droite** (hébreu et anglais), juste sous les barres de menu ; le clic ouvre `meetings.php?project_id=…` du projet de la page.
+- Sur le site : un simple `<a href="meetings.php?project_id=<?php echo $project_id; ?>">` avec le même CSS, sans le JS de la maquette.
+
 ## Mettre les maquettes en ligne (pour les montrer) : procédure
 Les scripts de déploiement ignorent `maquettes/`. Une mise en ligne se fait donc toujours à la main, et seulement avec l'accord de l'utilisateur.
 
