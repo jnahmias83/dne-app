@@ -60,12 +60,14 @@ Bloc `maquette-vocal-17-12`, identique à la fin de `tableau.html`, `maakav.html
 - Une seule ligne, juste avant `updateReminderBellIcon(...)` : `if(!$('input[name="set_reminder_date_radio"]:checked').length) $('#reminder_after_one_week').prop('checked',true);`
 - Pages : meetings.php, projects.php ; maquettes maakav, tableau, tache, tableau_de_bord. Rien n'est enregistré avant le clic sur מעקב.
 
-## Tableaux : lignes séparatrices gris clair (22/12, photo du client, maquettes seulement)
-- **Seulement les lignes séparatrices.** Les fonds bleus alternés (#a9c6e0 / #d4e4f2) restent : ne PAS les passer en blanc (fait par erreur puis annulé le 22/12).
-- Bloc `_design/maquette_traits.inc` (`<style id="maquette-traits-22-12">`), dans les 29 maquettes qui ont un tableau. Pas dans tableau / maakav / tache (déjà comme la photo) ni tableau_de_bord (aucun changement d'apparence).
-- Trait horizontal **#e9eeef** entre les lignes, aucun trait vertical. En-têtes, cadre arrondi #C5B8AA, fonds, tailles : inchangés.
-- DataTables (fournisseurs, domaines, utilisateurs…) : le trait est une ombre intérieure (`box-shadow:inset 0 -1px 0 #e9eeef`), pour ne rien ajouter à la hauteur des lignes.
-- Sur le site : ce bloc va dans `dne-design.css`.
+## Tableaux : couleurs du PDF du client (22-23/12, maquettes seulement)
+- Couleurs lues dans le PDF « סטטוס פרויקט בית הרופאים » : fonds alternés **#ffffff / #fafcfe**, trait **#e8edf3**, aucun trait vertical.
+- **Seuls les deux bleus alternés sont remplacés** : #a9c6e0 → #ffffff, #d4e4f2 → #fafcfe (chaque ligne garde sa place dans l'alternance). Tous les autres fonds (en-têtes, beige / bleu ciel du budget, totaux, contrat fermé vert, lignes actives/inactives) : inchangés.
+- Tableau des tâches (tableau, maakav, tache) : lignes de **tâches** seulement en #ffffff / #fafcfe, l'alternance repart à chaque chapitre ; bandes de chapitre, en-tête, tâche sélectionnée / cochée, pastilles : inchangés.
+- Bloc `_design/maquette_traits.inc` (`<style id="maquette-traits-22-12">`), dans 54 maquettes (toutes celles qui ont un tableau ou les règles bleues). Pas dans tableau_de_bord (aucun changement d'apparence).
+- DataTables (fournisseurs, domaines, utilisateurs…) : le trait est une ombre intérieure (`box-shadow:inset 0 -1px 0 #e8edf3`), pour ne rien ajouter à la hauteur des lignes.
+- Mesuré le 23/12 sur les 75 maquettes (PC + téléphone) : seul changement = les deux bleus remplacés ; aucune taille ni position changée.
+- Sur le site : ce bloc va dans `dne-design.css`, après les règles des bleus alternés.
 
 ## Croix « retour aux tâches » (22/12, demande client, maquettes seulement)
 - Bloc `_design/maquette_croix_tasks.inc` dans les 25 écrans du menu Tâches (chapitres, rapports, responsables, statuts, types, réunions, fiches tâche, projet, sup_projet…). Pas sur le budget (partie séparée), ni la gestion générale, ni np_*.
